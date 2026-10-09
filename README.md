@@ -16,10 +16,10 @@ Labels are model-assigned and await native-speaker review.
 
 ## Layout
 ```
-docs/                    project status, task tracker, teammate run pack, upstream pins, methodology/
+docs/                    latest report per benchmark: tau2/ workbench/ tac/ officebench/ cross_benchmark/
+                         teammate_instructions/ (run pack, analysis pipeline, setup), PROJECT_STATUS.md
 paper/                   paper.tex + paper.pdf, figs/, refs.bib, literature/
-reports/                 final analysis reports (md + pdf): tau2/ tac/ workbench/ officebench/ capability/
-analysis/                scripts, tables, labels and case traces behind the reports
+analysis/                raw analysis per benchmark: tau2/ workbench/ tac/ cross_benchmark/
 translations/            Bangla task files (bn_*.json) and the scripts that built them
 tau2-bench/              τ²-bench English side: patches, Bangla levers, run scripts, raw runs
 tau2-bench-bn/           τ²-bench Bangla side: variant patch, raw runs
@@ -32,15 +32,15 @@ AGENT.md                 full repo map and conventions
 ## Where to start
 | you want to... | go to |
 |---|---|
-| read the latest results | [reports/](reports/) |
-| see status and open tasks | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md) |
+| read the latest results (one folder per benchmark) | [docs/](docs/): `tau2/`, `workbench/`, `tac/`, `officebench/`, `cross_benchmark/` |
+| see status and open tasks | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), [docs/tau2/TASK_TRACKER.md](docs/tau2/TASK_TRACKER.md) |
+| follow instructions (run pack, analysis pipeline, setup) | [docs/teammate_instructions/](docs/teammate_instructions/) |
+| rerun the analysis | [analysis/](analysis/): one folder per benchmark |
 | write or build the paper | [paper/](paper/) |
-| understand the method | [docs/methodology/](docs/methodology/) |
 | review Bangla translations | [translations/](translations/) |
-| rerun the analysis | [analysis/](analysis/) |
 
 ## Reproduce
-1. Clone upstream benchmarks at pinned commits and apply patches: [docs/UPSTREAM.md](docs/UPSTREAM.md).
+1. Clone upstream benchmarks at pinned commits and apply patches: [docs/teammate_instructions/UPSTREAM.md](docs/teammate_instructions/UPSTREAM.md).
 2. Add your API key: copy `.env.example` to `tau2-bench/.env` and `tau2-bench-bn/.env`, and `tac-docker/config.toml.example` to `TheAgentCompany/evaluation/config.toml`.
 3. Run scripts from the repo root (see [AGENT.md](AGENT.md)).
 

@@ -3,19 +3,19 @@
 _Written 2026-10-07. Working folder: `research/agent-company-bn/`._
 
 ## 1. Goal
-Measure how Bangla localization changes the reliability of tool-using LLM agents, and diagnose *where* trajectories break (not only "Bangla is lower"). Main metric **MELR** = (EN − BN)/EN. Method: paired EN/BN runs, McNemar + Holm, bootstrap CIs, and the failure-analysis pipeline in [docs/methodology/failure_analysis_pipeline.md](docs/methodology/failure_analysis_pipeline.md) (trace notes → first failure point → failure type → confound → counts → findings).
+Measure how Bangla localization changes the reliability of tool-using LLM agents, and diagnose *where* trajectories break (not only "Bangla is lower"). Main metric **MELR** = (EN − BN)/EN. Method: paired EN/BN runs, McNemar + Holm, bootstrap CIs, and the failure-analysis pipeline in [failure_analysis_pipeline.md](teammate_instructions/failure_analysis_pipeline.md) (trace notes → first failure point → failure type → confound → counts → findings).
 Models: `gemma4:31b` (all benchmarks), `gpt-oss:20b` (τ², WorkBench). All via Ollama; 1 trial per cell.
-Paper material: `paper/` (COLING_2027.pdf, structure v1/v2, methodology, paper_ready_insert_guide, earlier_130task_results.md, appendix, references, figures).
+Paper material: `paper/`; paper structure guide in `docs/teammate_instructions/`.
 
 ## 2. Benchmarks and where each stands
 
 | benchmark | what | data / status | analysis file |
 |---|---|---|---|
-| **τ²-bench** (airline, retail, telecom, banking, mock) | LLM user simulator + tools, DB-state grading | gemma: Set 1 (250) EN+BN done; Set 3 (2nd EN trial) EN done, BN **not run** (quota 429); teammate 250 new tasks (gemma EN+BN) done, only as xlsx (no local traces). gpt-oss: EN+BN done for most; many retail/banking excluded (quota, gpt-4.1 nl-judge); fix reruns added | earlier: [reports/tau2/earlier_130task_results.md](reports/tau2/earlier_130task_results.md); **refreshed today: [reports/tau2/TAU2_REFRESH_REPORT.md](reports/tau2/TAU2_REFRESH_REPORT.md)** |
-| **WorkBench** (90 tasks, 6 domains) | single-turn office tools, no user simulator | gemma and gpt-oss C0 (EN) vs C6 (BN) done | [reports/workbench/gemma_report.md](reports/workbench/gemma_report.md) (gemma), [reports/workbench/gpt-oss_report.md](reports/workbench/gpt-oss_report.md) (gpt-oss) |
-| **TheAgentCompany** (OpenHands, 23 tasks) | long-horizon company tasks, NPC coworkers, checkpoint grading | EN and BN done for 21 paired unique tasks (23 task-runs), BN reruns for 13 tasks; 2 tasks EN-only | **new today: [reports/tac/TAC_ANALYSIS_REPORT.md](reports/tac/TAC_ANALYSIS_REPORT.md)** |
+| **τ²-bench** (airline, retail, telecom, banking, mock) | LLM user simulator + tools, DB-state grading | gemma: Set 1 (250) EN+BN done; Set 3 (2nd EN trial) EN done, BN **not run** (quota 429); teammate 250 new tasks (gemma EN+BN) done, only as xlsx (no local traces). gpt-oss: EN+BN done for most; many retail/banking excluded (quota, gpt-4.1 nl-judge); fix reruns added | [tau2/TAU2_FAILURE_ANALYSIS.pdf](tau2/TAU2_FAILURE_ANALYSIS.pdf) |
+| **WorkBench** (90 tasks, 6 domains) | single-turn office tools, no user simulator | gemma and gpt-oss C0 (EN) vs C6 (BN) done | [workbench/WORKBENCH_FAILURE_ANALYSIS.pdf](workbench/WORKBENCH_FAILURE_ANALYSIS.pdf) |
+| **TheAgentCompany** (OpenHands, 23 tasks) | long-horizon company tasks, NPC coworkers, checkpoint grading | EN and BN done for 21 paired unique tasks (23 task-runs), BN reruns for 13 tasks; 2 tasks EN-only | [tac/TAC_FAILURE_ANALYSIS.pdf](tac/TAC_FAILURE_ANALYSIS.pdf) |
 
-(The "analyze folder" you referred to is `paper/analysis/`; it holds the WorkBench reports and the τ² results PDF. The OfficeBench PDF there is `failure_analysis_report_office_bench.pdf`.)
+OfficeBench (teammate): [officebench/OFFICEBENCH_FAILURE_ANALYSIS.pdf](officebench/OFFICEBENCH_FAILURE_ANALYSIS.pdf).
 
 ## 3. Headline results so far
 
@@ -38,22 +38,22 @@ Paper material: `paper/` (COLING_2027.pdf, structure v1/v2, methodology, paper_r
 **Cross-benchmark picture:** degradation is model- and benchmark-dependent (gemma drops on τ², not on WorkBench; gpt-oss does not drop on τ²). Where the gap exists, a large share comes from simulator/grader artifacts rather than agent reasoning. Genuine Bangla-linked failures are few (time-phrase grounding, entity/name grounding, tool-calling behaviour in telecom) and fragile.
 
 ## 4. Open work / blockers
-1. **τ² Set 3 BN run** blocked by Ollama monthly quota (use a different-account key; `bash run_set3.sh bn`). Also backfill 9 skipped telecom + 12 quota-failed add_telecom EN tasks. See [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
+1. **τ² Set 3 BN run** blocked by Ollama monthly quota (use a different-account key; `bash run_set3.sh bn`). Also backfill 9 skipped telecom + 12 quota-failed add_telecom EN tasks. See [tau2/TASK_TRACKER.md](tau2/TASK_TRACKER.md).
 2. **Teammate 250**: gemma EN/BN done (xlsx only). Their traces would be needed for trace-level labels of their 46 EN-pass/BN-fail cases.
 3. **Label quality:** new τ² 20 labels and the 8 TAC labels are single-annotator model labels, not adjudicated; need a second reviewer plus owner spot-check (start with low-confidence ones). Native-speaker translation review pending (WorkBench "গত সপ্তাহে", "আগামী শুক্রবার"; τ² scenarios).
 4. **Known translation/sim fixes**: scenario `known_info` keeps raw user IDs (ID-as-name failures); Bangla user simulator replies in English / narrates device actions in telecom / appends `###STOP###` or `###TRANSFER###` early. A symmetric artifact filter (both directions) still needs to be recomputed on the refreshed τ² data; Figures 4–5 of the paper need regenerating.
 5. **More trials:** every benchmark is 1 trial per cell; TAC and τ² evidence shows run-to-run noise. Plan: ≥ 3 trials or at least a second trial on core flipped tasks (13 tasks fail in BN for both models on τ²).
 6. **Remaining gpt-oss gaps on τ²:** 19 telecom tasks unpaired; 24 retail and 26 banking excluded (gpt-4.1 nl-judge not on Ollama, quota).
 7. **TAC:** research-answer-questions and sde-copy-table never ran in BN (runtime build stalls); reason for the `*_full` reruns should be documented.
-8. Paper writing: insert blocks from `paper_ready_insert_guide.md` (τ² only so far); add WorkBench and TAC sections; pooled analysis across benchmarks (overall MELR, Holm over dataset × model) not yet computed.
+8. Paper writing: add WorkBench and TAC sections; pooled analysis across benchmarks (overall MELR, Holm over dataset × model) not yet computed.
 
 ## 5. Environment notes
 - TAC runs through `tac-docker/` (Docker Desktop, harness container, preflight). Docker is shared with the user's `dplan-*` / `seed-*` containers: no global prunes; after restarts start `dplan-db → backend → frontend`. Docker Desktop has crashed mid-run before (see memory notes: toggle containerd store, wrapped pulls, `TASK_TIMEOUT=900`).
 - τ² runs use `tau2-bench/` (EN) and `tau2-bench-bn/` (BN), v1.0.1, Bangla "levers" via `bn_levers.py`; grading is exact for DB/action checks, `gpt-4.1` nl-judge tasks are dropped on both sides.
 
 ## 6. Where things are
-- `analysis/` — τ² step1–5 scripts/xlsx (130-task set), merged paired tables, review package; **`analysis/tau2_refresh/`** (today's τ² refresh), **`analysis/tac_analysis/`** (today's TAC analysis).
-- `paper/` — drafts, guides, figures, `analysis/` reports for WorkBench/OfficeBench.
-- `bn_work/` — Bangla translations and early root-cause scripts.
-- `TheAgentCompany/`, `tac-docker/`, `tau2-bench*/`, `workbench/` — code and raw run outputs.
-- Handoff docs: [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md), [docs/TEAMMATE_HANDOFF.md](docs/TEAMMATE_HANDOFF.md), [reports/gemma_failure_findings_easy.md](reports/gemma_failure_findings_easy.md).
+- `docs/<benchmark>/` (`tau2`, `workbench`, `tac`, `officebench`, `cross_benchmark`): latest report per benchmark only.
+- `docs/teammate_instructions/`: run pack, failure-analysis pipeline, upstream rebuild, paper structure.
+- `analysis/<benchmark>/`: raw analysis (scripts, tables, labels, traces) behind each report.
+- `paper/`: paper source, figures, literature. `translations/`: Bangla task files.
+- `TheAgentCompany/`, `tac-docker/`, `tau2-bench*/`, `WorkBench-bangla-main/`: code and raw run outputs.
