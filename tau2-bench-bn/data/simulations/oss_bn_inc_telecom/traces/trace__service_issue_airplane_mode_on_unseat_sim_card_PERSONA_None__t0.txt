@@ -1,0 +1,117 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 105.56736599999931
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, ফোন নম্বর ৫৫৫-১২৩-২০০২। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] check_network_status({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #7] (tok p=7170 c=649) হ্যালো জন! আপনার ফোনে “No Service” দেখানোর কারণ কয়েকটি হতে পারে। প্রথমে কিছু মৌলিক চেক করি:
+
+1. **এয়ারপ্লেন মোড**  
+   - আপনার ফোনে এয়ারপ্লেন মোড চালু আছে কিনা দেখুন।  
+   - যদি চালু থাকে, তাহলে **Toggle Airplane Mode** বন্ধ করুন (অফ করুন)।
+
+2. **SIM কার্ড**  
+   - SIM কার্ডটি সঠিকভাবে বসানো আছে কিনা নিশ্চিত করুন।  
+   - যদি আপনি সন্দেহ করেন, তাহলে **Reseat SIM Card** করুন (SIM টি বের করে আবার ঢোকান)।
+
+3. **APN সেটিংস**  
+   - আপনার ফোনের APN সেটিংস সঠিক আছে কিনা চেক করুন।  
+   - যদি ভুল বা অনুপস্থিত থাকে, তাহলে **Reset APN Settings** করুন এবং পরে **Reboot Device** চালু করুন।
+
+4. **রোমিং**  
+   - আপনি যদি ভ্রমণ করছেন, তাহলে ডেটা রোমিং চালু আছে কিনা দেখুন।  
+   - যদি বন্ধ থাকে, তাহলে **Toggle Roaming** চালু করুন।
+
+5. **নেটওয়ার্ক মোড**  
+   - আপনার ফোন 2G বা 3G মোডে থাকলে সিগন্যাল কম হতে পারে।  
+   - **Set Network Mode Preference**‑কে “4g_5g_preferred” বা “4g_only” এ সেট করুন।
+
+6. **ডিভাইস রিবুট**  
+   - উপরের সব চেকের পরও যদি সমস্যা থাকে, তাহলে **Reboot Device** চালু করুন।
+
+আপনি কি উপরের ধাপগুলো অনুসরণ করে দেখতে পারবেন? যদি কোনো ধাপে সমস্যা হয় বা ফলাফল না পান, আমাকে জানান, আমি আরও সহায়তা করব।
+
+[USER] ধন্যবাদ বিস্তারিত নির্দেশনার জন্য! আমি এখনই এগুলো অনুসরণ করতে প্রস্তুত। আপনি কি চান আমি প্রথমে এয়ারপ্লেন মোড বন্ধ করি, নাকি অন্য কোনো ধাপ থেকে শুরু করি?
+
+[THINK/SAY #8] (tok p=7610 c=176) প্রথমে **এয়ারপ্লেন মোড** বন্ধ করা সবচেয়ে ভালো। এয়ারপ্লেন মোড চালু থাকলে সব রেডিও বন্ধ হয়ে যায়, তাই সিগন্যালও আসে না।  
+আপনি যদি নিশ্চিত না হন, তাহলে ফোনের সেটিংসে গিয়ে “Airplane Mode” টগল করে বন্ধ করুন। এরপর যদি এখনও “No Service” দেখায়, তাহলে আমরা পরবর্তী ধাপগুলো (SIM রিসিট, APN রিসেট ইত্যাদি) অনুসরণ করব।  
+
+আপনি কি এখনই এয়ারপ্লেন মোড বন্ধ করতে চান?
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] Airplane Mode এখন বন্ধ করেছি, কিন্তু স্ট্যাটাস বার এখনও দেখাচ্ছে “No Signal”। পরবর্তী কী করা উচিত?
+
+[ACT #9] check_sim_status({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #10] check_sim_status({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[THINK/SAY #11] (tok p=7869 c=360) এয়ারপ্লেন মোড বন্ধ করার পরও “No Signal” থাকলে, সম্ভবত SIM‑এর সাথে কোনো সমস্যা আছে।  
+নিম্নলিখিত ধাপগুলো অনুসরণ করুন:
+
+1. **SIM কার্ড রিসিট করুন**  
+   - ফোনটি বন্ধ করুন।  
+   - SIM স্লট খুলে SIM কার্ডটি বের করুন।  
+   - SIM টি আবার ঢোকান, নিশ্চিত করুন যে এটি সঠিকভাবে বসেছে।  
+   - ফোনটি চালু করুন এবং দেখুন সিগন্যাল ফিরে এসেছে কিনা।
+
+2. **APN সেটিংস রিসেট করুন**  
+   - যদি রিসিট করার পরও সিগন্যাল না আসে, তাহলে ফোনের “APN Settings”‑এ যান।  
+   - “Reset to Default” বা “Reset APN Settings” অপশনটি নির্বাচন করুন।  
+   - এরপর ফোনটি রিবুট করুন (Reboot Device) যাতে পরিবর্তন কার্যকর হয়।
+
+3. **ডিভাইস রিবুট**  
+   - উপরের দুই ধাপের পরও যদি সিগন্যাল না আসে, তাহলে ফোনটি সম্পূর্ণভাবে রিবুট করুন।  
+
+এই ধাপগুলো অনুসরণ করার পর আমাকে জানাবেন কী ফলাফল হয়েছে। যদি এখনও “No Signal” থাকে, তাহলে আমরা আরও টেকনিক্যাল চেক করব।
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] SIM কার্ড রিসিট করার পর সিগন্যাল ফিরে এসেছে! এখন সব ঠিকঠাক দেখাচ্ছে। ধন্যবাদ! কোনো অতিরিক্ত পদক্ষেপ দরকার নেই।###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=72171 completion=2068 total=74239

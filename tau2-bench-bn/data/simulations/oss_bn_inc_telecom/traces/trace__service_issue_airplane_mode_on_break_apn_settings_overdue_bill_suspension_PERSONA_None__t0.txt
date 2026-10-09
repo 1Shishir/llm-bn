@@ -1,0 +1,330 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 330.42118910000136
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোন গত কয়েক ঘণ্টা ধরে “No Service” দেখাচ্ছে। কীভাবে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=6382 c=133) দুঃখিত, আপনার ফোনের “No Service” সমস্যাটি সমাধান করতে আমাকে আপনার অ্যাকাউন্টের তথ্য জানতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর (বা গ্রাহক আইডি) আমাকে জানাবেন?
+
+[USER] Sure, my phone number is 555‑123‑2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=6706 c=153) ধন্যবাদ! আপনার অ্যাকাউন্টে তিনটি লাইন আছে। দয়া করে জানাবেন কোন লাইন (যেমন 555‑123‑2002, 555‑123‑2003, বা 555‑123‑2004) “No Service” দেখাচ্ছে? অথবা আপনি যদি নিশ্চিত না হন, তাহলে আমি সব লাইন চেক করে দেখতে পারি।
+
+[USER] I’m not entirely sure which line is showing “No Service.” Could you check all three lines and let me know which one is affected?
+
+[ACT #5] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #7] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[THINK/SAY #8] (tok p=7309 c=318) দেখে মনে হচ্ছে আপনার তিনটি লাইন আছে:
+
+| লাইন | ফোন নম্বর | স্ট্যাটাস |
+|------|-----------|----------|
+| L1001 | 555‑123‑2001 | **Active** |
+| L1002 | 555‑123‑2002 | **Suspended** |
+| L1003 | 555‑123‑2003 | **Suspended** |
+
+“**No Service**” সাধারণত সাসপেন্ডেড লাইনের ক্ষেত্রে দেখা যায়। অনুগ্রহ করে জানান আপনি কোন ফোন নম্বর (555‑123‑2001, 555‑123‑2002, বা 555‑123‑2003) ব্যবহার করছেন, অথবা আপনি যদি নিশ্চিত না হন, তাহলে কোন ডিভাইস/সিম কার্ডে আপনি আছেন তা জানালে আমি আরও নির্দিষ্টভাবে সাহায্য করতে পারি।
+
+[USER] I’m using the line 555‑123‑2002 on my phone. It’s the SIM that’s in my device right now.
+
+[ACT #9] get_bills_for_customer({"customer_id": "C1001", "limit": 10})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[ACT #10] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #11] (tok p=8353 c=210) দেখে মনে হচ্ছে আপনার লাইন **555‑123‑2002** বর্তমানে সাসপেন্ডেড আছে, কারণ আপনার একটি **Overdue** বিল (B1234321) আছে। আমি আপনার জন্য সেই বিলের জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠিয়েছি।  
+
+**পরবর্তী পদক্ষেপ:**
+
+1. আপনার ইমেইল বা এসএমএসে একটি পেমেন্ট রিকোয়েস্টের নোটিফিকেশন পাবেন।  
+2. পেমেন্ট রিকোয়েস্টে থাকা লিঙ্ক বা নির্দেশনা অনুসরণ করে পেমেন্ট সম্পন্ন করুন।  
+3. পেমেন্ট সম্পন্ন হলে, লাইনটি স্বয়ংক্রিয়ভাবে পুনরায় সক্রিয় হবে (সাসপেনশন তুলে দেওয়া হবে) এবং আপনি আবার সার্ভিস পাবেন।  
+
+যদি পেমেন্টের পরও সার্ভিস না আসে, অথবা আপনি অন্য কোনো সমস্যায় পড়েন, আমাকে জানান—আমি আরও সহায়তা করব।
+
+[USER] Sure, I’ll go ahead and pay the overdue bill (B1234321). Once the payment is processed, I’ll check the status again to see if the line is re‑activated. Let me know if there’s anything else I should do in the meantime.
+
+[THINK/SAY #12] (tok p=8623 c=268) দারুণ! পেমেন্ট সম্পন্ন হলে লাইনটি স্বয়ংক্রিয়ভাবে পুনরায় সক্রিয় হবে।  
+
+**এদিকে আপনি যা করতে পারেন:**
+
+1. **ডিভাইস রিবুট করুন** – সার্ভিস পুনরায় সক্রিয় হলে আপনার ফোনকে রিবুট করলে নেটওয়ার্ক সংযোগ তাজা হয়ে যাবে।  
+2. **সার্ভিস স্ট্যাটাস চেক করুন** – রিবুটের পর “check_network_status” বা “check_status_bar” ব্যবহার করে নিশ্চিত করুন যে সিগন্যাল ও ডেটা সক্রিয় আছে।  
+3. **ডেটা রিফুয়েল** – যদি আপনার ডেটা ব্যবহার প্ল্যানের সীমা অতিক্রম করে থাকে, তাহলে পরে “refuel_data” দিয়ে অতিরিক্ত ডেটা যোগ করতে পারেন।  
+
+পেমেন্ট সম্পন্ন হলে আমাকে জানাবেন, আমি নিশ্চিত করব লাইনটি সক্রিয় হয়েছে কিনা। ধন্যবাদ!
+
+[USER] Thanks! I’ve just completed the payment for bill B1234321. I’ll reboot my phone now and check the status bar to see if the line is back up. I’ll let you know once I’ve confirmed the service.
+
+[ACT #13] resume_line({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"message": "Line resumed successfully", "line": {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}}
+
+[THINK/SAY #14] (tok p=9065 c=94) চমৎকার! লাইনটি এখন **Active** স্ট্যাটাসে আছে।  
+
+দয়া করে আপনার ফোন রিবুট করে নিন এবং স্ট্যাটাস বার চেক করুন—আপনি এখন সিগন্যাল ও ডেটা আইকন দেখতে পাবেন। যদি সব ঠিক থাকে, তাহলে আপনার সার্ভিস পুনরায় সক্রিয় হয়েছে।  
+
+যদি কোনো সমস্যা থাকে বা অন্য কোনো প্রশ্ন থাকে, আমাকে জানান!
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] It looks like Airplane Mode is still on after the reboot. Would you like me to toggle it off so we can see if the signal and data icons appear?
+
+[THINK/SAY #15] (tok p=9198 c=169) হ্যাঁ, অনুগ্রহ করে Airplane Mode বন্ধ করে দিন।  
+Airplane Mode বন্ধ করলে আপনার ফোন আবার সিগন্যাল ও ডেটা আইকন দেখাতে শুরু করবে। রিবুটের পরও যদি Airplane Mode চালু থাকে, তাহলে সেটি বন্ধ করে নিন এবং স্ট্যাটাস বার চেক করুন। যদি সব ঠিক থাকে, তাহলে আপনার সার্ভিস পুনরায় সক্রিয় হয়েছে। কোনো সমস্যা হলে আমাকে জানান!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I’m still seeing “No Signal” and data is disabled in the status bar. It looks like the line is active, but the phone isn’t picking up a network. Could you advise what I should try next?
+
+[THINK/SAY #16] (tok p=9347 c=563) দারুণ, লাইনটি এখন সক্রিয় হলেও ফোনটি নেটওয়ার্কে সংযোগ পাচ্ছে না। চলুন কয়েকটি সাধারণ কারণ পরীক্ষা করি:
+
+1. **SIM কার্ডের অবস্থা**  
+   - `check_sim_status()` চালিয়ে দেখুন SIM “Active”, “Missing”, বা “Locked” কিনা।  
+   - যদি “Missing” বা “Locked” হয়, তাহলে SIM‑টি বের করে আবার বসিয়ে দেখুন (`reseat_sim_card()`), অথবা PIN/PUK‑এর জন্য সহায়তা প্রয়োজন হতে পারে।
+
+2. **নেটওয়ার্ক মোড**  
+   - `check_network_mode_preference()` চালিয়ে দেখুন আপনার ফোন 2G/3G‑এ সীমাবদ্ধ কিনা।  
+   - যদি 2G হয়, তাহলে `set_network_mode_preference(mode="4g_5g_preferred")` দিয়ে 4G/5G‑এ সুইচ করুন।
+
+3. **APN সেটিংস**  
+   - `check_apn_settings()` চালিয়ে নিশ্চিত করুন APN সঠিক আছে।  
+   - যদি ভুল বা “Incorrect” দেখায়, তাহলে `reset_apn_settings()` চালিয়ে ডিফল্টে ফিরিয়ে নিন এবং পরে `reboot_device()` দিয়ে পরিবর্তন কার্যকর করুন।
+
+4. **রোমিং**  
+   - আপনি যদি ভ্রমণ করছেন, তাহলে `check_network_status()`‑এ “Data Roaming” OFF থাকলে `toggle_roaming()` চালিয়ে ON করুন।  
+   - এছাড়া লাইনটির জন্য `enable_roaming()` চালিয়ে রোমিং সক্রিয় করুন।
+
+5. **ডেটা ও সিগন্যাল**  
+   - `check_network_status()` চালিয়ে দেখুন “Mobile Data” OFF আছে কিনা।  
+   - যদি OFF থাকে, `toggle_data()` চালিয়ে ON করুন।  
+   - একই সাথে “Data Saver” OFF আছে কিনা নিশ্চিত করুন (`toggle_data_saver_mode()`).
+
+6. **ডিভাইস রিবুট**  
+   - উপরের সব সেটিংস ঠিক করার পর `reboot_device()` চালিয়ে ফোনটি রিবুট করুন।
+
+আপনি কি প্রথমে `check_sim_status()` চালিয়ে SIM‑এর অবস্থা জানাতে পারবেন? এরপর আমরা পরবর্তী ধাপে এগোবো।
+
+[USER] 
+
+[RESULT] Your SIM card is active and working.
+
+[USER] SIM status: Active and working. What would you like me to try next?
+
+[ACT #17] check_network_status({})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #18] (tok p=9889 c=168) দারুণ! SIM ঠিক আছে। এখন চলুন নেটওয়ার্ক সেটিংস পরীক্ষা করি। অনুগ্রহ করে আপনার ফোনে **“check_network_mode_preference”** চালিয়ে ফলাফল আমাকে জানান। এতে দেখা যাবে আপনার ফোন কোন নেটওয়ার্ক মোডে (2G/3G/4G/5G) সংযোগ করছে। এরপর আমরা পরবর্তী ধাপে এগোবো।
+
+[USER] 
+
+[RESULT] Network Mode Preference: 4g_5g_preferred
+
+[USER] Network mode preference: 4G/5G preferred. What’s the next step?
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like the phone is still showing “no service” and has no signal. Let’s check the APN settings next to make sure they’re correct. Could you run `check_apn_settings()` for me?
+
+[ACT #19] check_apn_settings({})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[THINK/SAY #20] (tok p=10071 c=534) দুঃখিত, আমি সরাসরি “check_apn_settings” চালাতে পারি না—এটি আমাদের টুল তালিকায় নেই। তবে আপনি নিজে আপনার ফোনে APN সেটিংস চেক করতে পারেন:
+
+1. **সেটিংস → মোবাইল নেটওয়ার্ক → APN** (অথবা “Cellular Data” → “APN”)  
+2. নিশ্চিত করুন যে APN নাম, APN টাইপ, MMSC URL ইত্যাদি আপনার ক্যারিয়ারের ডিফল্ট মানের সাথে মিলে।  
+3. যদি আপনি নিশ্চিত না হন, ক্যারিয়ারের সাপোর্ট পেজে বা আমাদের কাস্টমার সার্ভিসে ডিফল্ট APN সেটিংস জানতে পারেন।  
+
+যদি APN ভুল থাকে, আপনি “Reset APN Settings” অপশন ব্যবহার করে ডিফল্টে ফিরিয়ে নিতে পারেন, তারপর ফোনটি রিবুট করুন (`reboot_device()` টুল ব্যবহার করে)।
+
+এছাড়া, নেটওয়ার্ক মোডও চেক করুন:
+
+- **সেটিংস → মোবাইল নেটওয়ার্ক → নেটওয়ার্ক মোড**  
+- নিশ্চিত করুন এটি “4G/5G Preferred” বা “4G Only”‑এ আছে।  
+- যদি 2G/3G‑এ থাকে, তাহলে 4G/5G‑এ পরিবর্তন করুন।
+
+এই পদক্ষেপগুলো করার পরও যদি “No Service” দেখা যায়, তাহলে আমাকে জানান—আমরা আরও সহায়তা করব।
+
+[USER] Got it. I’ll go into Settings → Mobile Network → APN and verify that the APN name, type, and MMSC URL match the carrier’s defaults. I’ll also double‑check that the network mode is set to “4G/5G Preferred” (or “4G Only”) instead of 2G/3G.
+
+Once I’ve confirmed those settings, I’ll reboot the phone and then check the status bar to see if the signal and data icons appear. If the “No Service” message is still there, I’ll let you know and we can try the next step.
+
+[THINK/SAY #21] (tok p=10528 c=293) চমৎকার! এই পদক্ষেপগুলো অনুসরণ করলে বেশিরভাগ “No Service” সমস্যার সমাধান হয়।  
+
+**পরবর্তী ধাপগুলো:**
+
+1. **APN ও নেটওয়ার্ক মোড নিশ্চিত করুন** – আপনি যেভাবে বললেন, সেটি ঠিক আছে।  
+2. **ফোন রিবুট করুন** – `reboot_device()` টুল ব্যবহার করে রিবুট করুন।  
+3. **স্ট্যাটাস বার চেক করুন** – রিবুটের পর “check_network_status” বা “check_status_bar” চালিয়ে দেখুন সিগন্যাল ও ডেটা আইকন দেখা যাচ্ছে কিনা।  
+
+যদি রিবুটের পরও “No Service” থাকে, তাহলে সম্ভবত:
+
+- **রোমিং** (যদি আপনি ভ্রমণ করছেন) – `toggle_roaming()` চালিয়ে ON করুন এবং লাইনটির জন্য `enable_roaming()` চালান।  
+- **ডেটা সেভার** – `toggle_data_saver_mode()` চালিয়ে OFF করুন।  
+- **ডিভাইস‑এর সফটওয়্যার সমস্যা** – শেষ উপায় হিসেবে ফ্যাক্টরি রিসেট বিবেচনা করতে পারেন (কিন্তু আগে ব্যাকআপ নিন)।  
+
+আপনি যেকোনো সময় আপডেট দিতে পারেন—আমি এখানে আছি আপনাকে সহায়তা করতে!
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] After rebooting, the status bar still shows “No Signal” and data is disabled. I’m not sure if I’m missing something—could you suggest the next step?
+
+[THINK/SAY #22] (tok p=10862 c=1473) দুঃখিত, মনে হচ্ছে নেটওয়ার্ক সংযোগে এখনও সমস্যা আছে। চলুন কয়েকটি অতিরিক্ত ধাপ চেষ্টা করি:
+
+1. **Airplane Mode**  
+   - নিশ্চিত করুন এটি OFF আছে।  
+   - যদি আপনি নিশ্চিত না হন, `toggle_airplane_mode()` টুল ব্যবহার করে OFF করুন (যদি টুলটি উপলব্ধ থাকে)।
+
+2. **মোবাইল ডেটা**  
+   - `toggle_data()` টুল ব্যবহার করে ডেটা ON করুন।  
+   - যদি ডেটা ইতিমধ্যে ON থাকে, তাহলে OFF‑এ টগল করে আবার ON করুন।
+
+3. **ডেটা সেভার**  
+   - `toggle_data_saver_mode()` টুল ব্যবহার করে OFF করুন।  
+   - ডেটা সেভার চালু থাকলে ডেটা গতি কমে যেতে পারে।
+
+4. **রোমিং**  
+   - আপনি যদি ভ্রমণ করছেন, তাহলে `toggle_roaming()` টুল ব্যবহার করে ON করুন।  
+   - লাইনটির জন্য `enable_roaming()` টুলও চালান (যদি টুলটি উপলব্ধ থাকে)।
+
+5. **নেটওয়ার্ক মোড**  
+   - `set_network_mode_preference(mode="4g_5g_preferred")` টুল ব্যবহার করে 4G/5G‑এ সেট করুন।  
+   - যদি টুলটি না থাকে, তাহলে সেটিংসে ম্যানুয়ালি 4G/5G‑এ পরিবর্তন করুন।
+
+6. **ডিভাইস রিবুট**  
+   - উপরের সব সেটিংস পরিবর্তনের পরে `reboot_device()` টুল ব্যবহার করে ফোনটি রিবুট করুন।
+
+7. **সিগন্যাল চেক**  
+   - রিবুটের পর `check_network_status()` বা `check_status_bar()` চালিয়ে দেখুন সিগন্যাল ও ডেটা আইকন দেখা যাচ্ছে কিনা।  
+   - যদি এখনও “No Signal” থাকে, তাহলে আপনার এলাকার নেটওয়ার্ক কভারেজে সমস্যা থাকতে পারে। সেই ক্ষেত্রে, নিকটস্থ স্টোরে গিয়ে SIM‑এর ফিজিক্যাল অবস্থা বা ক্যারিয়ার সাপোর্টের সাথে যোগাযোগ করুন।
+
+আপনি যদি উপরের টুলগুলো ব্যবহার করতে না পারেন, তাহলে অনুগ্রহ করে আপনার ফোনে ম্যানুয়ালি এই সেটিংসগুলো চেক করে আমাকে ফলাফল জানান। আমি এখানেই আছি আপনাকে সহায়তা করতে!
+
+[USER] 
+
+[RESULT] Mobile Data is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now ON.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] Even after toggling data, turning off data saver, setting the network mode to 4G/5G, and rebooting, the status bar still shows “No Signal” and data is disabled. I’m not sure what else to try—could you advise the next step?
+
+[ACT #23] reseat_sim_card({})
+
+[RESULT] Error: Tool 'reseat_sim_card' not found.
+
+[THINK/SAY #24] (tok p=11489 c=840) দুঃখিত, মনে হচ্ছে এখনো নেটওয়ার্কে সংযোগ হচ্ছে না। চলুন কয়েকটি শেষ ধাপ চেষ্টা করি:
+
+1. **SIM কার্ড পুনরায় বসানো**  
+   - আপনার ফোনটি বন্ধ করুন।  
+   - SIM স্লট খুলে SIM‑টি বের করে আবার সঠিকভাবে বসান।  
+   - ফোনটি চালু করে দেখুন সিগন্যাল আসে কিনা।  
+
+2. **রোমিং (যদি আপনি ভ্রমণ করছেন)**  
+   - আপনি কি বর্তমানে আপনার হোম নেটওয়ার্কের বাইরে আছেন?  
+   - যদি হ্যাঁ, তাহলে `toggle_roaming()` চালিয়ে ডেটা রোমিং ON করুন এবং লাইনটির জন্য `enable_roaming()` চালান।  
+
+3. **কভারেজ চেক**  
+   - আপনার এলাকার নেটওয়ার্ক কভারেজ ম্যাপ (ক্যারিয়ারের ওয়েবসাইটে) দেখে নিন সেখানে 4G/5G সিগন্যাল আছে কিনা।  
+   - যদি কভারেজ দুর্বল হয়, তাহলে অন্য স্থানে বা অন্য ফোনে চেষ্টা করুন।  
+
+4. **অন্য ফোনে SIM‑টি পরীক্ষা**  
+   - সম্ভব হলে, একই SIM‑টি অন্য একটি ফোনে বসিয়ে দেখুন সিগন্যাল আসে কিনা।  
+
+5. **ডিভাইস রিসেট**  
+   - শেষ উপায় হিসেবে, আপনার ফোনের **সেটিংস → সিস্টেম → রিসেট অপশন → ফ্যাক্টরি রিসেট** (সতর্কতা: ডেটা ব্যাকআপ নিন) করতে পারেন।  
+
+যদি উপরোক্ত সব চেষ্টা করার পরও “No Signal” থাকে, তাহলে সম্ভবত আপনার লাইন বা SIM‑এ কোনো গভীর সমস্যা আছে। সেই ক্ষেত্রে আমি আপনাকে আমাদের টেকনিক্যাল সাপোর্ট টিমের সাথে সংযোগ করাতে চাই। আপনি কি চান আমি আপনাকে হিউম্যান এজেন্টের কাছে ট্রান্সফার করি?
+
+[USER] Yes, please transfer me to a human agent.
+
+[ACT #25] transfer_to_human_agents({"summary": "User has persistent 'No Signal' issue after multiple troubleshooting steps; unable to resolve via available tools. Request to transfer to human agent."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #26] (tok p=11992 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=225196 completion=6291 total=231487

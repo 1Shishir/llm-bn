@@ -1,0 +1,34 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 65.67183149999983
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোনে গত কয়েক ঘণ্টা ধরে “No Service” দেখাচ্ছে। আমি ৪১ বছর বয়সী অফিস অ্যাডমিনিস্ট্রেটর, নাম জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2025-01-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #5] transfer_to_human_agents({"summary": "User John Smith reports 'No Service' on phone number 555-123-2002. Line L1002 is suspended due to contract end date past. Unable to lift suspension. Transfer to human agent."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #6] (tok p=7070 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=33977 completion=605 total=34582

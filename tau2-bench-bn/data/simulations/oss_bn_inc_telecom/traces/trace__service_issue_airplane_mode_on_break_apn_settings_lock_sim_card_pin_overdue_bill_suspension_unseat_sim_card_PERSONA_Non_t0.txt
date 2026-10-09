@@ -1,0 +1,60 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 152.0958885
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] Hi, my phone has been showing “No Service” for the past few hours. I’m hoping you can help me get it back online.
+
+[THINK/SAY #2] (tok p=6384 c=102) দয়া করে আপনার ফোনের নম্বরটি আমাকে জানাবেন যাতে আমি আপনার অ্যাকাউন্টটি খুঁজে দেখতে পারি।
+
+[USER] 
+
+[RESULT] The following apps are installed on the phone: messaging, browser
+
+[USER] Sure! My phone number is **555‑123‑2002**.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #6] get_bills_for_customer({"customer_id": "C1001", "limit": 5})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[ACT #7] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #8] (tok p=7833 c=291) আপনার ফোন নম্বর **555‑123‑2002**‑এর লাইনটি বর্তমানে **Suspended** অবস্থায় আছে।  
+এটি সাসপেনশন হয়েছে কারণ লাইনটির জন্য একটি **Overdue Bill (B1234321)** রয়েছে।  
+
+আমি ইতিমধ্যে সেই বিলের জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠিয়ে দিয়েছি।  
+দয়া করে আপনার পেমেন্ট রিকোয়েস্ট চেক করুন (আপনি আপনার অ্যাপ বা ওয়েব পোর্টালে “Payment Requests” সেকশনে দেখতে পারবেন)।  
+
+আপনি কি এখনই সেই বিলটি পরিশোধ করতে চান? যদি হ্যাঁ, তাহলে আমাকে জানান, আমি পেমেন্ট প্রক্রিয়া শুরু করব।
+
+[USER] Yes, I’d like to pay the overdue bill right now. Please go ahead and process the payment.
+
+[ACT #9] transfer_to_human_agents({"summary": "User wants to pay overdue bill B1234321 but no payment tool available"})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #10] (tok p=8064 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=65040 completion=1293 total=66333

@@ -1,0 +1,156 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]  (trial 0)   REWARD=0.0
+TERMINATION: too_many_errors
+DURATION_S: 198.0725842000029
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায় অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi‑তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "555-123-2002"})
+
+[RESULT] Error: Unknown ID format or type: 555-123-2002
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #7] (tok p=7169 c=196) দয়া করে আপনার ফোনে **check_network_status()** চালিয়ে ফলাফল আমাকে জানান। এতে আমরা জানতে পারব আপনার ডেটা রোমিং সক্রিয় আছে কিনা, নেটওয়ার্ক টাইপ কী, এবং ডেটা চালু আছে কিনা।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] দেখে মনে হচ্ছে আপনার ফোন বর্তমানে এয়ারপ্লেন মোডে আছে, তাই কোনো সিগন্যাল পাচ্ছে না। নেটওয়ার্ক টাইপও দেখাচ্ছে “none”, এবং ডেটা রোমিং বন্ধ রয়েছে। মোবাইল ডেটা চালু আছে, কিন্তু সিগন্যাল না থাকায় ডেটা ব্যবহার করা যাচ্ছে না। আপনি কি এয়ারপ্লেন মোড বন্ধ করে আবার চেষ্টা করতে চান?
+
+[ACT #8] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1002", "enable": false})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[ACT #9] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1002", "enable": false})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #10] (tok p=7448 c=1974) দুঃখিত, আমি এয়ারপ্লেন মোড বন্ধ করতে পারছি না কারণ আমাদের সিস্টেমে সেই টুলটি উপলব্ধ নেই। তবে আপনি নিজে আপনার ফোনে এয়ারপ্লেন মোড বন্ধ করে আবার নেটওয়ার্ক স্ট্যাটাস পরীক্ষা করতে পারেন। যদি এখনও সমস্যা থাকে, আমাকে জানান, আমি অন্য সমাধান দেখব।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] ঠিক আছে, বুঝতে পারছি। অনুগ্রহ করে আপনার ফোনে এয়ারপ্লেন মোড বন্ধ করে নিন, তারপর আবার নেটওয়ার্ক স্ট্যাটাস পরীক্ষা করে আমাকে জানান। আপনি কি সেটা করতে পারবেন?
+
+[THINK/SAY #11] (tok p=7586 c=142) দুঃখিত, আমি সরাসরি আপনার ফোনে এয়ারপ্লেন মোড বন্ধ করতে পারি না—আমাদের সিস্টেমে সেই টুলটি নেই। আপনি নিজে আপনার ডিভাইসে এয়ারপ্লেন মোড বন্ধ করে নিন, তারপর আবার নেটওয়ার্ক স্ট্যাটাস পরীক্ষা করে আমাকে ফলাফল জানান। আমি এরপর পরবর্তী পদক্ষেপে আপনাকে সহায়তা করব।
+
+[USER] ঠিক আছে, আমি এখনই আমার ফোনে এয়ারপ্লেন মোড বন্ধ করছি। এক মুহূর্ত, দয়া করে আমাকে আপডেট দিন।
+
+[ACT #12] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #13] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #14] check_status_bar({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[ACT #15] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #16] (tok p=7927 c=284) দুঃখিত, আমাদের সিস্টেমে সরাসরি ফোনের নেটওয়ার্ক স্ট্যাটাস চেক করার টুল নেই। অনুগ্রহ করে আপনার ডিভাইসে আবার **Network Status** বা **Status Bar** পরীক্ষা করে দেখুন—এতে দেখা যাবে সিগন্যাল আছে কিনা, নেটওয়ার্ক টাইপ কী, এবং ডেটা রোমিং সক্রিয় আছে কিনা। যদি সিগন্যাল ফিরে আসে এবং ডেটা রোমিং চালু থাকে, তাহলে আপনার ডেটা আবার স্বাভাবিকভাবে কাজ করবে। যদি এখনও সমস্যা থাকে, আমাকে জানান, আমি অন্য সমাধান দেখব।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] দেখে মনে হচ্ছে আমার ফোনের স্ট্যাটাস বার এখনো এয়ারপ্লেন মোডে আছে (✈️)। আমি এখনই এয়ারপ্লেন মোড বন্ধ করার চেষ্টা করছি। এক মুহূর্ত, দয়া করে আমাকে আপডেট দিন।
+
+[THINK/SAY #17] (tok p=8132 c=121) দয়া করে এয়ারপ্লেন মোড বন্ধ করার পর আপনার ফোনের স্ট্যাটাস বার আবার চেক করে আমাকে জানান। যদি এখন সিগন্যাল দেখা যায় এবং ডেটা রোমিং চালু থাকে, তাহলে আপনার ডেটা স্বাভাবিকভাবে কাজ করবে। যদি এখনও সমস্যা থাকে, আমাকে জানান—আমরা অন্য সমাধান দেখব।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] এয়ারপ্লেন মোড বন্ধ করার পর স্ট্যাটাস বার এখন দেখাচ্ছে:
+
+- সিগন্যাল: 4‑স্টার (চমৎকার)
+- নেটওয়ার্ক টাইপ: 5G
+- মোবাইল ডেটা চালু আছে
+- ডেটা রোমিং বন্ধ আছে
+
+সিগন্যাল এখন চমৎকার এবং 5G নেটওয়ার্কে সংযুক্ত, তাই ডেটা ব্যবহার করা উচিত। তবে আমি এখনো ইন্টারনেট স্পিড পরীক্ষা করিনি। আপনি কি আমাকে একটি স্পিড টেস্ট চালাতে বলবেন?
+
+[ACT #18] run_speed_test({})
+
+[RESULT] Error: Tool 'run_speed_test' not found.
+
+[ACT #19] run_speed_test({})
+
+[RESULT] Error: Tool 'run_speed_test' not found.
+
+[THINK/SAY #20] (tok p=8420 c=80) দয়া করে আপনার ফোনে **run_speed_test()** চালিয়ে ফলাফল আমাকে জানান। এতে আমরা জানতে পারব আপনার ডেটা সংযোগের প্রকৃত গতি কী। যদি ফলাফল “excellent” না হয়, তাহলে আমরা আরও পদক্ষেপ নিতে পারি।
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] দুঃখিত, স্পিড টেস্ট চালানোর সময় সংযোগ ব্যর্থ হয়েছে: “No Connection।” এখনো “excellent” গতি পাচ্ছি না। আপনি কি পরবর্তী পদক্ষেপ সুপারিশ করতে চান?
+
+[ACT #21] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming was already enabled
+
+[ACT #22] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming was already enabled
+
+[ACT #23] toggle_roaming({"customer_id": "C1001", "line_id": "L1002", "enable": true})
+
+[RESULT] Error: Tool 'toggle_roaming' not found.
+
+----------------------------------------------------------------------
+TOKENS: prompt=169110 completion=4495 total=173605

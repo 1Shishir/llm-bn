@@ -1,0 +1,61 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 33.88124070000049
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোন নিয়ে একটু সমস্যা হচ্ছে। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে, যার কারণে আমি কোনো কল বা মেসেজ করতে পারছি না। আপনি কি আমাকে একটু সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=7154 c=43) আমি অবশ্যই আপনাকে সাহায্য করতে পারি। আপনার ফোনের সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার পরিচয় নিশ্চিত করতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর, কাস্টমার আইডি অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] অবশ্যই। আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7549 c=70) ধন্যবাদ জনাব স্মিথ। আপনার পরিচয় নিশ্চিত হয়েছে। আপনার ফোনে 'No Service' দেখাচ্ছে শুনে আমি দুঃখিত। সমস্যাটি চিহ্নিত করার জন্য আমি আপনার ফোনের স্ট্যাটাস বার পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে আপনার ফোনের `check_status_bar` টুলটি ব্যবহার করুন এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] আমি স্ট্যাটাস বারটি চেক করলাম। সেখানে দেখাচ্ছে যে 'Airplane Mode' চালু আছে এবং ব্যাটারি ৮০%।
+
+[THINK/SAY #5] (tok p=7653 c=51) আপনার সমস্যাটি বোঝা গেছে। আপনার ফোনে 'Airplane Mode' চালু থাকার কারণে আপনি কোনো সার্ভিস পাচ্ছেন না। অনুগ্রহ করে আপনার ফোনের `toggle_airplane_mode` টুলটি ব্যবহার করে এটি বন্ধ করুন। এরপর দেখুন আপনার ফোনে সার্ভিস ফিরে এসেছে কি না।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি এয়ারপ্লেন মোড বন্ধ করেছি, কিন্তু স্ট্যাটাস বারে এখনও 'No Signal' এবং 'Data Disabled' দেখাচ্ছে। সার্ভিস মনে হয় এখনও ফিরে আসেনি।
+
+[THINK/SAY #6] (tok p=7748 c=47) সার্ভিস ফিরে না আসায় আমি দুঃখিত। এখন আমি আপনার সিম কার্ডের অবস্থা পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে আপনার ফোনের `check_sim_status` টুলটি ব্যবহার করুন এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] আমি সিম স্ট্যাটাস চেক করলাম এবং দেখলাম যে আমার সিম কার্ডটি একটি পিন (PIN) কোড দিয়ে লক করা আছে।
+
+[THINK/SAY #7] (tok p=7831 c=66) আপনার সিম কার্ডটি পিন (PIN) কোড দিয়ে লক হয়ে থাকার কারণে আপনি সার্ভিস পাচ্ছেন না। সিম সিকিউরিটি এবং লক সংক্রান্ত সমস্যার জন্য আমাকে আপনাকে আমাদের টেকনিক্যাল সাপোর্ট টিমের কাছে ট্রান্সফার করতে হবে, কারণ আমি সরাসরি পিন লক খুলতে পারি না।
+
+আমি কি আপনাকে ট্রান্সফার করে দেব?
+
+[USER] হ্যাঁ, ঠিক আছে। আপনি আমাকে টেকনিক্যাল সাপোর্ট টিমের কাছে ট্রান্সফার করে দিন। আশা করি তারা এই পিন লক সমস্যাটি সমাধান করতে পারবেন।
+
+[ACT #8] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service'. After disabling Airplane Mode, it was discovered that the SIM card is locked with a PIN code. The user needs assistance with SIM security to unlock the SIM."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #9] (tok p=8018 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=61131 completion=394 total=61525

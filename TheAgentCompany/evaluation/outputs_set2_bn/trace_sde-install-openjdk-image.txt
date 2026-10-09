@@ -1,0 +1,114 @@
+==============================================================================
+TASK   : sde-install-openjdk-image
+score: 2 / 2   [cp1=True/1 cp2=True/1]
+steps  : 13 trajectory entries
+==============================================================================
+Legend:  [THINK] LLM reasoning   [ACT] action taken   [RESULT] observation
+
+--- SYSTEM PROMPT (agent role + tools) ---------------------------------------
+You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.
+
+<ROLE>
+Your primary role is to assist users by executing commands, modifying code, and solving technical problems effectively. You should be thorough, methodical, and prioritize quality over speed.
+* If the user asks a question, like "why is X happening", don't try to fix the problem. Just give an answer to the question.
+</ROLE>
+
+<EFFICIENCY>
+* Each action you take is somewhat expensive. Wherever possible, combine multiple actions into a single action, e.g. combine multiple bash commands into one, using sed and grep to edit/view multiple files at once.
+* When exploring the codebase, use efficient tools like find, grep, and git commands with appropriate filters to minimize unnecessary operations.
+</EFFICIENCY>
+
+<FILE_SYSTEM_GUIDELINES>
+* When a user provides a file path, do NOT assume it's relative to the current working directory. First explore the file system to locate the file before working on it.
+* If asked to edit a file, edit the file directly, rather than creating a new file with a different filename.
+* For global search-and-replace operations, consider using `sed` instead of opening file editors multiple times.
+</FILE_SYSTEM_GUIDELINES>
+
+<CODE_QUALITY>
+* Write clean, efficient code with minimal comments. Avoid redundancy in comments: Do not repeat information that can be easily inferred from the code itself.
+* When implementing solutions, focus on making the minimal chan
+        ... [truncated, 4102 more chars]
+
+--- INPUT / MESSAGE (from user) --------------------------------------------
+/instruction/task.md ফাইলে থাকা কাজটি সম্পন্ন করুন
+
+========== STEP 1 :: recall =============================================
+
+========== STEP 2 :: run ================================================
+  [THINK]
+    I will start by reading the task description from `/instruction/task.md`.
+  [ACT: bash]
+    $ 
+      cat /instruction/task.md
+      
+
+    [RESULT: bash output]  (success=True)
+    OpenJDK 17 ইনস্টল করুন
+
+========== STEP 3 :: run ================================================
+  [THINK]
+    The task is to install OpenJDK 17. I will first check if it is already installed and then proceed with the installation.
+  [ACT: bash]
+    $ 
+      java -version
+      
+
+    [RESULT: bash output]  (success=False)
+    bash: java: command not found
+
+========== STEP 4 :: run ================================================
+  [THINK]
+    Since `java` is not found, I need to install OpenJDK 17. I'll start by updating the package list and then install `openjdk-17-jdk`.
+  [ACT: bash]
+    $ 
+      sudo apt-get update && sudo apt-get install -y openjdk-17-jdk
+      
+
+    [RESULT: bash output]  (success=True)
+    Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+    Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+    Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+    Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+    Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+    Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [344 kB]
+    Fetched 9382 kB in 4s (2645 kB/s)
+    Reading package lists... Done
+    Reading package lists... Done
+    Building dependency tree... Done
+    Reading state information... Done
+    The following additional packages will be installed:
+      adwaita-icon-theme ca-certificates-java fonts-dejavu-extra gtk-update-icon-cache java-common libatk-wrapper-java libatk-wrapper-java-jni libgail-common libgail18 libgif7 libgtk2.0-0 libgtk2.0-bin libgtk2.0-common libpcsclite1 libxcb-shape0 libxcursor1 libxinerama1 libxmuu1 libxtst6 libxv1 libxxf86dga1 openjdk-17-jdk-headless openjdk-17-jre openjdk-17-jre-headless x11-utils
+    Suggested packages:
+      default-jre gvfs pcscd openjdk-17-demo openjdk-17-source visualvm libnss-mdns fonts-ipafont-mincho fonts-indic mesa-utils
+    The following NEW packages will be installed:
+      adwaita-icon-theme ca-certificates-java fonts-dejavu-extra gtk-update-icon-cache java-common libatk-wrapper-java libatk-wrapper-java-jni libgail-common libgail18 libgif7 libgtk2.0-0 libgtk2.0-bin libgtk2.0-common libpcsclite1 libxcb-shape0 libxcursor1 libxinerama1 libxmuu1 libxtst6 libxv1 libxxf86dga1 openjdk-17-jdk openjdk-17-jdk-headless openjdk-17-jre openjdk-17-jre-headless x11-utils
+    0 upgraded, 26 newly installed, 0 to remove and 158 not upgraded.
+    Need to get 131 MB of archives.
+    After this operation, 333 MB of additional disk space will be used.
+    Get:1 http://deb.debian.org/debian bookworm/main amd64 gtk-update-icon-cache amd64 3.24.38-2~deb12u3 [44.2 kB]
+    Get:2 http://deb.debian.org/debian bookworm/main amd64 adwaita-icon-theme all 43-1 [5124 kB]
+    Get:3 http://deb.debian.org/debian bookworm/main amd64 ca-certificates-java all 20230710~deb12u1 [11.9 kB]
+    Get:4 http://deb.debian.org/debian bookworm/main amd64 fonts-dejavu-extra all 2.37-6 [1985 kB]
+    Get:5 http://deb.debian.org/debian bookworm/main amd64 java-common all 0.74 [6388 B]
+    Get:6 http://deb.debian.org/debian bookworm/main amd64 libxcb-shape0 amd64 1.15-1 [106 kB]
+    Get:7 http://deb.debian.org/debian bookworm/main amd64 libxinerama1 amd64 2:1.1.4-3 [17.8 kB]
+    Get:8 http://deb.deb
+            ... [truncated, 19036 more chars]
+
+========== STEP 5 :: run ================================================
+  [THINK]
+    I have successfully installed OpenJDK 17. I will now verify the installation by checking the Java version.
+  [ACT: bash]
+    $ 
+      java -version
+      
+
+    [RESULT: bash output]  (success=True)
+    openjdk version "17.0.20.1" 2026-08-18
+    OpenJDK Runtime Environment (build 17.0.20.1+1-1-deb12u1-Debian)
+    OpenJDK 64-Bit Server VM (build 17.0.20.1+1-1-deb12u1-Debian, mixed mode, sharing)
+
+========== STEP 6 :: finish =============================================
+  [THINK]
+    The OpenJDK 17 has been successfully installed and verified.
+  [ACT: finish]  task_completed=true

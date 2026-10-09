@@ -1,0 +1,141 @@
+======================================================================
+TASK [mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 228.27239650000047
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, thanks for reaching out. I’m John Smith, and I’m currently abroad in France. My mobile data keeps cutting out or is extremely slow, and I need a reliable, fast connection. I don’t have Wi‑Fi available, and I’m not willing to change my data plan. Could you help me troubleshoot this?
+
+[THINK/SAY #2] (tok p=6335 c=159) Sure thing, John! To get started, could you please share the phone number (or the line ID) that’s experiencing the data issues? That way I can pull up the correct account and check the line’s status for you.
+
+[USER] Sure, the line number is **555‑123‑2002**.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #7] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #8] (tok p=7212 c=360) It looks like the line **555‑123‑2002** is on the Premium Plan (15 GB/month) and has already used **15.1 GB** of data. Once you exceed the limit, the carrier throttles or cuts off data, which is why you’re seeing slow or no connectivity while abroad.
+
+Since you’re not looking to change plans, the quickest fix is to **refuel** a little extra data. The refuel rate is **$2.00 per GB** for this plan, and you can add up to 2 GB at a time.
+
+How many gigabytes would you like to add?
+
+[USER] I’d like to add 2 GB of data, please.
+
+[ACT #9] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[THINK/SAY #10] (tok p=7455 c=68) Great! I’ve added 2 GB of data to your line for **$4.00**. Your data limit is now 17 GB for this billing cycle, so you should see a reliable, fast connection again.
+
+If you run into any more issues or need further assistance, just let me know!
+
+[USER] Thanks for adding the extra data. Could you please run a speed test so we can see what kind of connection I’m getting right now?
+
+[ACT #11] run_speed_test({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'run_speed_test' not found.
+
+[ACT #12] run_speed_test({})
+
+[RESULT] Error: Tool 'run_speed_test' not found.
+
+[THINK/SAY #13] (tok p=7640 c=368) I’m glad the extra data helped! Unfortunately, I don’t have the ability to run a speed test directly from here. You can quickly check your current connection speed on your phone by opening a web browser and navigating to a site that shows your download speed (for example, speedtest.net) or by using a speed‑test app from your app store. That will give you a real‑time readout of your current data speed. 
+
+If you notice the speed is still lower than expected, let me know and we can look into other possible causes.
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] It looks like the speed test didn’t run—my phone reports “No Connection.” I’m still abroad in France and my data is on the new 2 GB refill, but I’m not seeing any internet at all. What should I try next to get a fast, reliable connection?
+
+[ACT #14] check_network_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #15] check_network_status({})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #16] (tok p=7904 c=894) I’m sorry you’re still having trouble. Let’s try a few quick checks on your phone to see what’s going on:
+
+1. **Check the status bar** – Open the status bar at the top of your screen and let me know what icons you see.  
+   * Look for:  
+     * Airplane mode (✈️) – should be off.  
+     * Signal strength (📶) – should show at least 3 bars.  
+     * Network type (5G/4G/3G).  
+     * Mobile data icon (📱 Data Enabled).  
+     * Roaming icon (if you’re abroad).  
+
+2. **Run a network status check** – If you have the “check_network_status” tool or a similar option in your phone’s settings, run it and share the output.  
+
+3. **Verify the SIM is seated** – If you can, remove and re‑insert the SIM card (reseat_sim_card) to make sure it’s properly inserted.  
+
+4. **Check APN settings** – Open your phone’s APN settings and confirm they match the carrier’s defaults. If they look wrong, reset them (reset_apn_settings) and reboot the device (reboot_device).  
+
+5. **Toggle data on/off** – Turn mobile data off and then back on again (toggle_data).  
+
+6. **Toggle roaming** – Make sure data roaming is enabled on the phone (toggle_roaming).  
+
+If you can run any of these checks and share the results, I’ll be able to pinpoint the issue and guide you to the next step.
+
+[USER] 
+
+[RESULT] Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! The status bar shows a strong 5G signal with data enabled, and the network status confirms we’re connected with excellent signal. I’ve turned roaming on, and the speed test now reports **275 Mbps**—that’s an excellent connection. 
+
+It looks like the issue is resolved. Thanks for your help!
+
+[THINK/SAY #17] (tok p=8312 c=48) Fantastic! I’m glad everything’s working smoothly now. If you need anything else—whether it’s more data, a plan change, or any other assistance—just let me know. Have a great time in France!
+
+[USER] Thank you so much! I appreciate the help. Have a great day!
+
+[THINK/SAY #18] (tok p=8381 c=38) You’re very welcome, John! Have a wonderful day and enjoy your stay in France. If you ever need anything else, I’m here to help. Take care!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=125399 completion=2727 total=128126

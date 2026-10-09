@@ -1,0 +1,251 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 281.1254771999993
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমি জন স্মিথ, ৫৫৫‑১২৩‑২০০২ নম্বরের মালিক। বর্তমানে আমি ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা মাঝে মাঝে পুরোপুরি বন্ধ হয়ে যায় অথবা খুব ধীরগতির হয়। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, আর অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi‑তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #7] (tok p=7283 c=503) আপনার ফোনে ডেটা রোমিং সক্রিয় করা দরকার, কারণ আপনি ফ্রান্সে আছেন। প্রথমে রোমিং চালু করি, তারপর আপনার ডেটা রিফুয়েল করি। আপনি কত গিগাবাইট রিফুয়েল করতে চান? (সর্বোচ্চ ২ GB পর্যন্ত)
+
+[USER] আমি ২ GB রিফুয়েল করতে চাই।
+
+[ACT #8] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[ACT #9] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[THINK/SAY #10] (tok p=7513 c=317) রোমিং চালু করা হয়েছে এবং ২ GB ডেটা রিফুয়েল করা হয়েছে। আপনার ডেটা এখন ১৭.১ GB (১৫.১ GB + ২ GB) ব্যবহারযোগ্য।  
+
+এখন আপনার ফোনে **excellent** ইন্টারনেট স্পিড পেতে, দয়া করে নিম্নলিখিত ধাপগুলো অনুসরণ করুন:
+
+1. **নেটওয়ার্ক মোড**  
+   - আপনার ফোনে *নেটওয়ার্ক মোড* “5G/4G‑প্রেফার্ড” বা “4G‑প্রেফার্ড” এ সেট করুন।  
+   - যদি আপনি ইতিমধ্যে 5G‑এ থাকেন, তাহলে এই ধাপটি এড়িয়ে যান।
+
+2. **মোবাইল ডেটা**  
+   - নিশ্চিত করুন যে *মোবাইল ডেটা* চালু আছে।  
+   - যদি ডেটা সেভার চালু থাকে, সেটি বন্ধ করুন (`toggle_data_saver_mode` OFF)।
+
+3. **রোমিং**  
+   - রোমিং ইতিমধ্যে সক্রিয়, তাই অতিরিক্ত কোনো সেটিং প্রয়োজন নেই।
+
+4. **রিবুট**  
+   - উপরের সব সেটিংস প্রয়োগের পর আপনার ফোনটি রিবুট করুন (`reboot_device`)।
+
+এই ধাপগুলো সম্পন্ন করার পর আপনার ফোনে **excellent** স্পিড পাওয়া উচিত। যদি এখনও সমস্যা থাকে, আমাকে জানান, আমি আরও সহায়তা করব।
+
+[USER] 
+
+[RESULT] Failed to set network mode: '5G/4G-প্রেফার্ড' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] Sure, let me set the network mode to the best available option.  
+
+Would you like me to change it to “4G/5G‑Preferred” (the tool’s accepted value is `4g_5g_preferred`)?
+
+[THINK/SAY #11] (tok p=7885 c=310) দয়া করে আপনার ফোনে নেটওয়ার্ক মোড “4G/5G‑Preferred” (টুলের মান `4g_5g_preferred`) এ সেট করুন।  
+এটি করতে:
+
+1. **সেটিংস** → **মোবাইল নেটওয়ার্ক** → **নেটওয়ার্ক মোড**  
+2. “4G/5G‑Preferred” নির্বাচন করুন।  
+
+এরপর আপনার ফোনটি রিবুট করুন (`reboot_device`) যাতে সেটিংস কার্যকর হয়।  
+
+যদি রিবুটের পরও স্পিড “excellent” না হয়, আমাকে জানান—আমি আরও সহায়তা করব।
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] 
+
+[RESULT] Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] I’ve set the network mode to “4G/5G‑Preferred” and rebooted the phone. I ran a speed test, but it returned “No Connection.” Could you let me know what to try next?
+
+[ACT #12] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #13] check_status_bar({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #14] (tok p=8184 c=3933) দারুণ! এখন আপনার ফোনে “No Connection” দেখাচ্ছে, তাই আমরা কয়েকটি মৌলিক চেক‑ইন করব। অনুগ্রহ করে নিচের ধাপগুলো একে একে অনুসরণ করুন এবং প্রতিটি ধাপের পরে আমাকে ফলাফল জানান। এতে আমরা দ্রুত সমস্যার মূল কারণ খুঁজে বের করতে পারব।
+
+1. **SIM কার্ডের অবস্থা**  
+   - আপনার ফোনে *SIM কার্ড স্ট্যাটাস* চেক করুন।  
+   - যদি “Missing” বা “Locked” দেখায়, তাহলে SIM‑টি বের করে আবার ঢোকান অথবা PIN/PUK কোড সঠিক কিনা নিশ্চিত করুন।  
+
+2. **এয়ারপ্লেন মোড**  
+   - নিশ্চিত করুন এয়ারপ্লেন মোড OFF আছে।  
+
+3. **মোবাইল ডেটা**  
+   - ডেটা সুইচটি ON আছে কিনা চেক করুন।  
+
+4. **রোমিং**  
+   - রোমিং চালু আছে কিনা নিশ্চিত করুন (আপনি ইতিমধ্যে রোমিং সক্রিয় করেছেন, তবে আবারও চেক করুন)।  
+
+5. **ডেটা সেভার**  
+   - ডেটা সেভার ON থাকলে তা OFF করুন।  
+
+6. **VPN**  
+   - যদি VPN চালু থাকে, তাহলে তা DISCONNECT করুন।  
+
+7. **Wi‑Fi Calling**  
+   - Wi‑Fi Calling ON থাকলে OFF করুন।  
+
+8. **APN সেটিংস**  
+   - APN সঠিক আছে কিনা চেক করুন। যদি “Incorrect” বা “Missing” দেখায়, তাহলে **Reset APN Settings** করুন এবং ফোনটি **Reboot** করুন।  
+
+9. **নেটওয়ার্ক মোড**  
+   - আপনি ইতিমধ্যে “4G/5G‑Preferred” সেট করেছেন, তবে নিশ্চিত করুন ফোনটি 4G/5G‑এ সংযুক্ত আছে।  
+
+10. **স্পিড টেস্ট**  
+    - সব সেটিংস ঠিক থাকলে আবার **Speed Test** চালান।  
+
+প্রতিটি ধাপের পরে আমাকে ফলাফল জানান (যেমন “SIM active”, “Data ON”, “VPN OFF” ইত্যাদি)। যদি কোনো ধাপে সমস্যা দেখা দেয়, আমাকে জানান, আমি আরও নির্দিষ্ট নির্দেশনা দেব।
+
+[USER] 
+
+[RESULT] Your SIM card is active and working.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Data Saver mode is OFF.
+
+[USER] 
+
+[RESULT] VPN is ON and connected. Details: {'server_address': '192.168.1.1', 'protocol': 'OpenVPN', 'server_performance': <PerformanceLevel.POOR: 'poor'>}
+
+[USER] 
+
+[RESULT] Wi-Fi Calling is currently turned OFF.
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] VPN disconnected successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] **ধাপ ১ – SIM কার্ডের অবস্থা**  
+SIM কার্ড সক্রিয় এবং কাজ করছে।  
+
+**ধাপ ২ – এয়ারপ্লেন মোড**  
+এয়ারপ্লেন মোড OFF।  
+
+**ধাপ ৩ – মোবাইল ডেটা**  
+মোবাইল ডেটা ON।  
+
+**ধাপ ৪ – রোমিং**  
+রোমিং এখন ON (পূর্বে OFF ছিল, আমি চালু করেছি)।  
+
+**ধাপ ৫ – ডেটা সেভার**  
+ডেটা সেভার OFF।  
+
+**ধাপ ৬ – VPN**  
+VPN OFF করেছি।  
+
+**ধাপ ৭ – Wi‑Fi Calling**  
+Wi‑Fi Calling OFF।  
+
+**ধাপ ৮ – APN সেটিংস**  
+APN সঠিক আছে, তাই রিসেট করার দরকার নেই।  
+
+**ধাপ ৯ – নেটওয়ার্ক মোড**  
+নেটওয়ার্ক মোড 4G/5G‑Preferred, এবং ফোন 5G‑এ সংযুক্ত।  
+
+**ধাপ ১০ – স্পিড টেস্ট**  
+স্পিড টেস্টে 275 Mbps পাওয়া গেছে, যা “excellent” স্পিড।  
+
+সব ধাপ সম্পন্ন! আপনার মোবাইল ডেটা এখন দ্রুত ও স্থিতিশীল। যদি আর কোনো সহায়তা দরকার হয়, জানাবেন।
+
+[THINK/SAY #15] (tok p=8977 c=101) দারুণ! সব ধাপ সফলভাবে সম্পন্ন হয়েছে এবং আপনার ডেটা এখন **275 Mbps** “excellent” স্পিডে চলছে।  
+
+যদি ভবিষ্যতে কোনো প্রশ্ন থাকে বা অন্য কোনো সহায়তা দরকার হয়, আমাকে জানাতে দ্বিধা করবেন না। আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনার সহায়তায় সবকিছু ঠিকঠাক হয়েছে। ভবিষ্যতে যদি আবার কোনো সমস্যা হয়, আমি অবশ্যই যোগাযোগ করব। আপনার দিনটিও শুভ হোক!
+
+[THINK/SAY #16] (tok p=9095 c=66) আপনাকে স্বাগতম! আপনার সমস্যাটি সমাধান করতে পেরে আনন্দিত। ভবিষ্যতে কোনো প্রশ্ন বা সহায়তার প্রয়োজন হলে যেকোনো সময় যোগাযোগ করুন। আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনার দিনটিও শুভ হোক!
+
+[THINK/SAY #17] (tok p=9163 c=39) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=123418 completion=8212 total=131630

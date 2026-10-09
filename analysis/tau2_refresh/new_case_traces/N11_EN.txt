@@ -1,0 +1,159 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 127.01922099999956
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, I’m John Smith. I’m currently in France and my mobile data keeps cutting out or is extremely slow. I need a reliable, fast connection—nothing less than excellent speed. Can you help me sort this out?
+
+[THINK/SAY #2] (tok p=6314 c=130) Sure thing, John! To help you troubleshoot the data issue, I’ll need to locate your account. Could you please provide the phone number associated with your line (or your customer ID if you have it handy)?
+
+[USER] Sure, the phone number on the account is 555‑123‑2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #7] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #8] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[ACT #9] get_data_usage({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "data_used_gb": "8.7", "data_limit_gb": "15.0", "data_refueling_gb": "0.0", "cycle_end_date": "2025-02-28"}
+
+[THINK/SAY #10] (tok p=7331 c=513) Great news—your line’s roaming is now enabled, so you should be able to use data while in France.  
+Let’s make sure everything else is set up for the fastest possible connection.
+
+**Here’s what to check on your phone:**
+
+1. **Mobile data is turned on**  
+   - Go to Settings → Mobile data (or Cellular data) and confirm the switch is ON.  
+   - If it’s OFF, toggle it ON.
+
+2. **Data saver mode**  
+   - Settings → Data usage (or Mobile data) → Data saver.  
+   - If it’s ON, turn it OFF. Data saver can throttle speed.
+
+3. **Network mode preference**  
+   - Settings → Mobile network → Network mode.  
+   - Make sure it’s set to “4G/5G preferred” (or “5G/4G”).  
+   - If it’s stuck on 2G/3G, switch it to a higher‑speed mode.
+
+4. **Check signal strength**  
+   - Look at the status bar: you should see a 4‑bar or 5‑bar signal with a 4G/5G icon.  
+   - If you only see a 2G/3G icon, the phone is connecting to a slower network.
+
+5. **Run a quick speed test**  
+   - Open a browser or a speed‑test app and see what download speed you get.  
+   - If it’s still “poor” or “fair,” the issue may be on the carrier side.
+
+If after doing all of the above you’re still experiencing slow or intermittent data, let me know. I can check your line’s data usage and plan details to see if you’re hitting any limits or if there’s a service‑related issue on our end.
+
+[USER] 
+
+[RESULT] Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] Thanks for enabling roaming. I just checked my phone’s status bar: it shows a single bar of signal, labeled 2G, with data enabled. I’m also connected to a VPN at the moment. The battery is at about 80 %. Let me know what you’d like me to try next.
+
+[ACT #11] set_network_mode_preference({"mode": "4g_5g_preferred"})
+
+[RESULT] Error: Tool 'set_network_mode_preference' not found.
+
+[THINK/SAY #12] (tok p=7834 c=606) It looks like your phone is still stuck on a 2G network, which is why the data speed is so low. Let’s get it back to a faster 4G/5G connection.
+
+**Here’s what to do next:**
+
+1. **Switch the network mode to 4G/5G**  
+   - Open **Settings** → **Mobile network** (or **Cellular network**).  
+   - Tap **Network mode** (or **Preferred network type**).  
+   - Choose **4G/5G preferred** (or “5G/4G”).  
+   - If you only see “2G” or “3G” options, look for an “Advanced” or “More” button that shows the full list.
+
+2. **Turn off the VPN**  
+   - Go to **Settings** → **VPN**.  
+   - Disable the VPN you’re currently connected to.  
+   - VPNs can add latency and sometimes interfere with mobile data.
+
+3. **Disable Data Saver (if it’s on)**  
+   - Settings → **Mobile data** → **Data saver**.  
+   - Make sure it’s turned OFF.
+
+4. **Check signal strength again**  
+   - After you’ve changed the network mode, wait a minute or two.  
+   - Look at the status bar: you should see a 4‑bar or 5‑bar signal with a 4G/5G icon.  
+   - If it still shows 2G, try toggling airplane mode OFF/ON or restarting your phone.
+
+5. **Run a quick speed test**  
+   - Open a browser or a speed‑test app and see what download speed you get.  
+   - If it’s still “poor” or “fair,” let me know and we’ll dig deeper.
+
+Give those steps a try and let me know how it goes. If the signal stays on 2G or the speed remains slow, we’ll look into any carrier‑side issues or plan limits.
+
+[USER] 
+
+[RESULT] Failed to set network mode: '4G/5G preferred' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver mode is OFF.
+
+[USER] 
+
+[RESULT] Wi-Fi is turned OFF.
+
+[USER] 
+
+[RESULT] VPN is ON and connected. Details: {'server_address': '192.168.1.1', 'protocol': 'OpenVPN', 'server_performance': <PerformanceLevel.POOR: 'poor'>}
+
+[USER] 
+
+[RESULT] VPN disconnected successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! After switching to 4G/5G mode and turning off the VPN, the status bar now shows a 5G signal with excellent strength. I ran a speed test and got 275 Mbps—definitely excellent. The data saver is already off, Wi‑Fi is off, and everything looks good. Is there anything else you’d like me to check?
+
+[THINK/SAY #13] (tok p=8338 c=65) Fantastic! It sounds like everything is back to full speed. If you run into any other questions—whether about your plan, billing, or anything else—just let me know. Otherwise, enjoy your fast 5G connection!
+
+[USER] Thanks! I’ll let you know if anything else comes up. Have a great day!
+
+[THINK/SAY #14] (tok p=8412 c=26) You’re welcome, John! Have a great day, and feel free to reach out anytime. Take care!
+
+[USER] Thank you! Take care.
+
+[THINK/SAY #15] (tok p=8450 c=27) You’re welcome! Take care!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=102715 completion=2208 total=104923

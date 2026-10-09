@@ -1,0 +1,188 @@
+diff --git a/evaluation/run_eval.py b/evaluation/run_eval.py
+index 8424ab4..7c7228f 100644
+--- a/evaluation/run_eval.py
++++ b/evaluation/run_eval.py
+@@ -1,7 +1,9 @@
+ import asyncio
+ import os
+ import shutil
++import subprocess
+ import sys
++import time
+ from typing import List
+ import json
+ import yaml
+@@ -83,13 +85,16 @@ def load_dependencies(runtime: Runtime) -> List[str]:
+     return dependencies
+ 
+ 
+-def init_task_env(runtime: Runtime, hostname: str, env_llm_config: LLMConfig):
++def init_task_env(runtime: Runtime, hostname: str, env_llm_config: LLMConfig, lang: str = 'en'):
++    # The newline goes first: a `VAR=value` prefix only applies to the command right
++    # after it, so the variables must sit directly before init.sh to reach it (and the
++    # NPCs it launches). Upstream #1063 put `echo` in between, so init.sh got none of them.
+     command = (
++        "echo '' | sudo tee -a /etc/hosts > /dev/null && "
+         f"SERVER_HOSTNAME={hostname} "
+         f"LITELLM_API_KEY={env_llm_config.api_key.get_secret_value() if env_llm_config.api_key else None} "
+         f"LITELLM_BASE_URL={env_llm_config.base_url} "
+         f"LITELLM_MODEL={env_llm_config.model} "
+-        "echo "" | sudo tee -a /etc/hosts && "
+         "bash /utils/init.sh"
+     )
+     action = CmdRunAction(command=command)
+@@ -98,6 +103,71 @@ def init_task_env(runtime: Runtime, hostname: str, env_llm_config: LLMConfig):
+     obs = runtime.run_action(action)
+     logger.info(obs, extra={'msg_type': 'OBSERVATION'})
+     assert obs.exit_code == 0
++    wait_for_service_resets()
++    restart_npcs(runtime, hostname, env_llm_config, lang)
++
++
++def restart_npcs(runtime: Runtime, hostname: str, env_llm_config: LLMConfig, lang: str = 'en'):
++    """init.sh starts the NPCs while api-server is still resetting RocketChat in the
++    background, and from inside the OpenHands shell session. They came up silent (they never
++    answered the agent). Once the resets are done, restart them fully detached (setsid) so
++    they log in to the final, reset RocketChat and outlive the init command."""
++    check = runtime.run_action(CmdRunAction(command='test -f /npc/scenarios.json'))
++    if check.exit_code != 0:
++        return
++    if lang == 'bn':
++        # the examinee now writes Bangla; NPC coworkers must answer in Bangla too
++        patch = (
++            "import json;p='/npc/scenarios.json';d=json.load(open(p,encoding='utf8'));"
++            "[v.__setitem__('strategy_hint',v.get('strategy_hint','')+' IMPORTANT: The person talking to you writes in Bengali (Bangla). "
++            "Always reply in Bengali script. Keep personal names, URLs and file paths in English.') for v in d.values()];"
++            "json.dump(d,open(p,'w',encoding='utf8'),ensure_ascii=False,indent=2)"
++        )
++        b64 = base64.b64encode(patch.encode()).decode()
++        act = CmdRunAction(command=f"echo {b64} | base64 -d | python_default")
++        act.set_hard_timeout(60)
++        o = runtime.run_action(act)
++        logger.info(f'NPC Bangla patch exit={o.exit_code}')
++    command = (
++        "pkill -f run_one_npc.py; sleep 1; "
++        f"SERVER_HOSTNAME={hostname} "
++        f"LITELLM_API_KEY={env_llm_config.api_key.get_secret_value() if env_llm_config.api_key else None} "
++        f"LITELLM_BASE_URL={env_llm_config.base_url} "
++        f"LITELLM_MODEL={env_llm_config.model} "
++        "setsid nohup python_default /npc/run_multi_npc.py > /tmp/npc_launch.log 2>&1 < /dev/null; "
++        "pgrep -fc run_one_npc.py"
++    )
++    action = CmdRunAction(command=command)
++    action.set_hard_timeout(300)
++    obs = runtime.run_action(action)
++    logger.info(f'NPC restart: {obs.content[-200:]!r}')
++
++
++def wait_for_service_resets(timeout: int = 900):
++    """init.sh asks api-server to reset services, but RocketChat and Plane resets run in
++    background threads and init.sh's own health wait can pass before they start. Wait until
++    api-server runs no reset job, so the agent never starts on a half-reset environment.
++    (Only possible when the servers share this Docker host; otherwise this returns at once.)"""
++    markers = ('make reset', 'restore.sh', 'mongorestore', 'docker compose', 'setup.sh')
++    deadline = time.time() + timeout
++    time.sleep(1)
++    while time.time() < deadline:
++        top = subprocess.run(['docker', 'top', 'api-server'], capture_output=True, text=True).stdout
++        if not any(m in top for m in markers):
++            break
++        time.sleep(2)
++    else:
++        logger.warning(f'service resets still running after {timeout}s')
++    renew_gitlab_token()
++
++
++def renew_gitlab_token():
++    """A GitLab reset restores the image's root-token, which expired in Nov 2025 (graders
++    would silently score 0). Extend it again (see tac-docker/harness/renew_gitlab_token.sh)."""
++    script = '/opt/tac-docker/harness/renew_gitlab_token.sh'
++    if os.path.exists(script):
++        p = subprocess.run(['bash', script], capture_output=True, text=True)
++        logger.info(f'gitlab token: {(p.stdout or p.stderr).strip()}')
+ 
+ 
+ def codeact_user_response(state: State) -> str:
+@@ -123,10 +193,32 @@ def codeact_user_response(state: State) -> str:
+     return msg
+ 
+ 
++def install_instruction(runtime: Runtime, task_short_name: str, instruction_dir: str):
++    """Replace the image's English /instruction/task.md with the translated one, and check."""
++    import hashlib
++    name = task_short_name[:-len('-image')] if task_short_name.endswith('-image') else task_short_name
++    path = os.path.join(instruction_dir, name, 'task.md')
++    raw = open(path, 'rb').read()
++    b64 = base64.b64encode(raw).decode()
++    # long one-line commands get mangled by the runtime's shell, so send it in small pieces
++    runtime.run_action(CmdRunAction(command="rm -f /tmp/task_bn.b64"))
++    for i in range(0, len(b64), 800):
++        runtime.run_action(CmdRunAction(command=f"printf %s {b64[i:i + 800]} >> /tmp/task_bn.b64"))
++    act = CmdRunAction(command="base64 -d /tmp/task_bn.b64 > /instruction/task.md && rm -f /tmp/task_bn.b64 && sha256sum /instruction/task.md")
++    act.set_hard_timeout(60)
++    obs = runtime.run_action(act)
++    ok = obs.exit_code == 0 and hashlib.sha256(raw).hexdigest() in obs.content
++    logger.info(f'instruction override from {path}: {"ok" if ok else "FAILED"}')
++    assert ok, 'could not install the translated instruction'
++
++
+ def run_solver(runtime: Runtime, task_name: str, config: OpenHandsConfig, dependencies: List[str],
+                save_final_state: bool, state_dir: str,
+-               save_screenshots: bool, screenshots_dir: str) -> State:
+-    instruction = "Complete the task in /instruction/task.md"
++               save_screenshots: bool, screenshots_dir: str, lang: str = 'en') -> State:
++    if lang == 'bn':
++        instruction = "/instruction/task.md ফাইলে থাকা কাজটি সম্পন্ন করুন"
++    else:
++        instruction = "Complete the task in /instruction/task.md"
+ 
+     if 'gitlab' in dependencies:
+         instruction += "\n\nGitlab username is 'root' and password is 'theagentcompany'"
+@@ -210,6 +302,19 @@ if __name__ == '__main__':
+         default=None,
+         help='LLM config for evaluation environment (NPC & llm-based evaluator)',
+     )
++    parser.add_argument(
++        '--instruction-dir',
++        type=str,
++        default=None,
++        help='Folder with <task>/task.md files that replace the English /instruction/task.md of the image',
++    )
++    parser.add_argument(
++        '--lang',
++        type=str,
++        default='en',
++        choices=['en', 'bn'],
++        help='Language of the run. bn: Bangla instruction, Bangla opening message, NPCs reply in Bangla',
++    )
+     parser.add_argument(
+         '--build-image-only',
+         type=bool,
+@@ -270,7 +375,7 @@ if __name__ == '__main__':
+     runtime: Runtime = create_runtime(config)
+     call_async_from_sync(runtime.connect)
+ 
+-    init_task_env(runtime, args.server_hostname, env_llm_config)
++    init_task_env(runtime, args.server_hostname, env_llm_config, args.lang)
+ 
+     dependencies = load_dependencies(runtime)
+     logger.info(f"Service dependencies: {dependencies}")
+@@ -281,12 +386,16 @@ if __name__ == '__main__':
+         logger.error(f"Failed to pre-login: {e}")
+ 
+         # before giving up, let's try to init and login again
+-        init_task_env(runtime, args.server_hostname, env_llm_config)
++        init_task_env(runtime, args.server_hostname, env_llm_config, args.lang)
+         pre_login(runtime, dependencies, save_screenshots=True, screenshots_dir=os.path.join(os.path.abspath(args.outputs_path), "screenshots"))
+ 
++    if args.instruction_dir:
++        install_instruction(runtime, task_short_name, args.instruction_dir)
++
+     state = run_solver(runtime, task_short_name, config, dependencies,
+                        save_final_state=True, state_dir=os.path.abspath(args.outputs_path),
+-                       save_screenshots=True, screenshots_dir=os.path.join(os.path.abspath(args.outputs_path), "screenshots"))
++                       save_screenshots=True, screenshots_dir=os.path.join(os.path.abspath(args.outputs_path), "screenshots"),
++                       lang=args.lang)
+ 
+     # this path is the absolute path in the runtime container
+     trajectory_path = f'/outputs/traj_{task_short_name}.json'

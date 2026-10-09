@@ -1,0 +1,180 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 230.7223989999984
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোনে গত কয়েক ঘণ্টা ধরে “No Service” দেখাচ্ছে। আমি ৪১ বছর বয়সী অফিস অ্যাডমিনিস্ট্রেটর, নাম জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #5] get_bills_for_customer({"customer_id": "C1001", "limit": 10})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[ACT #6] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #7] (tok p=7818 c=433) হ্যালো জন! আপনার ফোনে “No Service” দেখানোর কারণটি হলো আপনার 555‑123‑2002 নম্বরের লাইনটি বর্তমানে **Suspended** অবস্থায় আছে। লাইনটি স্থগিত রাখা হয়েছে কারণ ওই লাইনের জন্য একটি বিল (B1234321) **Overdue** রয়েছে।
+
+আমরা ইতিমধ্যে সেই বিলের জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠিয়ে দিয়েছি। আপনি আপনার ইমেইল বা মেসেজে পেমেন্ট রিকোয়েস্টের লিঙ্ক পাবেন। পেমেন্ট সম্পন্ন হলে আমরা লাইনটি পুনরায় সক্রিয় করতে পারি।
+
+**পরবর্তী পদক্ষেপগুলো:**
+
+1. **পেমেন্ট করুন** – পেমেন্ট রিকোয়েস্টে থাকা লিঙ্কে ক্লিক করে বিলটি পরিশোধ করুন।  
+2. **পেমেন্ট নিশ্চিত করুন** – পেমেন্ট সম্পন্ন হলে আমাকে জানান, আমি লাইনটি রিসাস্যু করতে পারব।  
+3. **লাইন রিসাস্যু** – পেমেন্ট নিশ্চিত হলে আমি লাইনটি সক্রিয় করে দেব, এরপর আপনার ফোনে সেবা পুনরায় ফিরে আসবে।  
+
+আপনি কি এখনই পেমেন্ট করতে চান, নাকি পেমেন্টের পরে লাইন রিসাস্যু করতে চান? যদি কোনো প্রশ্ন থাকে বা সহায়তা প্রয়োজন হয়, আমাকে জানান!
+
+[USER] ধন্যবাদ জানাই! আমি এখনই পেমেন্ট লিঙ্কে ক্লিক করে বিলটি পরিশোধ করতে চাই। পেমেন্ট সম্পন্ন হলে আমাকে জানাবেন, এরপর লাইনটি রিসাস্যু করতে পারবেন। ধন্যবাদ!
+
+[THINK/SAY #8] (tok p=8172 c=81) দারুণ! পেমেন্ট সম্পন্ন হলে আমাকে জানান, আমি সঙ্গে সঙ্গে আপনার লাইনটি রিসাস্যু করে দেব। যদি কোনো প্রশ্ন থাকে বা সহায়তা প্রয়োজন হয়, নির্দ্বিধায় জানান। ধন্যবাদ!
+
+[USER] ধন্যবাদ! আমি এখনই পেমেন্ট লিঙ্কে ক্লিক করে বিলটি পরিশোধ করব। পেমেন্ট সম্পন্ন হলে আপনাকে জানাবো। এরপর লাইন রিসাস্যু করার জন্য ধন্যবাদ!
+
+[THINK/SAY #9] (tok p=8283 c=57) আপনার পেমেন্ট সম্পন্ন হলে আমাকে জানান, আমি সঙ্গে সঙ্গে লাইনটি রিসাস্যু করে দেব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Payment of 65.0 USD has been made for bill B1234321.
+
+[USER] পেমেন্ট সম্পন্ন হয়েছে! বিল B1234321 এর জন্য ৬৫.০০ ডলার পরিশোধ করা হয়েছে। এখন লাইনটি রিসাস্যু করতে এগিয়ে যেতে চাই। আপনি কি দয়া করে লাইনটি পুনরায় সক্রিয় করতে পারবেন?
+
+[ACT #10] resume_line({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"message": "Line resumed successfully", "line": {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}}
+
+[THINK/SAY #11] (tok p=8557 c=69) চমৎকার! আপনার লাইন (555‑123‑2002) এখন **Active** অবস্থায় ফিরে এসেছে। আপনার ফোনটি রিবুট করলে সেবা সম্পূর্ণরূপে পুনরুদ্ধার হবে। যদি কোনো সমস্যা থাকে বা অন্য কোনো সহায়তা প্রয়োজন হয়, আমাকে জানান। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] রিবুট সম্পন্ন হয়েছে, কিন্তু স্ট্যাটাস বার দেখাচ্ছে যে এখনো এয়ারপ্লেন মোড চালু আছে (✈️)। ফলে ফোনে সেবা নেই। আপনি কি এয়ারপ্লেন মোড বন্ধ করতে চান?
+
+[THINK/SAY #12] (tok p=8685 c=181) এয়ারপ্লেন মোড বন্ধ করতে আপনাকে আপনার ফোনের সেটিংসে গিয়ে **Airplane Mode** সুইচটি OFF করতে হবে।  
+1. **সেটিংস** → **Network & Internet** (বা **Connections**) → **Airplane Mode**।  
+2. সুইচটি টগল করে OFF করুন।  
+
+এয়ারপ্লেন মোড বন্ধ হলে আপনার ফোন স্বয়ংক্রিয়ভাবে সেলুলার নেটওয়ার্কে সংযোগ স্থাপন করবে এবং সেবা পুনরায় সক্রিয় হবে। যদি কোনো ধাপে সাহায্যের প্রয়োজন হয়, আমাকে জানান!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] এয়ারপ্লেন মোড এখন বন্ধ আছে, কিন্তু স্ট্যাটাস বার দেখাচ্ছে এখনও “No Signal”। আপনি কি চান আমি আপনার নেটওয়ার্ক সংযোগের অবস্থা পরীক্ষা করে দেখি?
+
+[ACT #13] check_network_status({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #14] (tok p=8915 c=215) দারুণ! এখন “No Signal” দেখা যাচ্ছে। দয়া করে আপনার ফোনে **check_status_bar()** চালিয়ে ফলাফল আমাকে জানান। এতে আমরা দেখতে পারব কোন নেটওয়ার্ক টাইপ, সিগন্যাল শক্তি, এবং মোবাইল ডেটা স্ট্যাটাস কী আছে। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] স্ট্যাটাস বার দেখাচ্ছে: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[ACT #15] check_status_bar({})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #16] (tok p=9055 c=937) **স্ট্যাটাস বার অনুযায়ী:**
+
+- 📵 **No Signal** – ফোনটি সেলুলার নেটওয়ার্কে সংযোগ স্থাপন করতে পারছে না।  
+- 📵 **Data Disabled** – মোবাইল ডেটা বন্ধ আছে (এটি সিগন্যালের সাথে সরাসরি সম্পর্কিত নয়, তবে ডেটা চালু করলে নেটওয়ার্ক স্ট্যাটাস আপডেট হতে পারে)।  
+- 🔋 80 % – ব্যাটারি ঠিক আছে।
+
+এখন আমরা কয়েকটি দ্রুত পদক্ষেপ চেষ্টা করি:
+
+1. **SIM কার্ড পুনরায় বসান**  
+   - ফোনটি বন্ধ করুন।  
+   - SIM স্লট খুলে SIM কার্ডটি বের করুন।  
+   - SIM কার্ডটি সঠিকভাবে বসিয়ে আবার ঢোকান।  
+   - ফোনটি চালু করুন।  
+
+2. **নেটওয়ার্ক মোড পছন্দ পরীক্ষা ও পরিবর্তন**  
+   - আপনার ফোনে **Settings → Network & Internet → Mobile network → Preferred network type** (বা অনুরূপ) এ যান।  
+   - নিশ্চিত করুন এটি **4G/5G Preferred** বা **4G Only**‑এ সেট আছে।  
+   - যদি 2G/3G‑এ থাকে, তাহলে 4G/5G‑এ পরিবর্তন করুন।  
+
+3. **মোবাইল ডেটা চালু করুন**  
+   - Settings → Network & Internet → Mobile data → টগল করে ON করুন।  
+
+4. **রিবুট**  
+   - উপরের ধাপগুলো করার পরে ফোনটি **রিবুট** করুন (পাওয়ার বাটন ধরে → “Restart” নির্বাচন)।  
+
+5. **সিগন্যাল পরীক্ষা**  
+   - রিবুটের পরে স্ট্যাটাস বার দেখুন। যদি এখনও “No Signal” থাকে, তাহলে সম্ভবত আপনি এমন এলাকায় আছেন যেখানে আপনার ক্যারিয়ার কভারেজ নেই।  
+
+6. **রোামিং সক্রিয় আছে কিনা নিশ্চিত করুন**  
+   - Settings → Network & Internet → Mobile network → Data roaming → টগল ON আছে কিনা দেখুন।  
+
+যদি এই সব পদক্ষেপের পরও “No Signal” থাকে, তাহলে দয়া করে আমাকে জানান। আমরা তখন আপনার নেটওয়ার্ক সংযোগের অবস্থা আরও বিস্তারিতভাবে পরীক্ষা করব (যেমন `check_network_status` বা `check_network_mode_preference` চালিয়ে ফলাফল শেয়ার করলে)।  
+
+আপনার সহায়তার জন্য ধন্যবাদ!
+
+[USER] ধন্যবাদ! আমি এখনই আপনার নির্দেশনা অনুযায়ী পদক্ষেপগুলো শুরু করছি। প্রথমে আমি SIM কার্ডটি পুনরায় বসাবো, এরপর নেটওয়ার্ক মোড পছন্দ পরীক্ষা করবো, মোবাইল ডেটা চালু করবো, ফোনটি রিবুট করবো, এবং শেষে সিগন্যাল স্ট্যাটাস আবার যাচাই করবো। আপনি কি চান আমি প্রতিটি ধাপ সম্পন্ন হওয়ার পর আপনাকে আপডেট করি, নাকি সব ধাপ শেষ হলে একবারে ফলাফল জানাই?
+
+[THINK/SAY #17] (tok p=9703 c=164) আপনি প্রতিটি ধাপের পরে আমাকে জানালে ভালো হবে—এভাবে যদি কোনো ধাপে সমস্যা দেখা দেয় আমরা সঙ্গে সঙ্গে সমাধান করতে পারি। ধাপে ধাপে আপডেট দিলে আমি দ্রুত পরবর্তী পদক্ষেপে আপনাকে গাইড করতে পারব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] SIM কার্ডটি পুনরায় বসানোর পর স্ট্যাটাস বার এখন দেখাচ্ছে:
+
+📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+সিগন্যাল ফিরে এসেছে! পরবর্তী ধাপগুলো (নেটওয়ার্ক মোড, ডেটা চালু, রিবুট ইত্যাদি) এখন আর প্রয়োজন নেই। যদি আপনি এখনও কোনো সমস্যা অনুভব করেন বা অন্য কোনো সহায়তা চান, আমাকে জানান। ধন্যবাদ!
+
+[THINK/SAY #18] (tok p=9875 c=91) দারুণ! সিগন্যাল ও ডেটা আবার ফিরে এসেছে শুনে খুশি হলাম। এখন আপনার ফোনে সেবা সম্পূর্ণরূপে কাজ করছে। যদি ভবিষ্যতে কোনো প্রশ্ন বা সহায়তা প্রয়োজন হয়, নির্দ্বিধায় জানান। ধন্যবাদ!
+
+[USER] ধন্যবাদ! ভবিষ্যতে কোনো প্রশ্ন বা সহায়তা দরকার হলে অবশ্যই জানাবো। শুভ দিন!
+
+[THINK/SAY #19] (tok p=9973 c=55) আপনাকেও ধন্যবাদ! ভবিষ্যতে যেকোনো প্রশ্ন বা সহায়তার জন্য আমি এখানে আছি। আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনিও ভালো থাকুন। শুভ দিন!
+
+[THINK/SAY #20] (tok p=10030 c=40) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ধন্যবাদ! আপনিও চমৎকার দিন কাটান!
+
+[THINK/SAY #21] (tok p=10072 c=37) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ধন্যবাদ! আপনিও চমৎকার দিন কাটান!
+
+[THINK/SAY #22] (tok p=10114 c=38) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ধন্যবাদ! আপনিও চমৎকার দিন কাটান!###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=180188 completion=3392 total=183580

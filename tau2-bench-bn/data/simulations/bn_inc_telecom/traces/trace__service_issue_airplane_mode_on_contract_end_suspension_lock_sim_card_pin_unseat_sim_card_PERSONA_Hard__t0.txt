@@ -1,0 +1,65 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 20.34858560000066
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] নমস্কার। আমি খুব চিন্তিত হয়ে আছি। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে। আমি কাউকে ফোন করতে পারছি না, আর আমার নাতি-নাতনিদের সাথেও যোগাযোগ করতে পারছি না। দয়া করে আমাকে একটু সাহায্য করুন।
+
+[THINK/SAY #2] (tok p=7166 c=68) আমি বুঝতে পারছি আপনি খুব চিন্তিত, এবং আমি আপনাকে সাহায্য করার জন্য যথাসাধ্য চেষ্টা করব। আপনার ফোনের সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে।
+
+দয়া করে আপনার **ফোন নম্বর**, **কাস্টমার আইডি (Customer ID)** অথবা আপনার **পুরো নাম এবং জন্ম তারিখ** প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002। আমার জন্ম তারিখ মনে নেই, তবে এই তথ্যগুলো কি যথেষ্ট হবে?
+
+[THINK/SAY #3] (tok p=7286 c=67) আপনার ফোন নম্বরটি প্রদান করার জন্য ধন্যবাদ। আমি আপনার ফোন নম্বরের মাধ্যমে আপনার অ্যাকাউন্টটি খুঁজে দেখার চেষ্টা করছি। দয়া করে একটু অপেক্ষা করুন।
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2025-01-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[THINK/SAY #6] (tok p=8045 c=89) আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আমি দেখতে পাচ্ছি যে আপনার ফোন নম্বর 555-123-2002 এর সাথে যুক্ত লাইনটি বর্তমানে **Suspended** বা স্থগিত অবস্থায় আছে, যার কারণে আপনি 'No Service' দেখছেন।
+
+আমি এখন পরীক্ষা করে দেখব কেন আপনার লাইনটি স্থগিত করা হয়েছে এবং আমি এটি পুনরায় চালু করতে পারি কি না। দয়া করে একটু অপেক্ষা করুন।
+
+[USER] স্থগিত? এটা আবার কী? আমি তো তেমন কিছু করিনি। দয়া করে দেখুন কেন এমন হয়েছে। আমি খুব ভয় পাচ্ছি, আমার ফোনটা কি নষ্ট হয়ে গেল? আমার সব ছবি কি মুছে যাবে?
+
+[THINK/SAY #7] (tok p=8184 c=103) আপনি একদম চিন্তা করবেন না, আপনার ফোনটি নষ্ট হয়ে যায়নি এবং আপনার কোনো ছবি বা তথ্য মুছে যাবে না। 'স্থগিত' বা 'Suspended' মানে হলো আপনার ফোনের পরিষেবাটি সাময়িকভাবে বন্ধ রাখা হয়েছে, এটি কোনো হার্ডওয়্যার সমস্যা নয়।
+
+সাধারণত বকেয়া বিল থাকলে বা চুক্তির মেয়াদ শেষ হয়ে গেলে এমনটি হয়। আমি এখনই আপনার বিল এবং চুক্তির মেয়াদ পরীক্ষা করে দেখছি কেন এটি হয়েছে। দয়া করে একটু ধৈর্য ধরুন, আমি সব ঠিক করার চেষ্টা করছি।
+
+[USER] ঠিক আছে, আমি অপেক্ষা করছি। দয়া করে তাড়াতাড়ি দেখুন। আমি এই প্রযুক্তির বিষয়গুলো একদমই বুঝি না, তাই খুব ঘাবড়ে যাচ্ছি। আশা করি সব ঠিক হয়ে যাবে।
+
+[ACT #8] get_bills_for_customer({"customer_id": "C1001"})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #9] (tok p=9323 c=276) আমি আপনার অ্যাকাউন্টটি পরীক্ষা করে দেখেছি। আপনার লাইনটি স্থগিত হওয়ার দুটি কারণ রয়েছে:
+
+১. **বকেয়া বিল:** আপনার একটি বিল (ID: B1234321) এর পরিমাণ ৬৫.০ টাকা বকেয়া (Overdue) আছে।
+২. **চুক্তির মেয়াদ:** আপনার এই লাইনের চুক্তির মেয়াদ ৩১ জানুয়ারি ২০২৫ তারিখে শেষ হয়ে গেছে।
+
+নীতি অনুযায়ী, বকেয়া বিল পরিশোধ করলে আমি স্থগিতাদেশ তুলে দিতে পারি, কিন্তু চুক্তির মেয়াদ শেষ হয়ে গেলে আমি নিজে তা পুনরায় চালু করতে পারি না। এই বিষয়টি সমাধানের জন্য আপনাকে একজন বিশেষজ্ঞের সাথে কথা বলতে হবে।
+
+আমি আপনাকে একজন হিউম্যান এজেন্টের কাছে ট্রান্সফার করছি যিনি আপনাকে এই বিষয়ে সম্পূর্ণ সাহায্য করবেন। দয়া করে লাইনে থাকুন।
+[ACT #9] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service' on line L1002 (555-123-2002). The line is suspended due to an overdue bill (B1234321) and an expired contract (ended 2025-01-31). Since the contract has expired, the agent cannot lift the suspension. Transferring to a human agent for further resolution."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #10] (tok p=9614 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=73420 completion=702 total=74122

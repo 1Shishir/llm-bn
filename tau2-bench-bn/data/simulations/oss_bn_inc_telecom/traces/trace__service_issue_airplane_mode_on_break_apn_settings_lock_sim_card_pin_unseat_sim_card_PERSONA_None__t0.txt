@@ -1,0 +1,116 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 205.7218228999991
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] Hi, my phone has been showing “No Service” for the past few hours. I’m hoping you can help me get it back online.
+
+[THINK/SAY #2] (tok p=6384 c=102) দয়া করে আপনার ফোনের নম্বরটি আমাকে জানাবেন যাতে আমি আপনার অ্যাকাউন্টটি খুঁজে দেখতে পারি।
+
+[USER] Sure! My phone number is **555‑123‑2002**.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #7] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #8] check_status_bar({"device": "user_phone"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #9] (tok p=7251 c=750) দেখে মনে হচ্ছে আপনার লাইন (555‑123‑2002) **সক্রিয়** অবস্থায় আছে এবং কোনো সাসপেনশন নেই।  
+তবুও “No Service” দেখাচ্ছে, তাই কয়েকটি সাধারণ কারণ পরীক্ষা করা যাক:
+
+1. **এয়ারপ্লেন মোড**  
+   - আপনার ফোনে এয়ারপ্লেন মোড চালু থাকলে সব রেডিও বন্ধ হয়ে যায়।  
+   - সেটিংস → “Airplane mode” → নিশ্চিত করুন এটি **বন্ধ** আছে।  
+
+2. **SIM কার্ড**  
+   - SIM সঠিকভাবে বসানো আছে কিনা দেখুন।  
+   - ফোন বন্ধ করে SIM বের করে আবার বসিয়ে দিন (reseat SIM)।  
+
+3. **নেটওয়ার্ক মোড**  
+   - আপনার ফোন 2G‑এ থাকলে সিগন্যাল কম হতে পারে।  
+   - সেটিংস → “Mobile network” → “Network mode” → “4G/5G preferred” নির্বাচন করুন।  
+
+4. **রোমিং**  
+   - আপনি যদি ভ্রমণ করছেন, তাহলে ডেটা রোমিং চালু আছে কিনা দেখুন।  
+   - সেটিংস → “Mobile data” → “Data roaming” → চালু করুন।  
+
+5. **অ্যাপ্লিকেশন বা সফটওয়্যার সমস্যা**  
+   - ফোনটি রিবুট করলে সাময়িক সফটওয়্যার গ্লিচ দূর হতে পারে।  
+   - “Settings” → “Device” → “Restart” (বা “Power off” → “Power on”)  
+
+6. **সার্ভিস প্রোভাইডার সমস্যা**  
+   - আপনার এলাকায় নেটওয়ার্ক রক্ষণাবেক্ষণ বা আউটেজ হতে পারে।  
+   - আপনার নিকটস্থ স্টোর বা কাস্টমার সাপোর্টে যোগাযোগ করুন।  
+
+দয়া করে উপরের ধাপগুলো অনুসরণ করে দেখুন। যদি এরপরও “No Service” থাকে, তাহলে আমাকে জানান – আমরা আরও গভীরভাবে তদন্ত করব (যেমন লাইন স্ট্যাটাস, বিল ইত্যাদি)।
+
+[USER] Sounds like a good plan. Have you had a chance to try any of those steps yet? If you’ve already done them and the “No Service” message is still showing, let me know and we can dig a bit deeper.
+
+[THINK/SAY #10] (tok p=7754 c=120) আমি এখনো কোনো পদক্ষেপ গ্রহণ করিনি—এটি আপনার ফোনে করা হবে।  
+দয়া করে উপরের ধাপগুলো একে একে চেষ্টা করুন এবং আমাকে জানাবেন ফলাফল কী হয়।  
+যদি সবকিছু ঠিক থাকলেও “No Service” দেখায়, তাহলে আমরা লাইন‑এর টেকনিক্যাল স্ট্যাটাস ও বিলিং পরিস্থিতি আরও গভীরভাবে পরীক্ষা করব।
+
+[USER] Sure thing. I’ll start with the first step—checking if Airplane Mode is on. I’ll let you know what I find.
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] I’ve turned Airplane Mode off and reseated the SIM card, but the status bar still shows “No Signal” and the network status reports “no_service.”  
+Also, the SIM is currently locked with a PIN.  
+
+What would you like me to try next?
+
+[ACT #11] transfer_to_human_agents({"summary": "User has SIM locked with PIN and still no service after turning off airplane mode and reseating SIM. Unable to resolve within scope."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #12] (tok p=7966 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=78565 completion=1774 total=80339

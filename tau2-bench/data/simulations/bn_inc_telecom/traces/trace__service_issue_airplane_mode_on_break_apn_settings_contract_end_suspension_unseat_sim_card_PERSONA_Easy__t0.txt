@@ -1,0 +1,79 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 29.49784009999894
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোন নিয়ে একটু সমস্যা হচ্ছে। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে, যার কারণে আমি কোনো কল বা মেসেজ করতে পারছি না। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=7153 c=44) আমি অবশ্যই আপনাকে সাহায্য করতে পারি। আপনার ফোনের সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর, কাস্টমার আইডি অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7555 c=75) ধন্যবাদ জন স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনার ফোনে 'No Service' দেখাচ্ছে শুনে আমি দুঃখিত। সমস্যাটি চিহ্নিত করার জন্য, আমি প্রথমে আপনার ফোনের স্ট্যাটাস বার পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে আপনার ফোনের `check_status_bar` টুলটি ব্যবহার করুন এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] আমি স্ট্যাটাস বারটি চেক করলাম। সেখানে দেখাচ্ছে যে 'Airplane Mode' চালু আছে এবং ব্যাটারি ৮০%।
+
+[THINK/SAY #5] (tok p=7664 c=43) আপনার ফোনে 'Airplane Mode' চালু থাকার কারণেই সম্ভবত আপনি কোনো সার্ভিস পাচ্ছেন না। অনুগ্রহ করে আপনার ফোনের `toggle_airplane_mode` টুলটি ব্যবহার করে এটি বন্ধ করুন এবং দেখুন সার্ভিস ফিরে এসেছে কি না।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি এয়ারপ্লেন মোড বন্ধ করলাম, কিন্তু এখনও সার্ভিস ফিরে আসেনি। স্ট্যাটাস বারে দেখাচ্ছে 'No Signal' এবং 'Data Disabled'। এখন আমি কী করব?
+
+[THINK/SAY #6] (tok p=7752 c=55) এয়ারপ্লেন মোড বন্ধ করার পরেও সার্ভিস না আসায় আমি দুঃখিত। এখন আমরা আপনার সিম কার্ডটি পরীক্ষা করে দেখব। অনুগ্রহ করে আপনার ফোনের `check_sim_status` টুলটি ব্যবহার করুন এবং আমাকে জানান আপনার সিম কার্ডের বর্তমান অবস্থা কী।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] আমি সিম স্ট্যাটাস চেক করলাম এবং দেখাচ্ছে যে ফোনে কোনো সিম কার্ড শনাক্ত করা যাচ্ছে না (No SIM card detected)।
+
+[THINK/SAY #7] (tok p=7841 c=65) সিম কার্ড শনাক্ত না হওয়ার কারণে আপনি সার্ভিস পাচ্ছেন না। অনেক সময় সিম কার্ডটি সঠিকভাবে বসানো না থাকলে এমন হতে পারে। অনুগ্রহ করে আপনার ফোনের `reseat_sim_card` টুলটি ব্যবহার করুন (অর্থাৎ সিম কার্ডটি একবার খুলে পুনরায় সঠিকভাবে প্রবেশ করান) এবং তারপর দেখুন সার্ভিস ফিরে আসে কি না।
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি সিম কার্ডটি খুলে আবার সঠিকভাবে বসিয়েছি, কিন্তু দুর্ভাগ্যবশত এখনও কোনো সার্ভিস আসেনি। স্ট্যাটাস বারে এখনও 'No Signal' এবং 'Data Disabled' দেখাচ্ছে। এটা তো বেশ বিরক্তিকর হয়ে যাচ্ছে। এখন আর কী করা যায়?
+
+[THINK/SAY #8] (tok p=7967 c=91) আমি বুঝতে পারছি এটি আপনার জন্য বিরক্তিকর হয়ে যাচ্ছে, তবে আমরা সমস্যাটি সমাধান করার চেষ্টা করছি। সিম কার্ড পুনরায় বসানোর পরেও সার্ভিস না আসায়, আমি এখন আপনার লাইনের বর্তমান অবস্থা পরীক্ষা করে দেখব যে এটি কোনো কারণে স্থগিত (suspended) করা হয়েছে কি না। অনুগ্রহ করে আমাকে এক মুহূর্ত সময় দিন।
+[ACT #8] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #9] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2025-01-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[THINK/SAY #10] (tok p=8435 c=115) আমি দেখতে পাচ্ছি যে আপনার ফোন নম্বর 555-123-2002 এর সাথে যুক্ত লাইনটি (L1002) বর্তমানে স্থগিত (Suspended) অবস্থায় আছে। আপনার লাইনের কন্ট্রাক্টের মেয়াদ গত ৩১ জানুয়ারি, ২০২৫ তারিখে শেষ হয়ে গেছে।
+
+নীতি অনুযায়ী, কন্ট্রাক্টের মেয়াদ শেষ হয়ে গেলে আমি এই স্থগিতাদেশটি তুলতে পারব না। এই সমস্যাটি সমাধানের জন্য আপনাকে একজন টেকনিক্যাল সাপোর্ট এজেন্টের সাথে কথা বলতে হবে। আমি কি আপনাকে তাদের কাছে ট্রান্সফার করে দেব?
+
+[USER] হ্যাঁ, দয়া করে আমাকে টেকনিক্যাল সাপোর্ট এজেন্টের কাছে ট্রান্সফার করুন। আমি আশা করি তারা আমার এই সমস্যাটি সমাধান করতে পারবেন।
+
+[ACT #11] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service' on line L1002 (555-123-2002). The line is currently Suspended because the contract end date (2025-01-31) has passed. Basic troubleshooting (Airplane mode, SIM reseating) did not work. Transferring to technical support as the agent cannot lift suspension due to expired contract."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #12] (tok p=8714 c=16) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=87127 completion=674 total=87801

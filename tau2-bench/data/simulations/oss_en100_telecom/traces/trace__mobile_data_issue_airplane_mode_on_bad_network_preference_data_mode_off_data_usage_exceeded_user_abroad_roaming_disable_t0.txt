@@ -1,0 +1,361 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 452.41286089999994
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, I’m John Smith. I’m currently in France and my mobile data keeps cutting out or is extremely slow. I need a reliable, fast connection—nothing less than excellent speed. Can you help me sort this out?
+
+[THINK/SAY #2] (tok p=6314 c=186) Sure thing, John! To get started, could you please share the phone number (or your customer ID) that’s experiencing the data issue? That way I can pull up your account and check the line’s status.
+
+[USER] Sure, it’s 555‑123‑2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=6621 c=925) I’m looking up the line that matches the phone number you gave. One moment…
+
+[USER] Thanks for looking it up. Let me know when you have the account details.
+
+[ACT #5] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #7] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #8] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #9] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[THINK/SAY #10] (tok p=7273 c=268) Great news—your line (555‑123‑2002) is now set to allow data roaming, which is essential for reliable service while you’re in France.
+
+**Next steps to get a fast, “excellent” connection:**
+
+1. **Check your phone’s network mode**  
+   - If it’s set to 2G/3G, it can limit speed.  
+   - I’ll run a quick check on your device to see what network it’s currently using.
+
+2. **Verify that mobile data is turned on**  
+   - Even with roaming enabled, the phone’s data switch must be ON.
+
+3. **Confirm that you’re on a 4G/5G network**  
+   - France has good 4G coverage; 5G is available in major cities.  
+   - If you’re on 2G/3G, we’ll switch the mode to “4G/5G preferred”.
+
+4. **Run a speed test**  
+   - This will show if the connection is truly “excellent” or if something else is throttling it.
+
+Let me run the network status check on your phone now. One moment…
+[ACT #10] check_network_status({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #11] check_status_bar({"phone_number": "555-123-2002"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #12] (tok p=7612 c=364) I’ve enabled roaming on your line, so you should be able to use data while abroad.  
+To get the fastest possible connection, let’s make sure a few settings on your phone are correct:
+
+1. **Airplane Mode** – Make sure it’s turned off.  
+2. **Mobile Data** – Verify that the data switch is ON.  
+3. **Network Mode** – It should be set to 4G/5G (or “4G/5G preferred”).  
+4. **Roaming** – Since we just enabled it, it should now be active on the phone.  
+5. **Speed Test** – Run a quick internet speed test (you can use a browser or a speed‑test app) to see if you’re getting “excellent” speeds.
+
+Could you please check these settings on your phone and let me know what you see? If you’re still experiencing slow or intermittent data, we can explore other options such as refueling data or switching to a higher‑data plan.
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like my phone is still in Airplane Mode. The status bar shows the airplane icon, and the network check confirms that Airplane Mode is ON, mobile data is disabled, and there’s no cellular service. I’m abroad in France, so I need the data to work over roaming. Could you guide me on how to turn Airplane Mode off and ensure mobile data is enabled?
+
+[ACT #13] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[ACT #14] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #15] (tok p=8018 c=550) I’m sorry for the confusion—our system can’t toggle airplane mode directly, but I can walk you through turning it off on your phone and making sure mobile data is enabled.
+
+**Here’s what to do:**
+
+1. **Turn off Airplane Mode**  
+   - On most phones, swipe down from the top of the screen to open the quick‑settings panel.  
+   - Look for the airplane icon (✈️).  
+   - Tap it so the icon turns gray (or the light turns off).  
+   - If you’re on an iPhone, you can also go to **Settings → Airplane Mode** and toggle it off.
+
+2. **Enable Mobile Data**  
+   - In the same quick‑settings panel, find the “Data” or “Mobile Data” toggle (it may look like a little “📱” icon).  
+   - Tap it so it’s green or highlighted.  
+   - On an iPhone, go to **Settings → Cellular → Cellular Data** and make sure it’s turned on.
+
+3. **Verify Roaming is On**  
+   - After you’ve turned off airplane mode, your phone should automatically connect to the local network.  
+   - If you still see a “Roaming” icon or a warning, you can enable it in the same settings menu:  
+     - **Android:** Settings → Network & Internet → Mobile Network → Roaming (toggle on).  
+     - **iPhone:** Settings → Cellular → Cellular Data Options → Data Roaming (toggle on).
+
+4. **Check the Connection**  
+   - Open a web browser or a speed‑test app (e.g., Speedtest by Ookla).  
+   - If you see a good signal icon (4‑bar or 5‑bar) and the speed test reports “Excellent,” you’re all set.
+
+Let me know once you’ve toggled airplane mode off and enabled mobile data—then we can confirm the connection speed.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Sure thing—just let me know when you’ve turned Airplane Mode off and enabled mobile data. Once you’ve done that, we can run a speed test to see if you’re getting “excellent” speeds.
+
+[THINK/SAY #16] (tok p=8494 c=501) I don’t have the ability to toggle airplane mode or mobile data directly from here, but I can guide you through the steps on your phone. Once you’ve turned airplane mode off and enabled mobile data, just let me know and we’ll run a speed test together.
+
+**Step‑by‑step:**
+
+1. **Turn off Airplane Mode**  
+   - Swipe down from the top of the screen (or up from the bottom on some devices) to open the quick‑settings panel.  
+   - Look for the airplane icon (✈️).  
+   - Tap it so the icon turns gray or the light goes off.  
+   - *If you’re on an iPhone:* go to **Settings → Airplane Mode** and toggle it off.
+
+2. **Enable Mobile Data**  
+   - In the same quick‑settings panel, find the “Data” or “Mobile Data” toggle (often a little “📱” icon).  
+   - Tap it so it’s highlighted or green.  
+   - *If you’re on an iPhone:* go to **Settings → Cellular → Cellular Data** and make sure it’s turned on.
+
+3. **Enable Roaming (if needed)**  
+   - After airplane mode is off, your phone should automatically connect to the local network.  
+   - If you still see a “Roaming” icon or a warning, enable it:  
+     - **Android:** Settings → Network & Internet → Mobile Network → Roaming (toggle on).  
+     - **iPhone:** Settings → Cellular → Cellular Data Options → Data Roaming (toggle on).
+
+4. **Verify the Connection**  
+   - Open a web browser or a speed‑test app (e.g., Speedtest by Ookla).  
+   - If you see a good signal icon (4‑bar or 5‑bar) and the speed test reports “Excellent,” you’re all set.
+
+Once you’ve completed those steps, just let me know and we’ll run a speed test to confirm you’re getting the “excellent” speeds you need.
+
+[USER] Got it, thanks for the clear instructions. I’ll follow those steps right now. Once I’ve turned Airplane Mode off, enabled mobile data, and confirmed roaming is active, I’ll run a speed test and let you know the results. I’m in France and need the connection to be “excellent” – nothing less. I’ll get back to you shortly.
+
+[THINK/SAY #17] (tok p=9022 c=76) Sounds good! Once you’ve turned off airplane mode, enabled mobile data, and confirmed roaming is active, just ping me with the speed‑test results. I’ll help you interpret them and make sure you’re getting that “excellent” connection you need. Safe travels!
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Sure thing. I’m going to turn off Airplane Mode, enable mobile data, and make sure roaming is active. Once I’ve done that, I’ll run a speed test and let you know the results. I’m in France and I’m looking for “excellent” speeds—nothing less. I’ll get back to you shortly.
+
+[THINK/SAY #18] (tok p=9154 c=54) Got it—just let me know the speed‑test results when you’re ready. I’ll help you confirm you’re getting “excellent” speeds. Safe surfing!
+
+[USER] Sounds good. I’ll turn off Airplane Mode, enable mobile data, and confirm roaming is active right now. Once I run the speed test, I’ll ping you with the results. I’m in France and I’m looking for “excellent” speeds—nothing less. I’ll get back to you shortly.
+
+[THINK/SAY #19] (tok p=9260 c=60) Sure thing—just let me know the speed‑test results when you’re ready, and we’ll make sure you’re getting that “excellent” connection.
+
+[USER] I’ve turned off Airplane Mode, enabled mobile data, and confirmed roaming is active. I just ran a speed test and it shows **12 Mbps** download and **5 Mbps** upload. That’s nowhere near “excellent.” I’m still having trouble getting a fast connection.
+
+[THINK/SAY #20] (tok p=9359 c=489) It looks like your data usage has just topped out the 15 GB limit on your Premium Plan (you’re at 15.1 GB). Once the limit is exceeded, the carrier throttles the connection, which is why you’re seeing only 12 Mbps/5 Mbps.
+
+We have a couple of options to get you back to “excellent” speeds:
+
+1. **Refuel data** – Add up to 2 GB of extra data at $2.00 per GB.  
+   *Example:* 1 GB = $2.00, 2 GB = $4.00.  
+   This will give you a short‑term boost until the next billing cycle.
+
+2. **Switch to a higher‑data plan** – We can move you to a plan with a larger data allowance (e.g., 30 GB or unlimited).  
+   *Note:* This will change your monthly bill.
+
+Which option would you prefer? If you’d like to refuel, let me know how many GB you’d like to add. If you’d like to change plans, I can walk you through the available options.
+
+[USER] I’d like to refuel 2 GB of data, please. That should give me the “excellent” speeds I need. Let me know what the next steps are.
+
+[ACT #21] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[THINK/SAY #22] (tok p=9728 c=177) Great news! I’ve added **2 GB** of data to your line (555‑123‑2002) for **$4.00**. Your line now has 2 GB of refueled data, which should restore “excellent” speeds until the next billing cycle.
+
+**What to do next:**
+
+1. **Run another speed test** – You should see a significant improvement (typically 20–30 Mbps or higher, depending on local coverage).  
+2. **Keep an eye on usage** – The refueled data will be deducted as you use it.  
+3. **Let me know if the speed is still not “excellent”** – We can explore other options (e.g., plan change) if needed.
+
+Enjoy your faster connection, and feel free to reach out if you run into any more issues!
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] I’m still seeing “No Connection” when I try to run a speed test. Airplane Mode is still on, mobile data is still off, and I can’t seem to get a signal. I’m in France and I need a fast connection right now. What should I do next?
+
+[THINK/SAY #23] (tok p=9970 c=1165) I’m sorry you’re still stuck. Let’s walk through the steps again, making sure each setting is turned the right way. If you’re still seeing “No Connection” after following these, we’ll look at a few more checks.
+
+---
+
+## 1️⃣ Turn Off Airplane Mode
+
+**Android (most phones)**  
+1. Swipe down from the top of the screen to open the quick‑settings panel.  
+2. Look for the airplane icon (✈️).  
+3. Tap it so the icon turns gray (or the light goes off).  
+4. If it stays on, swipe down again, tap the icon, and confirm “Turn off Airplane Mode”.
+
+**iPhone**  
+1. Swipe down from the top‑right corner (or up from the bottom on older models) to open Control Center.  
+2. Tap the airplane icon until it’s gray.  
+3. Or go to **Settings → Airplane Mode** and toggle it OFF.
+
+---
+
+## 2️⃣ Enable Mobile Data
+
+**Android**  
+1. In the same quick‑settings panel, find the “Data” or “Mobile Data” toggle (often a little “📱” icon).  
+2. Tap it so it’s highlighted or green.  
+3. If you don’t see it, go to **Settings → Network & Internet → Mobile Network → Mobile Data** and toggle it ON.
+
+**iPhone**  
+1. Go to **Settings → Cellular**.  
+2. Make sure **Cellular Data** is turned ON.  
+3. If you see “Cellular Data Options”, tap it and ensure **Data Roaming** is ON.
+
+---
+
+## 3️⃣ Verify Roaming is Enabled
+
+**Android**  
+1. Go to **Settings → Network & Internet → Mobile Network**.  
+2. Tap **Roaming** and toggle it ON.
+
+**iPhone**  
+1. Go to **Settings → Cellular → Cellular Data Options**.  
+2. Toggle **Data Roaming** ON.
+
+---
+
+## 4️⃣ Check Network Mode Preference
+
+If you’re still seeing “No Connection” after the above steps, the phone might be stuck on an older network (2G/3G) that doesn’t support roaming data.
+
+**Android**  
+1. Go to **Settings → Network & Internet → Mobile Network**.  
+2. Tap **Preferred network type** (or similar).  
+3. Select **4G/5G preferred** (or “4G only” if 5G isn’t available).
+
+**iPhone**  
+1. Go to **Settings → Cellular → Cellular Data Options → Voice & Data**.  
+2. Choose **LTE** (or **5G Auto** if you have a 5G‑capable device).
+
+---
+
+## 5️⃣ Re‑insert the SIM (if needed)
+
+Sometimes the SIM just needs a quick reseat:
+
+1. Power off the phone.  
+2. Remove the SIM card.  
+3. Re‑insert it firmly.  
+4. Power the phone back on.
+
+---
+
+## 6️⃣ Run a Speed Test Again
+
+Open a browser or a speed‑test app (e.g., Speedtest by Ookla) and run the test. You should see a signal icon (4‑bar or 5‑bar) and a speed of at least 20 Mbps or higher for “excellent” service.
+
+---
+
+### If You Still See “No Connection”
+
+1. **Check the SIM status** – If the phone says the SIM is “Missing” or “Locked”, we’ll need to unlock it or replace it.  
+2. **Reset APN settings** – Go to **Settings → Network & Internet → Mobile Network → Access Point Names** and reset to default.  
+3. **Reboot the device** – A full reboot can clear temporary glitches.  
+4. **Contact local support** – If the signal is truly absent, it may be a local coverage issue. We can arrange a local support call or a replacement SIM if needed.
+
+---
+
+Let me know once you’ve gone through these steps. If you’re still stuck, we’ll dig deeper or arrange a local support call.
+
+[USER] Thanks for the detailed walk‑through. I’ve gone through each step again:
+
+1. Airplane Mode is now off (the icon is gray).  
+2. Mobile Data is toggled on.  
+3. Roaming is enabled.  
+4. Network mode is set to 4G/5G preferred.  
+5. I re‑inserted the SIM and rebooted the phone.
+
+Despite all that, when I open a browser or the Speedtest app, I still see “No Connection” and no signal bars. I’m still in France and need a fast connection right now. What should I do next?
+
+[ACT #24] get_data_usage({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "data_used_gb": "15.1", "data_limit_gb": "15.0", "data_refueling_gb": "2.0", "cycle_end_date": "2025-02-28"}
+
+[ACT #25] transfer_to_human_agents({"summary": "User in France cannot get cellular data connection after enabling roaming, data refueling, and all settings. Unable to resolve via available tools. Need human agent."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #26] (tok p=11160 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=208361 completion=8347 total=216708

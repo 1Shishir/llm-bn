@@ -1,0 +1,65 @@
+======================================================================
+TASK [service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 18.3353275999998
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] নমস্কার। আমি খুব চিন্তিত হয়ে আছি। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে। আমি কাউকে ফোন করতে পারছি না, আর আমার নাতি-নাতনিদের সাথেও যোগাযোগ করতে পারছি না। দয়া করে আমাকে একটু সাহায্য করুন।
+
+[THINK/SAY #2] (tok p=7166 c=67) আমি বুঝতে পারছি আপনি খুব চিন্তিত, তবে চিন্তা করবেন না, আমি আপনাকে সাহায্য করার চেষ্টা করছি। আপনার ফোনের সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার পরিচয় নিশ্চিত করতে হবে।
+
+দয়া করে আপনার **ফোন নম্বর**, **কাস্টমার আইডি (Customer ID)** অথবা আপনার **পুরো নাম এবং জন্ম তারিখ** প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002। আমার জন্ম তারিখ মনে নেই, তবে এই তথ্যগুলো কি যথেষ্ট হবে? আমি খুব ভয় পাচ্ছি আমার ফোনটা নষ্ট হয়ে গেল কি না।
+
+[THINK/SAY #3] (tok p=7298 c=72) আপনার ফোনটি নষ্ট হয়ে গেছে এমনটা ভাববেন না, আমরা এটি ঠিক করার চেষ্টা করছি। তবে নিরাপত্তার কারণে এবং আপনার অ্যাকাউন্টটি খুঁজে পেতে আমার আপনার জন্ম তারিখটি প্রয়োজন।
+
+আপনি কি দয়া করে আপনার জন্ম তারিখটি মনে করার চেষ্টা করবেন? অথবা আপনি যদি আপনার **কাস্টমার আইডি (Customer ID)** জানেন, তবে সেটি দিলেও হবে।
+
+[USER] আমি সত্যিই দুঃখিত, আমার জন্ম তারিখ এই মুহূর্তে মনে পড়ছে না। আর কাস্টমার আইডি জিনিসটা কী, তা আমি জানি না। আমি তো শুধু ফোনটা ব্যবহার করি, এই সব কারিগরি কাগজপত্রের হিসাব আমার মনে থাকে না। দয়া করে আমার নাম আর ফোন নম্বর দিয়েই কি কিছু করা যায় না? আমি খুব ঘাবড়ে যাচ্ছি।
+
+[THINK/SAY #4] (tok p=7450 c=103) আমি বুঝতে পারছি আপনি খুব দুশ্চিন্তার মধ্যে আছেন, দয়া করে শান্ত হোন। আমি আপনার সমস্যাটি সমাধান করার জন্য সর্বোচ্চ চেষ্টা করছি।
+
+আপনার জন্ম তারিখ বা কাস্টমার আইডি না থাকলেও সমস্যা নেই, আমি আপনার ফোন নম্বর ব্যবহার করে আপনার অ্যাকাউন্টটি খুঁজে দেখার চেষ্টা করছি। দয়া করে এক মুহূর্ত অপেক্ষা করুন।
+[ACT #4] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #5] get_details_by_id({"id": "L1001"})
+[ACT #5] get_details_by_id({"id": "L1002"})
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2025-01-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[THINK/SAY #6] (tok p=8450 c=155) আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আমি দেখতে পাচ্ছি যে আপনার ফোন নম্বর (555-123-2002) এর লাইনটি বর্তমানে **Suspended** বা সাময়িকভাবে বন্ধ করা হয়েছে। এই কারণেই আপনি 'No Service' দেখতে পাচ্ছেন এবং কাউকে ফোন করতে পারছেন না।
+
+লাইনটি বন্ধ হওয়ার দুটি প্রধান কারণ হতে পারে: হয় কোনো বিল বকেয়া আছে, অথবা আপনার লাইনের চুক্তির মেয়াদ শেষ হয়ে গেছে। আমি এখনই পরীক্ষা করে দেখছি আপনার ক্ষেত্রে কোনটি ঘটেছে। দয়া করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার বিল এবং চুক্তির মেয়াদ পরীক্ষা করছি।)
+[ACT #6] get_bills_for_customer({"customer_id": "C1001"})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #7] (tok p=9566 c=317) আমি আপনার অ্যাকাউন্টটি বিস্তারিত পরীক্ষা করে দেখেছি। আপনার লাইনের (555-123-2002) জন্য একটি বিল (Bill ID: B1234321) বকেয়া আছে যার পরিমাণ ৬৫.০ টাকা এবং এটি **Overdue** বা নির্ধারিত তারিখ পেরিয়ে গেছে। এছাড়া, আমি লক্ষ্য করেছি যে এই লাইনের চুক্তির মেয়াদ (Contract End Date) ৩১ জানুয়ারি ২০২৫ তারিখে শেষ হয়ে গেছে।
+
+নীতি অনুযায়ী, বকেয়া বিল পরিশোধ করলে আমরা লাইনটি পুনরায় চালু করতে পারি, কিন্তু যদি চুক্তির মেয়াদ শেষ হয়ে যায়, তবে আমি সরাসরি সেটি চালু করতে পারব না। আপনার ক্ষেত্রে যেহেতু চুক্তির মেয়াদ শেষ হয়ে গেছে, তাই এই সমস্যাটি সমাধানের জন্য আমাকে আপনাকে একজন বিশেষজ্ঞ বা হিউম্যান এজেন্টের কাছে পাঠাতে হবে।
+
+আমি এখনই আপনাকে একজন হিউম্যান এজেন্টের সাথে সংযুক্ত করে দিচ্ছি যিনি আপনাকে এই বিষয়ে সঠিক সমাধান দিতে পারবেন। দয়া করে লাইনে থাকুন।
+[ACT #7] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service' on line 555-123-2002. The line is currently suspended. There is an overdue bill (B1234321) for 65.0, and the contract end date (2025-01-31) has passed. Since the contract has expired, the agent cannot lift the suspension and needs a human agent to handle the contract renewal/extension."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #8] (tok p=9896 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=57664 completion=805 total=58469

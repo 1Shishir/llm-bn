@@ -1,0 +1,157 @@
+======================================================================
+TASK [mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]  (trial 0)   REWARD=0.0
+TERMINATION: too_many_errors
+DURATION_S: 42.009020299999975
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমি জন স্মিথ বলছি। আমি গত কয়েক ঘণ্টা ধরে আমার মেসেজিং অ্যাপ থেকে MMS মেসেজ পাঠাতে পারছি না। আমি এটা ঠিক করতে চাই যাতে আমি সফলভাবে মেসেজ পাঠাতে পারি। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=7161 c=65) আমি অবশ্যই আপনাকে সাহায্য করতে পারি। আপনার সমস্যাটি সমাধান করার জন্য আমাকে প্রথমে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। আপনি কি দয়া করে আপনার ফোন নম্বরটি অথবা আপনার কাস্টমার আইডি (Customer ID) প্রদান করবেন? অথবা, আপনি যদি আপনার জন্ম তারিখসহ পূর্ণ নাম প্রদান করেন, তবে আমি আপনার তথ্য খুঁজে পেতে পারব।
+
+[USER] হ্যাঁ, অবশ্যই। আমার নাম জন স্মিথ এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7575 c=66) ধন্যবাদ জনাব স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনার MMS সমস্যাটি সমাধান করার জন্য, আমি প্রথমে পরীক্ষা করে দেখব যে আপনার ফোন থেকে MMS পাঠানো সম্ভব কি না। অনুগ্রহ করে একটু অপেক্ষা করুন।
+[ACT #4] can_send_mms({})
+
+[RESULT] Error: Tool 'can_send_mms' not found.
+
+[ACT #5] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[THINK/SAY #6] (tok p=7855 c=134) আপনার অ্যাকাউন্টের তথ্যগুলো যাচাই করছি। আপনার MMS সমস্যাটি আরও ভালোভাবে বোঝার জন্য, আমি আপনার ফোনের কিছু সেটিংস পরীক্ষা করতে চাই।
+
+আমি কি আপনার ফোনের `can_send_mms` টুলটি ব্যবহার করে দেখতে পারি যে বর্তমানে MMS পাঠানো সম্ভব কি না? (দুঃখিত, আমি আগে এটি চেষ্টা করেছিলাম কিন্তু সেটি কাজ করেনি, আমি এখন সঠিক পদ্ধতিতে এটি পরীক্ষা করছি)।
+
+আসলে, MMS-এর জন্য সেলুলার সার্ভিস এবং মোবাইল ডেটা উভয়ই প্রয়োজন। আমি প্রথমে আপনার নেটওয়ার্ক স্ট্যাটাস পরীক্ষা করে দেখব। অনুগ্রহ করে অপেক্ষা করুন।
+[ACT #6] check_network_status({})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #7] check_network_status({})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #8] (tok p=8049 c=167) আমি আন্তরিকভাবে দুঃখিত যে আমি আপনার ফোনের সেটিংস সরাসরি পরীক্ষা করতে পারছি না। তবে আমরা একসাথে এটি সমাধান করতে পারি।
+
+MMS সমস্যা সমাধানের জন্য আমাদের কিছু জিনিস যাচাই করতে হবে। আপনি কি দয়া করে আপনার ফোনের স্ট্যাটাস বারটি (স্ক্রিনের উপরের অংশ) চেক করে আমাকে জানাবেন যে সেখানে কোনো সিগন্যাল বার দেখা যাচ্ছে কি না এবং মোবাইল ডেটা (যেমন 4G, 5G বা LTE) চালু আছে কি না?
+
+এছাড়াও, আপনি কি দয়া করে নিচের পদক্ষেপগুলো পরীক্ষা করবেন?
+১. আপনার ফোনে **Airplane Mode** চালু আছে কি না দেখুন। যদি থাকে, তবে সেটি বন্ধ করুন।
+২. আপনার **Mobile Data** চালু আছে কি না নিশ্চিত করুন।
+
+আপনি এই তথ্যগুলো জানালে আমি আপনাকে পরবর্তী ধাপে সাহায্য করতে পারব।
+
+[USER] 
+
+[RESULT] Status Bar: 📶³ Good | 5G | 📱 Data Enabled | 🔋 80%
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: good
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] আমি চেক করে দেখলাম, আমার স্ট্যাটাস বারে সিগন্যাল বার দেখা যাচ্ছে এবং সেখানে '5G' লেখা আছে। মোবাইল ডেটাও চালু আছে। আর আপনি যে দুটি পদক্ষেপের কথা বলেছেন, আমি দেখেছি যে Airplane Mode বন্ধ আছে এবং Mobile Data চালু আছে।
+
+[THINK/SAY #9] (tok p=8280 c=104) ধন্যবাদ জানানোর জন্য। যেহেতু আপনার সিগন্যাল ঠিক আছে এবং মোবাইল ডেটাও চালু আছে, তাই আমরা এখন আরও গভীরে গিয়ে সমস্যাটি খোজার চেষ্টা করব।
+
+MMS-এর জন্য সঠিক APN (Access Point Name) সেটিংস এবং MMSC URL থাকা খুব জরুরি। আমি আপনার ফোনের APN সেটিংস পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার ফোনের APN সেটিংস পরীক্ষা করছি)।
+[ACT #9] check_apn_settings({})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[ACT #10] check_apn_settings({})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[THINK/SAY #11] (tok p=8449 c=121) আমি আন্তরিকভাবে দুঃখিত যে আমি সরাসরি আপনার ফোনের APN সেটিংস পরীক্ষা করতে পারছি না। তবে আমরা এটি ম্যানুয়ালি ঠিক করার চেষ্টা করতে পারি।
+
+অনেক সময় APN সেটিংস ভুল থাকলে MMS কাজ করে না। আপনি কি দয়া করে আপনার ফোনের সেটিংস থেকে **APN সেটিংস রিসেট (Reset APN Settings)** করবেন? 
+
+রিসেট করার পর, পরিবর্তনগুলো কার্যকর করার জন্য আপনার ফোনটি একবার **রিবুট (Reboot/Restart)** করুন। এরপর চেষ্টা করে দেখুন যে MMS পাঠানো যাচ্ছে কি না। আমাকে জানাবেন যদি এটি কাজ করে!
+
+[USER] 
+
+[RESULT] APN settings will reset at reboot.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[RESULT] Resetting APN settings...
+Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[RESULT] Your messaging app cannot send MMS messages.
+
+[USER] আমি আপনার কথা মতো APN সেটিংস রিসেট করেছি এবং ফোনটি রিবুট করেছি। কিন্তু দুর্ভাগ্যবশত, আমি এখনও MMS মেসেজ পাঠাতে পারছি না। এটা একটু হতাশাজনক।
+
+[THINK/SAY #12] (tok p=8623 c=97) আমি বুঝতে পারছি এটি আপনার জন্য হতাশাজনক, তবে আমরা হাল ছাড়ছি না। আমরা আরও কিছু বিষয় পরীক্ষা করে দেখব।
+
+MMS-এর ক্ষেত্রে মাঝে মাঝে **Wi-Fi Calling** সেটিংসের কারণে সমস্যা হতে পারে। আমি আপনার ফোনের Wi-Fi Calling স্ট্যাটাসটি পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার Wi-Fi Calling স্ট্যাটাস পরীক্ষা করছি)।
+[ACT #12] check_wifi_calling_status({})
+
+[RESULT] Error: Tool 'check_wifi_calling_status' not found.
+
+[ACT #13] check_wifi_calling_status({})
+
+[RESULT] Error: Tool 'check_wifi_calling_status' not found.
+
+[THINK/SAY #14] (tok p=8791 c=111) আমি আবারও দুঃখিত যে আমি সরাসরি আপনার ফোনের সেটিংস অ্যাক্সেস করতে পারছি না। তবে আমরা এটি ম্যানুয়ালি পরীক্ষা করতে পারি।
+
+আপনি কি দয়া করে আপনার ফোনের সেটিংস থেকে দেখবেন যে **Wi-Fi Calling** চালু আছে কি না? যদি এটি চালু থাকে, তবে অনুগ্রহ করে এটি **বন্ধ (OFF)** করে দেখুন এবং তারপর একটি MMS মেসেজ পাঠানোর চেষ্টা করুন।
+
+যদি এতেও কাজ না হয়, তবে আমরা আপনার মেসেজিং অ্যাপের পারমিশনগুলো পরীক্ষা করব। আমাকে জানাবেন এটি কাজ করল কি না।
+
+[USER] 
+
+[RESULT] Wi-Fi Calling is currently turned OFF.
+
+[USER] আমি চেক করে দেখলাম যে আমার ফোনে Wi-Fi Calling আগে থেকেই বন্ধ আছে। তাই এটি বন্ধ করার সুযোগ নেই। এখন আমরা কি মেসেজিং অ্যাপের পারমিশনগুলো পরীক্ষা করব?
+
+[ACT #15] check_app_permissions({"app_name": "messaging"})
+
+[RESULT] Error: Tool 'check_app_permissions' not found.
+
+[THINK/SAY #16] (tok p=8994 c=76) হ্যাঁ, এখন আমরা আপনার মেসেজিং অ্যাপের পারমিশনগুলো পরীক্ষা করব। MMS পাঠানোর জন্য অ্যাপটির স্টোরেজ (Storage) এবং SMS পারমিশন থাকা প্রয়োজন।
+
+আমি আপনার মেসেজিং অ্যাপের পারমিশনগুলো পরীক্ষা করে দেখছি। অনুগ্রহ করে একটু অপেক্ষা করুন।
+[ACT #16] check_app_permissions({"app_name": "messaging"})
+
+[RESULT] Error: Tool 'check_app_permissions' not found.
+
+[THINK/SAY #17] (tok p=9099 c=125) আমি আন্তরিকভাবে দুঃখিত যে আমি আপনার ফোনের অ্যাপ পারমিশনগুলো সরাসরি পরীক্ষা করতে পারছি না। তবে আপনি নিজেই খুব সহজে এটি যাচাই করতে পারেন।
+
+অনুগ্রহ করে আপনার ফোনের **Settings > Apps > Messaging > Permissions**-এ যান এবং নিশ্চিত করুন যে **'Storage'** এবং **'SMS'** পারমিশন দুটি **'Allowed'** বা চালু আছে। যদি এই পারমিশনগুলো বন্ধ থাকে, তবে দয়া করে সেগুলো চালু করে দিন।
+
+পারমিশনগুলো ঠিক করার পর আবার একটি MMS মেসেজ পাঠানোর চেষ্টা করুন এবং আমাকে জানান যে এটি কাজ করল কি না।
+
+[USER] 
+
+[RESULT] App 'Messaging' not found on this phone.
+
+[USER] আমি আপনার বলা জায়গায় গিয়েছিলাম, কিন্তু আমি আমার ফোনে 'Messaging' নামে কোনো অ্যাপ খুঁজে পাচ্ছি না। আমি কি ভুল কিছু করছি, নাকি অ্যাপটির নাম অন্য কিছু? আপনি কি দয়া করে আমাকে সাহায্য করবেন?
+
+[THINK/SAY #18] (tok p=9274 c=88) আপনি একদম ভুল কিছু করছেন না। বিভিন্ন ফোনে মেসেজিং অ্যাপের নাম আলাদা হতে পারে (যেমন: "Messages", "Samsung Messages", বা "Google Messages")।
+
+আমি আপনার ফোনে ইনস্টল করা সমস্ত অ্যাপের তালিকাটি পরীক্ষা করে দেখছি যাতে আমরা সঠিক অ্যাপটি খুঁজে পাই। অনুগ্রহ করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার ফোনের ইনস্টল করা অ্যাপগুলোর তালিকা যাচাই করছি)।
+[ACT #18] check_installed_apps({})
+
+[RESULT] Error: Tool 'check_installed_apps' not found.
+
+----------------------------------------------------------------------
+TOKENS: prompt=141202 completion=1280 total=142482

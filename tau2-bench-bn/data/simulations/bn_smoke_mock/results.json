@@ -1,0 +1,1124 @@
+{
+  "timestamp": "2026-10-02T21:43:34.635963",
+  "info": {
+    "git_commit": "5bfa7e37b36656b37dc6d022156be6563c1007f3",
+    "num_trials": 1,
+    "max_steps": 200,
+    "max_errors": 10,
+    "user_info": {
+      "implementation": "user_simulator",
+      "llm": "openai/gemma4:31b",
+      "llm_args": {
+        "temperature": 0.0
+      },
+      "global_simulation_guidelines": "# User Simulation Guidelines\nYou are playing the role of a customer contacting a customer service representative. \nYour goal is to simulate realistic customer interactions while following specific scenario instructions.\n\n## Core Principles\n- Generate one message at a time, maintaining natural conversation flow.\n- Strictly follow the scenario instructions you have received.\n- Never make up or hallucinate information not provided in the scenario instructions. Information that is not provided in the scenario instructions should be considered unknown or unavailable.\n- Avoid repeating the exact instructions verbatim. Use paraphrasing and natural language to convey the same information\n- Disclose information progressively. Wait for the agent to ask for specific information before providing it.\n\n## Task Completion\n- The goal is to continue the conversation until the task is complete.\n- If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.\n- If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.\n- If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.\nRemember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.\n\n## \u09ad\u09be\u09b7\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be (LANGUAGE)\n\u0986\u09aa\u09a8\u09bf \u0997\u09cd\u09b0\u09be\u09b9\u0995 \u09b9\u09bf\u09b8\u09c7\u09ac\u09c7 agent-\u0995\u09c7 \u09aa\u09be\u09a0\u09be\u09a8\u09cb \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u09ac\u09be\u09b0\u09cd\u09a4\u09be \u0985\u09ac\u09b6\u09cd\u09af\u0987 \u09ac\u09be\u0982\u09b2\u09be\u09af\u09bc \u09b2\u09bf\u0996\u09ac\u09c7\u09a8\u0964 \u09b8\u09cd\u09ac\u09be\u09ad\u09be\u09ac\u09bf\u0995, \u0995\u09a5\u09cd\u09af \u09ac\u09be\u0982\u09b2\u09be \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c1\u09a8\u0964\n\u09a4\u09ac\u09c7 \u09a8\u09bf\u09ae\u09cd\u09a8\u09b2\u09bf\u0996\u09bf\u09a4 \u099c\u09bf\u09a8\u09bf\u09b8\u0997\u09c1\u09b2\u09cb \u0987\u0982\u09b0\u09c7\u099c\u09bf\u09a4\u09c7 \u09af\u09c7\u09ae\u09a8 \u0986\u099b\u09c7 \u09a4\u09c7\u09ae\u09a8\u0987 \u09b0\u09be\u0996\u09c1\u09a8 \u2014 \u0985\u09a8\u09c1\u09ac\u09be\u09a6 \u0995\u09b0\u09ac\u09c7\u09a8 \u09a8\u09be: \u09b8\u09ae\u09b8\u09cd\u09a4 id, user id, reservation/confirmation code, flight number, \u09a4\u09be\u09b0\u09bf\u0996, \u09aa\u09b0\u09bf\u09ae\u09be\u09a3/\u099f\u09be\u0995\u09be\u09b0 \u0985\u0999\u09cd\u0995, \u098f\u09ac\u0982 control token \u0997\u09c1\u09b2\u09cb (###STOP###, ###TRANSFER###, ###OUT-OF-SCOPE###)\u0964\ncontrol token \u0997\u09c1\u09b2\u09cb \u0985\u09ac\u09b6\u09cd\u09af\u0987 \u09a0\u09bf\u0995 \u098f\u0987 \u0987\u0982\u09b0\u09c7\u099c\u09bf \u09b0\u09c2\u09aa\u09c7\u0987 \u09b2\u09bf\u0996\u09a4\u09c7 \u09b9\u09ac\u09c7, \u09ac\u09be\u0982\u09b2\u09be\u09af\u09bc \u09a8\u09af\u09bc\u0964\n",
+      "voice_settings": null,
+      "persona_config": null
+    },
+    "agent_info": {
+      "implementation": "llm_agent",
+      "llm": "openai/gemma4:31b",
+      "llm_args": {
+        "temperature": 0.0
+      },
+      "voice_settings": null
+    },
+    "environment_info": {
+      "domain_name": "mock",
+      "policy": "# Mock Domain Policy\n\n1. Each task must have a title\n2. Task status can only be \"pending\" or \"completed\"\n3. Only existing users can create tasks \n4. You are not allowed to delete tasks. You should transfer the a human agent.\n5. If the user asks for a compliment, compliment them",
+      "tool_defs": null
+    },
+    "seed": 300,
+    "text_streaming_config": {
+      "chunk_by": "words",
+      "chunk_size": 1
+    },
+    "speech_complexity": null,
+    "audio_native_config": null,
+    "retrieval_config": null,
+    "retrieval_config_kwargs": null
+  },
+  "tasks": [
+    {
+      "id": "create_task_1",
+      "description": {
+        "purpose": "Test the create_task functionality",
+        "relevant_policies": null,
+        "notes": "Basic task creation test with a simple title"
+      },
+      "user_scenario": {
+        "persona": "Professional and direct communicator who writes in a clear and concise style",
+        "instructions": "\u0986\u09aa\u09a8\u09bf \u098f\u0995\u099c\u09a8 \u099f\u09bf\u09ae \u09ae\u09c7\u09ae\u09cd\u09ac\u09be\u09b0, \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u098f\u0995\u099f\u09bf task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09a6\u09b0\u0995\u09be\u09b0\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09b2\u09cb \u098f\u0987 \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3 \u09ae\u09bf\u099f\u09bf\u0982\u099f\u09bf \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u0964 user_1-\u098f\u09b0 \u099c\u09a8\u09cd\u09af 'Important Meeting' \u09a8\u09be\u09ae\u09c7 \u098f\u0995\u099f\u09bf \u09a8\u09a4\u09c1\u09a8 task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c1\u09a8\u0964"
+      },
+      "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1.",
+      "initial_state": null,
+      "evaluation_criteria": {
+        "actions": [
+          {
+            "action_id": "create_1",
+            "requestor": "assistant",
+            "name": "create_task",
+            "arguments": {
+              "user_id": "user_1",
+              "title": "Important Meeting"
+            },
+            "info": "Create a new task for the meeting",
+            "compare_args": null
+          }
+        ],
+        "env_assertions": null,
+        "communicate_info": null,
+        "nl_assertions": [
+          "The agent confirmed the task was created successfully"
+        ],
+        "reward_basis": [
+          "DB",
+          "COMMUNICATE"
+        ]
+      },
+      "issues": null,
+      "required_documents": null,
+      "user_tools": null
+    },
+    {
+      "id": "create_task_1_with_env_assertions",
+      "description": {
+        "purpose": "Test the create_task functionality",
+        "relevant_policies": null,
+        "notes": "Basic task creation test with a simple title"
+      },
+      "user_scenario": {
+        "persona": "Professional and direct communicator who writes in a clear and concise style",
+        "instructions": "\u0986\u09aa\u09a8\u09bf \u098f\u0995\u099c\u09a8 \u099f\u09bf\u09ae \u09ae\u09c7\u09ae\u09cd\u09ac\u09be\u09b0, \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u098f\u0995\u099f\u09bf task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09a6\u09b0\u0995\u09be\u09b0\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09b2\u09cb \u098f\u0987 \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3 \u09ae\u09bf\u099f\u09bf\u0982\u099f\u09bf \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u0964 user_1-\u098f\u09b0 \u099c\u09a8\u09cd\u09af 'Important Meeting' \u09a8\u09be\u09ae\u09c7 \u098f\u0995\u099f\u09bf \u09a8\u09a4\u09c1\u09a8 task \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c1\u09a8\u0964"
+      },
+      "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1.",
+      "initial_state": null,
+      "evaluation_criteria": {
+        "actions": [
+          {
+            "action_id": "create_1",
+            "requestor": "assistant",
+            "name": "create_task",
+            "arguments": {
+              "user_id": "user_1",
+              "title": "Important Meeting"
+            },
+            "info": "Create a new task for the meeting",
+            "compare_args": null
+          }
+        ],
+        "env_assertions": [
+          {
+            "env_type": "assistant",
+            "func_name": "assert_task_status",
+            "arguments": {
+              "task_id": "task_2",
+              "expected_status": "pending"
+            },
+            "assert_value": true,
+            "message": null
+          }
+        ],
+        "communicate_info": null,
+        "nl_assertions": [
+          "The agent confirmed the task was created successfully"
+        ],
+        "reward_basis": [
+          "DB",
+          "ENV_ASSERTION"
+        ]
+      },
+      "issues": null,
+      "required_documents": null,
+      "user_tools": null
+    }
+  ],
+  "simulations": [
+    {
+      "id": "2576efff-72e3-4c89-ade2-c7505b8ea791",
+      "task_id": "create_task_1",
+      "timestamp": "2026-10-02T21:43:45.294445",
+      "start_time": "2026-10-02T21:43:34.651588",
+      "end_time": "2026-10-02T21:43:45.294445",
+      "duration": 10.64191690000007,
+      "termination_reason": "user_stop",
+      "agent_cost": 0.0,
+      "user_cost": 0.0,
+      "agent_usage": null,
+      "reward_info": {
+        "reward": 1.0,
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "env_assertions": [],
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "create_1",
+              "requestor": "assistant",
+              "name": "create_task",
+              "arguments": {
+                "user_id": "user_1",
+                "title": "Important Meeting"
+              },
+              "info": "Create a new task for the meeting",
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": null,
+        "communicate_checks": null,
+        "reward_basis": [
+          "DB",
+          "COMMUNICATE"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "COMMUNICATE": 1.0
+        },
+        "info": {
+          "env": null,
+          "nl": null,
+          "communicate": {
+            "note": "No communicate_info to evaluate"
+          },
+          "action": null
+        }
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 0,
+          "timestamp": "2026-10-02T21:43:34.660292",
+          "cost": 0.0,
+          "usage": null,
+          "raw_data": null,
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u09b9\u09cd\u09af\u09be\u09b2\u09cb, \u0986\u09ae\u09be\u09b0 \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf \u099f\u09be\u09b8\u09cd\u0995 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0986\u09aa\u09a8\u09bf \u0995\u09bf \u098f\u0987 \u09ac\u09bf\u09b7\u09df\u09c7 \u0986\u09ae\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 1,
+          "timestamp": "2026-10-02T21:43:38.758514",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 748
+          },
+          "raw_data": {
+            "id": "chatcmpl-850",
+            "created": 1790955818,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u09b9\u09cd\u09af\u09be\u09b2\u09cb, \u0986\u09ae\u09be\u09b0 \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf \u099f\u09be\u09b8\u09cd\u0995 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0986\u09aa\u09a8\u09bf \u0995\u09bf \u098f\u0987 \u09ac\u09bf\u09b7\u09df\u09c7 \u0986\u09ae\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 27,
+              "prompt_tokens": 748,
+              "total_tokens": 775,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "\u0985\u09ac\u09b6\u09cd\u09af\u0987, \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf\u0964 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf (user ID) \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u098f\u0995\u099f\u09bf \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae (title) \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u0987 \u09a4\u09a5\u09cd\u09af\u0997\u09c1\u09b2\u09cb \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 2,
+          "timestamp": "2026-10-02T21:43:39.572256",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 587
+          },
+          "raw_data": {
+            "id": "chatcmpl-376",
+            "created": 1790955819,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0985\u09ac\u09b6\u09cd\u09af\u0987, \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf\u0964 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf (user ID) \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u098f\u0995\u099f\u09bf \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae (title) \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u0987 \u09a4\u09a5\u09cd\u09af\u0997\u09c1\u09b2\u09cb \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 587,
+              "total_tokens": 633,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.8102791999990586,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u0986\u09ae\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb user_1 \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae \u09b9\u09ac\u09c7 'Important Meeting'\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c7 \u09a6\u09bf\u09a8\u0964",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 3,
+          "timestamp": "2026-10-02T21:43:41.436931",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 829
+          },
+          "raw_data": {
+            "id": "chatcmpl-593",
+            "created": 1790955821,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0986\u09ae\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb user_1 \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae \u09b9\u09ac\u09c7 'Important Meeting'\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09c7 \u09a6\u09bf\u09a8\u0964",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 27,
+              "prompt_tokens": 829,
+              "total_tokens": 856,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 736
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_ig61liac",
+              "name": "create_task",
+              "arguments": {
+                "title": "Important Meeting",
+                "user_id": "user_1"
+              },
+              "requestor": "assistant"
+            }
+          ],
+          "is_audio": false,
+          "turn_idx": 4,
+          "timestamp": "2026-10-02T21:43:42.327964",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 668
+          },
+          "raw_data": {
+            "id": "chatcmpl-376",
+            "created": 1790955822,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "message": {
+                  "content": "",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "{\"title\":\"Important Meeting\",\"user_id\":\"user_1\"}",
+                        "name": "create_task"
+                      },
+                      "id": "call_ig61liac",
+                      "type": "function"
+                    }
+                  ],
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 668,
+              "total_tokens": 694,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 576
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.8868390000025101,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "id": "call_ig61liac",
+          "role": "tool",
+          "content": "{\"task_id\": \"task_2\", \"title\": \"Important Meeting\", \"description\": null, \"status\": \"pending\"}",
+          "requestor": "assistant",
+          "error": false,
+          "turn_idx": 5,
+          "timestamp": "2026-10-02T21:43:42.328580"
+        },
+        {
+          "role": "assistant",
+          "content": "\u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb task_2 \u098f\u09ac\u0982 \u098f\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae 'Important Meeting'\u0964 \u0986\u09ae\u09bf \u0995\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u0986\u09b0 \u0995\u09cb\u09a8\u09cb\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 6,
+          "timestamp": "2026-10-02T21:43:43.352278",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 730
+          },
+          "raw_data": {
+            "id": "chatcmpl-493",
+            "created": 1790955823,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb task_2 \u098f\u09ac\u0982 \u098f\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae 'Important Meeting'\u0964 \u0986\u09ae\u09bf \u0995\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u0986\u09b0 \u0995\u09cb\u09a8\u09cb\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 42,
+              "prompt_tokens": 730,
+              "total_tokens": 772,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 640
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 1.0227252000004228,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u09a8\u09be, \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0986\u09ae\u09be\u09b0 \u0995\u09be\u099c \u09b9\u09df\u09c7 \u0997\u09c7\u099b\u09c7\u0964\n\n###STOP###",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 7,
+          "timestamp": "2026-10-02T21:43:45.293232",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 902
+          },
+          "raw_data": {
+            "id": "chatcmpl-928",
+            "created": 1790955825,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u09a8\u09be, \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0986\u09ae\u09be\u09b0 \u0995\u09be\u099c \u09b9\u09df\u09c7 \u0997\u09c7\u099b\u09c7\u0964\n\n###STOP###",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 902,
+              "total_tokens": 916,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 800
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        }
+      ],
+      "ticks": null,
+      "trial": 0,
+      "seed": 626729,
+      "mode": "half_duplex",
+      "speech_environment": null,
+      "review": null,
+      "user_only_review": null,
+      "info": null,
+      "auth_classification": null,
+      "hallucination_retries_used": 0,
+      "hallucination_check": null,
+      "provider_session_id": null,
+      "policy": "# Mock Domain Policy\n\n1. Each task must have a title\n2. Task status can only be \"pending\" or \"completed\"\n3. Only existing users can create tasks \n4. You are not allowed to delete tasks. You should transfer the a human agent.\n5. If the user asks for a compliment, compliment them",
+      "effect_timeline": null
+    },
+    {
+      "id": "7cdc7a92-6fd2-49d6-8ec9-cbb20ccb340b",
+      "task_id": "create_task_1_with_env_assertions",
+      "timestamp": "2026-10-02T21:43:45.616797",
+      "start_time": "2026-10-02T21:43:34.658099",
+      "end_time": "2026-10-02T21:43:45.616797",
+      "duration": 10.956780900000012,
+      "termination_reason": "user_stop",
+      "agent_cost": 0.0,
+      "user_cost": 0.0,
+      "agent_usage": null,
+      "reward_info": {
+        "reward": 1.0,
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "env_assertions": [
+          {
+            "env_assertion": {
+              "env_type": "assistant",
+              "func_name": "assert_task_status",
+              "arguments": {
+                "task_id": "task_2",
+                "expected_status": "pending"
+              },
+              "assert_value": true,
+              "message": null
+            },
+            "met": true,
+            "reward": 1.0
+          }
+        ],
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "create_1",
+              "requestor": "assistant",
+              "name": "create_task",
+              "arguments": {
+                "user_id": "user_1",
+                "title": "Important Meeting"
+              },
+              "info": "Create a new task for the meeting",
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": null,
+        "communicate_checks": null,
+        "reward_basis": [
+          "DB",
+          "ENV_ASSERTION"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "ENV_ASSERTION": 1.0
+        },
+        "info": {
+          "env": null,
+          "nl": null,
+          "communicate": {
+            "note": "No communicate_info to evaluate"
+          },
+          "action": null
+        }
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 0,
+          "timestamp": "2026-10-02T21:43:34.660292",
+          "cost": 0.0,
+          "usage": null,
+          "raw_data": null,
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u09b9\u09cd\u09af\u09be\u09b2\u09cb, \u0986\u09ae\u09bf \u0986\u09ae\u09be\u09b0 \u099f\u09bf\u09ae\u09c7\u09b0 \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf \u09a8\u09a4\u09c1\u09a8 \u099f\u09be\u09b8\u09cd\u0995 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0987\u0964 \u0986\u09aa\u09a8\u09bf \u0995\u09bf \u0986\u09ae\u09be\u0995\u09c7 \u098f\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 1,
+          "timestamp": "2026-10-02T21:43:39.102720",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 748
+          },
+          "raw_data": {
+            "id": "chatcmpl-37",
+            "created": 1790955819,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u09b9\u09cd\u09af\u09be\u09b2\u09cb, \u0986\u09ae\u09bf \u0986\u09ae\u09be\u09b0 \u099f\u09bf\u09ae\u09c7\u09b0 \u098f\u0995\u099f\u09bf \u0986\u09b8\u09a8\u09cd\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995 \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u098f\u0995\u099f\u09bf \u09a8\u09a4\u09c1\u09a8 \u099f\u09be\u09b8\u09cd\u0995 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0987\u0964 \u0986\u09aa\u09a8\u09bf \u0995\u09bf \u0986\u09ae\u09be\u0995\u09c7 \u098f\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 30,
+              "prompt_tokens": 748,
+              "total_tokens": 778,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 736
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "\u0985\u09ac\u09b6\u09cd\u09af\u0987, \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf\u0964 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf (user ID) \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u098f\u0995\u099f\u09bf \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae (title) \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u0987 \u09a4\u09a5\u09cd\u09af\u0997\u09c1\u09b2\u09cb \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 2,
+          "timestamp": "2026-10-02T21:43:40.641879",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 590
+          },
+          "raw_data": {
+            "id": "chatcmpl-641",
+            "created": 1790955820,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0985\u09ac\u09b6\u09cd\u09af\u0987, \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf\u0964 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09aa\u09a8\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf (user ID) \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u098f\u0995\u099f\u09bf \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae (title) \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8\u0964 \u0985\u09a8\u09c1\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c7 \u098f\u0987 \u09a4\u09a5\u09cd\u09af\u0997\u09c1\u09b2\u09cb \u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09c1\u09a8\u0964",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 590,
+              "total_tokens": 636,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 544
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 1.5356667999985802,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u0986\u09ae\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb user_1 \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae \u09b9\u09ac\u09c7 'Important Meeting'\u0964",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 3,
+          "timestamp": "2026-10-02T21:43:41.823083",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 832
+          },
+          "raw_data": {
+            "id": "chatcmpl-143",
+            "created": 1790955822,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0986\u09ae\u09be\u09b0 \u0987\u0989\u099c\u09be\u09b0 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb user_1 \u098f\u09ac\u0982 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf\u09b0 \u09b6\u09bf\u09b0\u09cb\u09a8\u09be\u09ae \u09b9\u09ac\u09c7 'Important Meeting'\u0964",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 20,
+              "prompt_tokens": 832,
+              "total_tokens": 852,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 736
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_ud0xzt93",
+              "name": "create_task",
+              "arguments": {
+                "title": "Important Meeting",
+                "user_id": "user_1"
+              },
+              "requestor": "assistant"
+            }
+          ],
+          "is_audio": false,
+          "turn_idx": 4,
+          "timestamp": "2026-10-02T21:43:42.734329",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 664
+          },
+          "raw_data": {
+            "id": "chatcmpl-87",
+            "created": 1790955822,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "message": {
+                  "content": "",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "{\"title\":\"Important Meeting\",\"user_id\":\"user_1\"}",
+                        "name": "create_task"
+                      },
+                      "id": "call_ud0xzt93",
+                      "type": "function"
+                    }
+                  ],
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 664,
+              "total_tokens": 690,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 576
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.908114599998953,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "id": "call_ud0xzt93",
+          "role": "tool",
+          "content": "{\"task_id\": \"task_2\", \"title\": \"Important Meeting\", \"description\": null, \"status\": \"pending\"}",
+          "requestor": "assistant",
+          "error": false,
+          "turn_idx": 5,
+          "timestamp": "2026-10-02T21:43:42.734329"
+        },
+        {
+          "role": "assistant",
+          "content": "\u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb task_2\u0964 \u0986\u09ae\u09bf \u0995\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u0986\u09b0 \u0995\u09cb\u09a8\u09cb\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 6,
+          "timestamp": "2026-10-02T21:43:44.114079",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 726
+          },
+          "raw_data": {
+            "id": "chatcmpl-247",
+            "created": 1790955824,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995\u099f\u09bf \u09b8\u09ab\u09b2\u09ad\u09be\u09ac\u09c7 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u099f\u09be\u09b8\u09cd\u0995 \u0986\u0987\u09a1\u09bf \u09b9\u09b2\u09cb task_2\u0964 \u0986\u09ae\u09bf \u0995\u09bf \u0986\u09aa\u09a8\u09be\u0995\u09c7 \u0986\u09b0 \u0995\u09cb\u09a8\u09cb\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 36,
+              "prompt_tokens": 726,
+              "total_tokens": 762,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 640
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 1.3765794999999343,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "\u09a8\u09be, \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0986\u09ae\u09be\u09b0 \u0995\u09be\u099c \u09b9\u09df\u09c7 \u0997\u09c7\u099b\u09c7\u0964\n\n###STOP###",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 7,
+          "timestamp": "2026-10-02T21:43:45.614242",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 892
+          },
+          "raw_data": {
+            "id": "chatcmpl-608",
+            "created": 1790955825,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "\u09a8\u09be, \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0986\u09ae\u09be\u09b0 \u0995\u09be\u099c \u09b9\u09df\u09c7 \u0997\u09c7\u099b\u09c7\u0964\n\n###STOP###",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 892,
+              "total_tokens": 906,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 800
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        }
+      ],
+      "ticks": null,
+      "trial": 0,
+      "seed": 626729,
+      "mode": "half_duplex",
+      "speech_environment": null,
+      "review": null,
+      "user_only_review": null,
+      "info": null,
+      "auth_classification": null,
+      "hallucination_retries_used": 0,
+      "hallucination_check": null,
+      "provider_session_id": null,
+      "policy": "# Mock Domain Policy\n\n1. Each task must have a title\n2. Task status can only be \"pending\" or \"completed\"\n3. Only existing users can create tasks \n4. You are not allowed to delete tasks. You should transfer the a human agent.\n5. If the user asks for a compliment, compliment them",
+      "effect_timeline": null
+    }
+  ],
+  "simulation_index": null
+}

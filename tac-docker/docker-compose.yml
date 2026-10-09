@@ -1,0 +1,29 @@
+# Evaluation harness container for TheAgentCompany.
+# The benchmark's servers (GitLab, Plane, ownCloud, RocketChat) are NOT defined here:
+# they are launched by the api-server container (see scripts/start-servers.ps1).
+name: tac-harness
+
+services:
+  harness:
+    build:
+      context: ./harness
+      additional_contexts:
+        tac: ../TheAgentCompany
+    image: tac-harness:latest
+    container_name: tac-harness
+    # share the Docker VM's network with api-server and the task runtimes, so OpenHands
+    # reaches both on localhost (works without Docker Desktop's host-networking toggle)
+    network_mode: host
+    stdin_open: true
+    tty: true
+    volumes:
+      # drive the host Docker daemon (task + OpenHands runtime containers are siblings)
+      - /var/run/docker.sock:/var/run/docker.sock
+      # the benchmark repo; outputs land in TheAgentCompany/evaluation/outputs on Windows
+      - ../TheAgentCompany:/tac
+      # these scripts (preflight, runner) and the golden state baseline
+      - .:/opt/tac-docker
+      # same path inside and outside: OpenHands bind-mounts this into task containers
+      - /tmp/tac-shared:/tmp/tac-shared
+    working_dir: /tac/evaluation
+    command: ["sleep", "infinity"]

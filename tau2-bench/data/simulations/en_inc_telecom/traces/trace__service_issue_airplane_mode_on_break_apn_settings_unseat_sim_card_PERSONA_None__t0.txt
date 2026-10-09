@@ -1,0 +1,119 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 29.557097600001725
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, my phone has been showing 'No Service' for the past few hours and I can't make any calls. Can you help me fix this?
+
+[THINK/SAY #2] (tok p=7078 c=57) I'm sorry to hear that you're experiencing service issues. I can certainly help you troubleshoot this.
+
+To get started, I'll need to identify your account. Could you please provide your phone number, customer ID, or your full name and date of birth?
+
+[USER] Sure, my name is John Smith and my phone number is 555-123-2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[THINK/SAY #6] (tok p=7878 c=75) Thank you, Mr. Smith. I've found your account.
+
+To help me diagnose why your phone is showing 'No Service', could you please check the status bar at the top of your screen and tell me what icons you see? Specifically, I'm looking for things like Airplane Mode, signal strength, or any specific network icons.
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] The status bar shows that Airplane Mode is on and my battery is at 80%.
+
+[THINK/SAY #7] (tok p=7980 c=55) It looks like Airplane Mode is the reason you're seeing 'No Service', as this mode disables all wireless communications, including your cellular connection.
+
+Please turn off Airplane Mode on your device. Once you've done that, let me know if your service returns!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I've turned off Airplane Mode, but it's still showing 'No Signal' and 'Data Disabled' in the status bar.
+
+[THINK/SAY #8] (tok p=8072 c=62) I'm sorry to hear that turning off Airplane Mode didn't resolve the issue. Let's dig a bit deeper.
+
+First, I'd like to check the status of your SIM card to make sure it's being recognized correctly. Could you please check your SIM status for me?
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] It says that there is no SIM card detected in the phone.
+
+[THINK/SAY #9] (tok p=8156 c=75) Since your phone is not detecting the SIM card, it's likely that the card is either not inserted properly or has shifted.
+
+Please try to reseat your SIM card by removing it from the tray and then reinserting it firmly. Once you've done that, let me know if your signal returns or if you're still seeing 'No Signal'.
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I've reseated the SIM card, but the status bar is still showing 'No Signal' and 'Data Disabled'. This is getting a bit frustrating.
+
+[THINK/SAY #10] (tok p=8272 c=77) I completely understand your frustration, and I appreciate your patience while we work through this.
+
+Since reseating the SIM card didn't work, let's check your APN (Access Point Name) settings, as incorrect settings can sometimes cause connectivity issues. Could you please check your APN settings and let me know if they are listed as "Correct" or "Incorrect"?
+
+[USER] 
+
+[RESULT] Current APN Name: broken
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] The APN name is listed as "broken". I'm not sure if that's correct or not.
+
+[THINK/SAY #11] (tok p=8381 c=79) It sounds like your APN settings are incorrect, which is likely why you're still experiencing issues with your signal and data.
+
+Please reset your APN settings to the default values. After you have reset them, you will need to reboot your device for the changes to take effect. 
+
+Let me know once you've rebooted your phone and if your service has returned!
+
+[USER] I can't perform multiple actions at once. Please instruct me on one action at a time. Which one should I do first?
+
+[THINK/SAY #12] (tok p=8496 c=41) I apologize for the confusion. Let's take it one step at a time.
+
+First, please reset your APN settings to the default values. Let me know once you have done that!
+
+[USER] 
+
+[RESULT] APN settings will reset at reboot.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I've reset the APN settings, but the status bar still shows 'No Signal' and 'Data Disabled'.
+
+[THINK/SAY #13] (tok p=8570 c=46) Now that you've reset the APN settings, the final step to apply those changes is to restart your phone.
+
+Please reboot your device now, and let me know if your service returns after it turns back on.
+
+[USER] 
+
+[RESULT] Resetting APN settings...
+Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] I've rebooted my phone, and it's working now! The status bar shows excellent signal, 5G, and that data is enabled. Thank you for your help!
+
+###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=95207 completion=653 total=95860

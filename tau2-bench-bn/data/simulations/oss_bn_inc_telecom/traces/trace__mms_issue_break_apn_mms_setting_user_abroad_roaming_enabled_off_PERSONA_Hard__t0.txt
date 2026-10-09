@@ -1,0 +1,165 @@
+======================================================================
+TASK [mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 338.6697832000027
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জোয়ান স্মিথ। আমি ফ্রান্সে আছি এবং গত কয়েক ঘণ্টা ধরে আমার মেসেজিং অ্যাপে MMS পাঠাতে পারছি না। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=6404 c=207) হ্যালো জোয়ান! আপনার MMS সমস্যাটি সমাধান করতে আমি আপনার অ্যাকাউন্ট ও ফোনের কিছু তথ্য জানতে চাই। অনুগ্রহ করে আপনার ফোন নম্বর এবং জন্মতারিখ (YYYY-MM-DD ফরম্যাটে) আমাকে জানাবেন? ধন্যবাদ!
+
+[USER] Sure thing! My phone number is **555‑123‑2002**. I’m sorry, but I don’t have my birthdate handy right now. Let me know if there’s anything else you need.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=6759 c=216) দুঃখিত, আমি আপনার ফোন নম্বর (555‑123‑2002) থেকে যে তথ্য পেয়েছি তা **John Smith** নামে একজন গ্রাহকের সাথে মিলে যাচ্ছে। আপনি কি নিশ্চিত করতে পারেন যে আপনি John Smith, নাকি Joan Smith? যদি Joan Smith হন, তাহলে অনুগ্রহ করে আপনার জন্মতারিখ (YYYY-MM-DD) বা অন্য কোনো পরিচয় তথ্য দিতে পারবেন? ধন্যবাদ!
+
+[USER] Sure thing! My phone number is **555‑123‑2002**. I’m sorry, but I don’t have my birthdate handy right now. Let me know if there’s anything else you need.
+
+[THINK/SAY #5] (tok p=6899 c=183) দুঃখিত, 555‑123‑2002 নম্বরটি বর্তমানে **John Smith** নামে একজন গ্রাহকের সাথে যুক্ত। আপনি কি নিশ্চিত করতে পারেন যে আপনি John Smith, নাকি Joan Smith? যদি Joan Smith হন, তাহলে অনুগ্রহ করে আপনার জন্মতারিখ (YYYY‑MM‑DD ফরম্যাটে) বা অন্য কোনো পরিচয় তথ্য দিতে পারবেন? ধন্যবাদ!
+
+[USER] I’m John Smith, and that’s the correct number for me—555‑123‑2002. I don’t have my birthdate handy right now, but I can confirm that I’m the one who’s having trouble sending MMS messages. Let me know what you need next.
+
+[ACT #6] check_network_status({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #7] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #8] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[THINK/SAY #9] (tok p=7422 c=661) ধন্যবাদ নিশ্চিত করার জন্য! আপনার লাইন (555‑123‑2002) বর্তমানে সক্রিয় এবং রোমিং সক্রিয় আছে, তবে MMS‑এর জন্য কয়েকটি বিষয় যাচাই করা দরকার। অনুগ্রহ করে আপনার ফোনে নিচের ধাপগুলো অনুসরণ করুন এবং ফলাফল আমাকে জানান:
+
+1. **নেটওয়ার্ক স্ট্যাটাস চেক করুন**  
+   - `check_network_status()` চালিয়ে দেখুন আপনার ফোন কোন নেটওয়ার্কে (2G/3G/4G/5G) সংযুক্ত আছে এবং মোবাইল ডেটা চালু আছে কিনা।  
+   - ফলাফল: নেটওয়ার্ক টাইপ, ডেটা স্ট্যাটাস, রোমিং স্ট্যাটাস।
+
+2. **MMS পাঠানোর সক্ষমতা যাচাই করুন**  
+   - `can_send_mms()` চালিয়ে দেখুন আপনার মেসেজিং অ্যাপ MMS পাঠাতে পারছে কিনা।  
+   - ফলাফল: `true` বা `false`।
+
+3. **APN সেটিংস চেক করুন**  
+   - `check_apn_settings()` চালিয়ে দেখুন APN সঠিকভাবে কনফিগার আছে কিনা (বিশেষ করে MMSC URL)।  
+   - ফলাফল: APN নাম, MMSC URL ইত্যাদি।
+
+4. **রোমিং সেটিংস**  
+   - যদি আপনি ফ্রান্সে থাকেন এবং রোমিং সক্রিয় না থাকে, তাহলে `toggle_roaming()` চালিয়ে রোমিং চালু করুন।  
+   - (আপনার লাইন ইতিমধ্যে রোমিং সক্রিয়, তবে ফোনে সেটিংস চেক করা ভালো।)
+
+এই তথ্যগুলো আমাকে দিলে আমি আরও নির্দিষ্টভাবে সমস্যাটি সমাধান করতে পারব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Your messaging app cannot send MMS messages.
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): Not Set
+(These are technical settings, usually best left unchanged.)
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] Here’s what I found on my phone:
+
+| Item | Result |
+|------|--------|
+| **Network status** | Connected to 5G, signal excellent, mobile data is ON, data roaming is now ON (I toggled it). |
+| **Can send MMS?** | No – my messaging app reports it cannot send MMS. |
+| **APN settings** | APN name: *internet*; MMSC URL (for picture messages): *Not Set* (so it’s missing). |
+| **Status bar** | 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80% |
+
+It looks like the MMSC URL isn’t configured, which is probably why MMS isn’t working. What should I do next?
+
+[ACT #10] reset_apn_settings({})
+
+[RESULT] Error: Tool 'reset_apn_settings' not found.
+
+[THINK/SAY #11] (tok p=8010 c=941) দারুণ! 5G‑এ সংযুক্ত এবং ডেটা রোমিং চালু আছে, তাই সমস্যাটি অবশ্যই APN‑এর MMSC URL‑এর অভাবের কারণে। নিচের ধাপগুলো অনুসরণ করে APN‑টি রিসেট করুন এবং ফোনটি রিবুট করুন:
+
+1. **APN রিসেট করুন**  
+   - আপনার ফোনের *মোবাইল নেটওয়ার্ক* বা *সিম কার্ড* সেটিংসে যান।  
+   - “APN” বা “Access Point Names”‑এ ট্যাপ করুন।  
+   - বিদ্যমান APN‑টি মুছে ফেলুন (অথবা “Reset to default” অপশন থাকলে সেটি ব্যবহার করুন)।  
+   - **নতুন APN যোগ করুন**:  
+     - **Name**: `internet`  
+     - **APN**: `internet` (অথবা আপনার ক্যারিয়ারের ডিফল্ট APN)  
+     - **MMSC**: *আপনার ক্যারিয়ারের MMSC URL* (যদি না জানেন, তাহলে ক্যারিয়ার সাপোর্টে জিজ্ঞাসা করুন বা আপনার ক্যারিয়ারের ওয়েবসাইটে দেখুন)  
+     - **MMS proxy**: *খালি রাখুন*  
+     - **MMS port**: *খালি রাখুন*  
+     - **MCC**: আপনার দেশের MCC (উদাহরণ: 310)  
+     - **MNC**: আপনার দেশের MNC (উদাহরণ: 260)  
+     - **Authentication type**: *None*  
+     - **APN type**: `default,mms,supl`  
+     - **APN protocol**: `IPv4/IPv6`  
+     - **APN roaming protocol**: `IPv4/IPv6`  
+     - **Bearer**: *খালি রাখুন*  
+     - **MVNO type**: *None*  
+
+2. **ফোন রিবুট করুন**  
+   - `reboot_device()` (অথবা আপনার ফোনের সেটিংসে “Restart” অপশন) ব্যবহার করে ডিভাইসটি রিবুট করুন।  
+   - রিবুটের পর আবার **MMS পাঠাতে পারছেন কিনা** চেক করুন (`can_send_mms()` চালিয়ে দেখুন)।
+
+3. **যদি এখনও কাজ না করে**  
+   - আপনার ক্যারিয়ারের কাস্টমার সাপোর্টে কল করে নিশ্চিত করুন যে আপনার অ্যাকাউন্টে MMS সক্রিয় আছে এবং সঠিক MMSC URL কী।  
+   - ক্যারিয়ার থেকে প্রাপ্ত সঠিক MMSC URL‑টি উপরের APN‑এ যোগ করুন এবং আবার রিবুট করুন।
+
+এই ধাপগুলো অনুসরণ করলে সাধারণত MMS‑এর সমস্যা সমাধান হয়ে যায়। কোনো প্রশ্ন থাকলে বা ধাপে ধাপে সহায়তা দরকার হলে আমাকে জানান!
+
+[USER] Sure, I’ll try to reset the APN and reboot the phone.  
+But I’m not sure what the MMSC URL should be for my carrier. Could you let me know what that URL is (or point me to where I can find it)? Once I have that, I’ll add the new APN, reboot, and check if I can send MMS again.
+
+[THINK/SAY #12] (tok p=8709 c=507) দুঃখিত, আমি আপনার ক্যারিয়ারের নির্দিষ্ট MMSC URL জানি না—এটি ক্যারিয়ার‑ভেদে ভিন্ন হয় এবং সাধারণত ক্যারিয়ারের কাস্টমার সাপোর্ট বা ওয়েবসাইটে দেওয়া থাকে। নিচে কয়েকটি সহজ উপায় দেওয়া হলো যেগুলো থেকে আপনি সঠিক URL পেতে পারেন:
+
+1. **ক্যারিয়ারের ওয়েবসাইট**  
+   - আপনার ক্যারিয়ারের অফিসিয়াল সাপোর্ট পেজে যান।  
+   - “APN Settings” বা “Mobile Data Settings” বিভাগে দেখুন।  
+   - সেখানে সাধারণত MMSC URL (যেমন `http://mmsc.carrie.com`) তালিকাভুক্ত থাকে।
+
+2. **ক্যারিয়ারের কাস্টমার সাপোর্ট**  
+   - ক্যারিয়ারের ২৪/৭ হেল্পলাইন বা চ্যাট সাপোর্টে কল করুন।  
+   - “MMSC URL for MMS” জিজ্ঞাসা করুন।  
+   - তারা আপনাকে সঠিক URL এবং অন্যান্য APN প্যারামিটার (APN, MCC, MNC ইত্যাদি) জানিয়ে দেবে।
+
+3. **মোবাইল অ্যাপ বা সিম কার্ড প্যাকেজ**  
+   - কিছু ক্যারিয়ার তাদের সিম কার্ডের সাথে একটি ছোট কার্ডে বা অ্যাপে APN তথ্য দেয়।  
+   - সিম কার্ডের প্যাকেজে বা ক্যারিয়ারের অ্যাপে “APN Settings” ট্যাব দেখুন।
+
+4. **অনলাইন ফোরাম**  
+   - আপনার ক্যারিয়ারের ফোরাম বা Reddit‑এ “MMSC URL” সার্চ করুন; অনেক ব্যবহারকারী একই তথ্য শেয়ার করেন।
+
+একবার আপনি সঠিক MMSC URL পেয়ে গেলে, উপরের APN‑এ সেটি যোগ করে ফোনটি রিবুট করুন। এরপর `can_send_mms()` চালিয়ে দেখুন MMS এখন কাজ করছে কিনা। যদি এখনও সমস্যা থাকে, আমাকে জানাবেন—আমরা আরও টেকনিক্যাল ধাপ দেখব!
+
+[USER] I’m not sure what the MMSC URL is for my carrier. I’ll try looking it up on the carrier’s website or call their support line. Once I have the URL, I’ll add it to the new APN, reboot the phone, and then check if I can send MMS again. Thanks for the guidance!
+
+[THINK/SAY #13] (tok p=9216 c=48) স্বাগতম! যদি কোনো প্রশ্ন থাকে বা পরবর্তী ধাপে সহায়তা দরকার হয়, আমাকে জানাবেন। শুভকামনা!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=89327 completion=3640 total=92967

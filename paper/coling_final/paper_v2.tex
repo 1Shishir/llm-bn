@@ -1,0 +1,379 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% Layout approximating the COLING/ACL review format. Move into the official COLING 2027 template before submission.
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newcommand{\taub}{$\tau^2$-bench}
+\newcommand{\pf}{\textsc{en}-pass/\textsc{bn}-fail}
+\newcommand{\fp}{\textsc{en}-fail/\textsc{bn}-pass}
+\newcommand{\EN}{\textsc{en}}
+\newcommand{\BN}{\textsc{bn}}
+
+\title{\Large\bf Meaning Survives, Form Fails: Diagnosing English--Bangla Failures\\of LLM Office Agents and Their Evaluators}
+\author{Anonymous COLING 2027 submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM agents are increasingly asked to operate office software from instructions written in languages other than English, yet multilingual agent evaluation still reports a single success gap and reads it as a property of the agent. We run paired English and Bangla versions of OfficeBench, a file-grounded office benchmark, and test whether the findings generalize to three benchmarks with different evaluation designs (\taub, WorkBench, TheAgentCompany), using two open-weight agents. On OfficeBench, Bangla lowers success from 50.3\% to 42.3\% (MELR 15.9\%, $p=0.003$); across the other benchmarks the gap ranges from $-1.1$ to $+13.4$ points. Reading every trajectory that passes in English but fails in Bangla (42 on OfficeBench, 133 in total), we find that agents mostly keep the \emph{meaning} of the task but produce the wrong \emph{form} at an interface: a literal rewritten (\textit{yogurt}$\rightarrow$\textit{curd}), a value in Bangla digits, an operation outside the action grammar, an unverified write. The same boundary breaks on the evaluator side: 49\% of Bangla-only failures originate in the translation, the simulated user, the checker or the harness rather than in the agent, and on OfficeBench 15 of 42 are correct Bangla answers that an English-only checker cannot read. Correcting these artifacts in both languages reduces the OfficeBench gap from 8.0 to 1.9 points ($p=0.44$), whereas correcting them only on the Bangla side can invert a conclusion. We argue that cross-lingual agent evaluation must locate failures at the meaning--form boundary on both sides of the agent before attributing them to language.
+\end{abstract}
+
+\section{Introduction}
+
+An office agent that is asked, in Bangla, to ``write the highest and lowest midterm score and their difference'' may compute the right answer and still fail: it writes the difference as \textit{40} in Bangla digits and the checker searches for the ASCII string \texttt{"40"}. Another agent, told to add \textit{yogurt} to a shopping list, writes \textit{curd}. A third reads a 12.9k-character story, decides to rewrite the whole document with one new sentence, and is rejected fourteen times by the reply-length cap. In each case the agent's intent is recoverable from its trajectory; what fails is the \emph{form} that an external interface demands, either the interface the agent writes to or the one that grades it.
+
+Multilingual agent benchmarks \citep{hofman2026maps,li2026polyworkbench,caciolai2026omnilingualgaia2,nguyen2026seatau,kuang2026babelarena} consistently report that agents perform worse outside English, and they typically attribute the drop to the agent. Two observations complicate that reading. First, studies of single tool calls find that the dominant multilingual failure is not misunderstanding but writing semantically appropriate parameter values in the user's language \citep{luo2026lost,chauhan2026api}: a form error. Second, agent benchmark scores are shaped by their protocols: simulated users are unreliable proxies \citep{seshadri2026lostsim}, checkers and task setups contain validity flaws \citep{zhu2025abc,shao2026protocol}, and single runs are noisy \citep{bjarnason2026randomness}. When a benchmark is translated, all of these components change with the language, not only the agent's input.
+
+We study these questions for Bangla, spoken by more than 270 million people but nearly absent from agent evaluation. Our primary testbed is OfficeBench \citep{wang2024officebench}, whose deterministic file checkers and strict action grammar make it a precise test of language-to-action mapping. To test generality we add three benchmarks that route the outcome through different components: a simulated user (\taub; \citealp{barres2025tau2}), a database-state check without a user (WorkBench; \citealp{styles2024workbench}), and simulated coworkers with checkpointed grading (TheAgentCompany; \citealp{xu2025tac}). We ask:
+
+\begin{itemize}
+\item[\textbf{RQ1}] How large and how consistent is the performance gap when LLM agents receive tasks in a low-resource language instead of English, across different benchmarks and agents?
+\item[\textbf{RQ2}] Where do agent trajectories first become unrecoverable, and how often does the agent keep the correct meaning but produce the wrong form at the tool boundary, or fail to verify and recover from its own errors?
+\item[\textbf{RQ3}] How much of the measured cross-lingual gap comes from the evaluation setup (task translation, simulated user, grader, tool harness) rather than from the LLM agent itself?
+\item[\textbf{RQ4}] How much of the gap survives when evaluation artifacts are corrected, and does correcting them in both languages rather than only the low-resource side change the conclusion?
+\end{itemize}
+
+\noindent Our contributions are: (1) a paired English--Bangla evaluation of LLM office agents on OfficeBench, generalized to three further benchmarks (1{,}089 graded task pairs in total); (2) a trajectory-level analysis showing that agent failures concentrate at a meaning--form boundary, compounded by weak verification and retry-without-recovery; (3) a component-level attribution of all 133 \pf{} cases, showing that about half originate in the evaluation setup; and (4) evidence that symmetric correction removes most of the OfficeBench gap while one-sided correction can invert a conclusion, with concrete recommendations for agent scaffolds and multilingual benchmarks.
+
+\section{Literature Review}
+
+\paragraph{Agent benchmarks.}
+Execution-based benchmarks score an agent by the state it leaves in an environment rather than by the text it writes. They cover web \citep{zhou2024webarena}, software \citep{jimenez2024swebench}, general-assistant \citep{mialon2024gaia,liu2024agentbench}, and workplace settings; TheAgentCompany (TAC) simulates a software company with LLM-simulated coworkers and checkpoint-based partial credit, and its best agent completes about 30\% of tasks \citep{xu2025tac}. OfficeBench \citep{wang2024officebench}, our primary dataset, places an agent in a Docker office environment with nine applications (Word, Excel, PDF, Calendar, Email, OCR, Shell, ChatGPT, and a System application for switching) and 300 tasks: 93 single-app, 95 two-app, and 112 three-app. At each step the agent selects one operation valid in the current application and must switch applications explicitly. Success is checked on the resulting files with exact-match, fuzzy-match, or execution-based checkers. GPT-4o passes 47.0\% of tasks overall but only 21.4\% of three-app tasks, and the authors attribute failures to redundant operations, hallucinated actions, and weak cross-application planning. Because OfficeBench requires exact operation names and compares against fixed expected content, it is a strict test of language-to-action mapping. $\tau$-bench \citep{yao2025taubench} instead evaluates an agent that converses with an LLM-simulated user, calls domain APIs and must follow a policy, with success judged on the final database state; $\tau^2$-bench adds a dual-control telecom domain in which the user also acts through tools \citep{barres2025tau2}, and $\tau$-Knowledge adds a knowledge-intensive banking domain \citep{shi2026tauknowledge}. WorkBench \citep{styles2024workbench} evaluates single-turn workplace requests by the resulting database state, with no simulated user.
+
+\paragraph{Multilingual evaluation of LLMs.}
+Translated benchmarks such as XNLI \citep{conneau2018xnli} and MGSM \citep{shi2023mgsm} established that LLM capability transfers unevenly across languages, and MEGA extended this to generative tasks \citep{ahuja2023mega}. Translation is not neutral: Global-MMLU shows that translation artifacts and culturally specific content can shift model rankings \citep{singh2025globalmmlu}, and for agent tasks, GAIA-v2-LILT reports that a substantial share of the multilingual gap on a minimally translated benchmark is benchmark-induced measurement error \citep{kim2026gaiav2lilt}. For Bangla, BenLLM-Eval finds that zero-shot LLMs generally trail fine-tuned models on Bengali NLP tasks \citep{kabir2024benllmeval}, and TituLLMs contribute Bangla-pretrained models and benchmarks \citep{nahin2025titullms}. These studies measure understanding and generation, not acting in a stateful environment.
+
+\paragraph{Multilingual agents and tool use.}
+MAPS translates GAIA, SWE-bench, MATH and an agent-security benchmark into ten languages and finds drops whose severity tracks the amount of translated input \citep{hofman2026maps}. X-WebAgentBench targets interactive web tasks \citep{wang2025xwebagentbench}; PolyWorkBench covers long-horizon workplace tasks in ten languages \citep{li2026polyworkbench}; OmnilingualGAIA2 reports an 8.8--18.4 point gap concentrated in tool orchestration \citep{caciolai2026omnilingualgaia2}; WorldBench scores task success and environment preservation in seven languages \citep{ranaldi2026worldbench}; and BabelArena finds larger shares of tool-use and control-flow errors in lower-resource languages \citep{kuang2026babelarena}. SEATauBench adapts $\tau$-bench to five Southeast Asian languages and shows that quality degrades as more of the task context is localized \citep{nguyen2026seatau}. At the tool-call level, MASSIVE-Agents measures function calling in 52 languages \citep{kulkarni2025massive}, \citet{luo2026lost} identify parameter-value language mismatch as the dominant multilingual tool-calling failure, \citet{chauhan2026api} study the same failure as argument language mismatch, and \citet{pahuja2026actionable} show that information lost between request and plan grows as language resources shrink. These studies mostly report aggregate gaps; none provides a trajectory-level analysis for Bangla on a file-grounded office benchmark, and none asks how much of a measured gap survives control for evaluation artifacts.
+
+\paragraph{Why languages fail: representation and cost.}
+Work on latent language suggests that multilingual models process non-English input through English-like internal representations \citep{wendler2024llamas}, and that translating the input into English first can outperform solving it directly \citep{etxaniz2024think}. We examine the behavioral counterpart in agent trajectories: whether a Bangla instruction is converted into a valid English-grammar action with correct literals. Tokenizers add a possible confound, since non-Latin scripts can cost several times more tokens \citep{petrov2023tokenizers,ahia2023languages}.
+
+\paragraph{Validity and failure attribution.}
+The Agentic Benchmark Checklist finds task- and outcome-validity flaws in most of ten popular agent benchmarks \citep{zhu2025abc}, and a protocol audit finds that exposed artifacts and invalid scoring paths inflate scores \citep{shao2026protocol}. LLM-simulated users shift success by up to 9 points across simulator models and are uneven proxies across populations \citep{seshadri2026lostsim}; single-run pass@1 varies by 2.2--6.0 points across runs \citep{bjarnason2026randomness,mustahsan2025stochasticity}. Failure taxonomies built by annotating trajectories explain why agents fail: MAST defines 14 failure modes \citep{cemri2025mast}, AgentRx releases annotated failed trajectories with critical steps \citep{barke2026agentrx}, and an interaction-centric taxonomy maps failures to the model, harness, environment or benchmark \citep{raj2026modelorharness}. Automatic attribution remains unreliable \citep{zhang2025whowhen}, which motivates our manual, evidence-backed labels. We combine these lines: we apply validity checks before attributing a failure to Bangla, and we locate failures along the trajectory rather than reporting only aggregate gaps.
+
+\section{Methodology}
+
+\subsection{Benchmarks}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{OfficeBench} & \taub & WorkBench & TAC \\
+\midrule
+Role & primary & general. & general. & general. \\
+Interaction & multi-step & multi-turn & single-turn & multi-step \\
+Simulated user & -- & LLM user & -- & LLM NPCs \\
+Outcome check & file/keyword & DB + action & DB state & checkpoints \\
+Tasks / domains & 300 / 1--3 apps & 4 domains & 6 domains & 23 tasks \\
+Agents & gemma (+gpt-oss \EN) & both & both & gemma \\
+Graded pairs & 300 & 149--437 & 90 & 23 \\
+\bottomrule
+\end{tabular}}
+\caption{Benchmarks. OfficeBench is the primary testbed; the other three test generalization to different evaluation designs.}
+\label{tab:bench}
+\end{table}
+
+Table~\ref{tab:bench} summarizes the four benchmarks. OfficeBench is analysed in full: all 300 subtasks, all \pf{} trajectories, and sensitivity analyses. The three generalization benchmarks were chosen because each routes the outcome through a different evaluation component: an LLM-simulated user (\taub: airline, retail, telecom, banking), no user and a database check (WorkBench, 15 tasks from each of six domains), and LLM-simulated coworkers with checkpoint grading (TAC, 23 tasks using RocketChat, GitLab and ownCloud).
+
+\paragraph{Bangla localization.}
+In every benchmark the Bangla condition translates the natural-language task while keeping tool names, schemas, argument keys, identifiers, numbers and control tokens in English. In OfficeBench and TAC the task instruction is replaced by its Bangla translation; in WorkBench the task and system prompt are Bangla and the agent is asked to reply in Bangla; in \taub{} the user scenario is translated, the agent and simulated user are instructed to write in Bangla, and the opening greeting is Bangla. Evaluation criteria and checkers are never modified, so the Bangla condition measures exactly what a deployer would measure with the original benchmark. Translations were LLM-assisted under a fixed style guide that protects identifiers and values.
+
+\subsection{Agents and runs}
+
+We evaluate gemma4-31b on all four benchmarks and gpt-oss-20b on \taub{} and WorkBench, plus English OfficeBench for the cross-model agent analysis in RQ2 (its Bangla OfficeBench run is incomplete and is excluded from paired statistics). All models are served through the same Ollama endpoint; on OfficeBench we use temperature 0. Each task is run once per language. Runs that end in an infrastructure error (provider quota, unavailable LLM judge) are removed from both languages before pairing.
+
+\subsection{Metrics and statistics}
+
+Success is the benchmark's own binary outcome. We report \EN{} and \BN{} success, the gap $\Delta=\EN-\BN$ and the multilingual error-loss rate $\text{MELR}=(\EN-\BN)/\EN$. Because the same task is run in both languages we use the paired table (PP, PF = \pf, FP = \fp, FF), McNemar's exact test on the discordant pairs \citep{mcnemar1947}, Cohen's $g=\text{PF}/(\text{PF}+\text{FP})-0.5$ and the discordant odds ratio as effect sizes, Wilson intervals for rates, paired bootstrap intervals for $\Delta$ and MELR, and Holm correction \citep{holm1979} within each family of tests (OfficeBench app-count subgroups; the six benchmark--agent comparisons).
+
+\subsection{Trajectory analysis and attribution}
+
+For every \pf{} case we read the English and Bangla trajectories side by side and write a trace note (task goal, what each language did, first divergence, failed or missing action, evidence). Each case receives three labels:
+\begin{itemize}
+\item \textbf{First failure point}: the earliest step after which the Bangla run could no longer reach the correct final state (instruction understanding, entity/slot grounding, constraint preservation, planning, tool selection, tool-argument construction, tool execution, result verification, premature termination, final response only, unclear). We label the earliest upstream cause, not the last visible error.
+\item \textbf{Failure type}: understanding, planning, wrong tool, wrong argument, execution/environment, verification, premature abandonment, dialogue state, plus two types added for OfficeBench: \emph{output-language mismatch} and \emph{reasoning on observed data}.
+\item \textbf{Source}, by a fixed decision order: Was the translated task faithful? Did the simulated user or coworker behave correctly? Would the checker accept a correct answer? Did the harness execute a reasonable action? Only if all hold is the case attributed to the agent, as \emph{agent, both languages} if the same mechanism appears in an English failure of the same agent, or \emph{agent, Bangla-specific} otherwise. Cases with no distinguishing mechanism, or whose repeated runs disagree, are \emph{unclear/noise}.
+\end{itemize}
+OfficeBench adds a step 0 to the decision order: \emph{is the output already correct for the task as written?} Without it, correct Bangla answers rejected by the checker would have no exit.
+
+\paragraph{Reliability.}
+Labels were produced with LLM-assisted annotation (Claude models) under written rules, each tied to a quoted action or message. On WorkBench, a blind second annotator labelled every \pf{} case and disagreements were adjudicated ($\kappa$ 0.45--0.63 across fields before adjudication). On \taub, 46 of 66 cases were adjudicated and a blind 14-case subset gave $\kappa=0.39$ on the fine source label and $0.71$ on the coarse artifact-versus-agent split. The 42 OfficeBench notes have one annotator (confidence high 19, medium 14, low 9). We therefore treat the coarse split as primary.
+
+\section{Results}
+
+\subsection{RQ1: The size of the gap}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Setting & $n$ & \EN{} \% & \BN{} \% & $\Delta$ [95\% CI] & PF/FP & $p$ (Holm)\\
+\midrule
+Overall & 300 & 50.3 & 42.3 & 8.0 [3.0, 13.0] & 42/18 & 0.003\\
+Single-app & 93 & 67.7 & 51.6 & 16.1 [7.5, 25.8] & 18/3 & 0.004\\
+Two-app & 95 & 63.2 & 53.7 & 9.5 [0.0, 18.9] & 16/7 & 0.186\\
+Three-app & 112 & 25.0 & 25.0 & 0.0 [$-$7.1, 7.1] & 8/8 & 1.000\\
+\bottomrule
+\end{tabular}}
+\caption{OfficeBench, gemma4-31b. MELR is 15.9\% overall [6.6, 25.0], 23.8\% single-app, 15.0\% two-app, 0\% three-app. Overall effect size $g=0.20$, discordant odds 2.3. Holm over the three app-count subgroups.}
+\label{tab:ob}
+\end{table}
+
+\paragraph{OfficeBench.} Bangla lowers gemma's success from 50.3\% to 42.3\% (Table~\ref{tab:ob}): 42 subtasks pass only in English and 18 only in Bangla ($p=0.003$, MELR 15.9\%). The gap is a \emph{short-task effect}: 16.1 points on single-app tasks (Holm $p=0.004$), 9.5 on two-app tasks (n.s.), and exactly zero on three-app tasks, where both languages pass only 28 of 112. On long tasks, both languages fail for the same reasons (step budget, cut-off writes, benchmark defects), which hides any language effect.
+
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Benchmark & Agent & $n$ & \EN{} \% & \BN{} \% & $\Delta$ (pp) [95\% CI] & MELR \% & PF / FP & McNemar $p$ & Holm $p$\\
+\midrule
+\textbf{OfficeBench} & gemma4-31b & 300 & 50.3 & 42.3 & 8.0 [3.0, 13.0] & 15.9 & 42 / 18 & 0.003 & \textbf{0.018}\\
+\taub{} (all-4 set) & gemma4-31b & 149 & 56.4 & 43.0 & 13.4 [4.7, 22.1] & 23.8 & 33 / 13 & 0.005 & \textbf{0.025}\\
+\taub{} (all-4 set) & gpt-oss-20b & 149 & 38.9 & 39.6 & $-$0.7 [$-$10.1, 8.7] & $-$1.7 & 26 / 27 & 1.000 & 1.000\\
+\taub{} (all gradeable) & gemma4-31b & 437 & 41.6 & 31.6 & 10.1 [4.8, 15.1] & 24.2 & 86 / 42 & $<$0.001 & --\\
+WorkBench & gemma4-31b & 90 & 81.1 & 82.2 & $-$1.1 [$-$10.0, 7.8] & $-$1.4 & 7 / 8 & 1.000 & 1.000\\
+WorkBench & gpt-oss-20b & 90 & 58.9 & 53.3 & 5.6 [$-$5.6, 16.7] & 9.4 & 15 / 10 & 0.424 & 1.000\\
+TAC & gemma4-31b & 23 & 39.1 & 26.1 & 13.0 [0.0, 26.1] & 33.3 & 3 / 0 & 0.250 & 1.000\\
+\bottomrule
+\end{tabular}}
+\caption{Paired English--Bangla success across benchmarks. Holm correction over the six benchmark--agent tests; the all-gradeable \taub{} row is a robustness check outside the family. TAC counts 23 task-runs (21 unique tasks).}
+\label{tab:main}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_gap.pdf}
+\caption{English minus Bangla success with 95\% intervals. Starred rows survive Holm correction.}
+\label{fig:gap}
+\end{figure}
+
+\paragraph{Generalization.} Across benchmarks the gap is real in places and absent in others (Table~\ref{tab:main}, Figure~\ref{fig:gap}). Gemma's \taub{} gap (13.4 points; MELR 24.2\% on all 437 gradeable pairs) also survives Holm correction, but on WorkBench the same model is as good in Bangla as in English, gpt-oss shows no gap on \taub, and TAC is directionally English-favoured but too small to test. The two agents' \taub{} gaps differ significantly (14.1 points, bootstrap 95\% CI [1.3, 26.8]). Two regularities hold on every benchmark: most tasks that fail in Bangla also fail in English (76\% on OfficeBench; 56--82\% elsewhere), and English and Bangla outcomes on the same task agree only moderately ($\kappa=0.25$--$0.60$), with nearly balanced discordant pairs wherever there is no gap (WorkBench gemma 7 vs.\ 8; \taub{} gpt-oss 26 vs.\ 27).
+
+\noindent\textbf{Answer to RQ1.} Bangla costs gemma 8 points on OfficeBench, concentrated in short tasks, and a comparable amount on \taub; the gap is not a constant property of the language, varies with benchmark and agent, and sits on top of a much larger body of failures shared with English.
+
+\subsection{RQ2: Where trajectories break}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lr|lr@{}}
+\toprule
+First failure point & $n$ & Failure type & $n$\\
+\midrule
+Final response only & 15 & Output-language mismatch & 15\\
+Instruction understanding & 5 & Wrong tool argument & 8\\
+Entity/slot grounding & 5 & Understanding & 6\\
+Planning & 5 & Planning & 6\\
+Tool-argument constr. & 4 & Execution/environment & 3\\
+Constraint preservation & 3 & Reasoning on obs.\ data & 2\\
+Tool execution & 2 & Verification & 1\\
+Result verification & 2 & Premature abandonment & 1\\
+Premature termination & 1 & Wrong tool & 0\\
+\bottomrule
+\end{tabular}}
+\caption{OfficeBench \pf{} cases ($n=42$): first failure point and failure type.}
+\label{tab:ffp}
+\end{table}
+
+Table~\ref{tab:ffp} shows where the 42 OfficeBench \pf{} trajectories first break. In 15 cases (36\%) \emph{no step before the final response} differs from English: the Bangla agent reaches the right content and writes it in Bangla script or digits. Among the remaining 27, the earliest breaks are spread over instruction understanding, entity grounding, planning and tool-argument construction; no case selects a non-existent application or action. Reading these trajectories together with the English and cross-model runs, we see five recurring patterns.
+
+\paragraph{(a) Meaning survives, form fails.} The dominant pattern is a correct intent rendered in the wrong form for the interface. In Bangla, gemma writes \textit{travelling} for the literal \textit{Trip}, \textit{curd} for \textit{yogurt} and \textit{08:00 AM} for \textit{8:00}, and looks up mailboxes with lower-cased names because a name seen only in Bangla script carries no letter case and the lookup is case-sensitive. The same boundary breaks for gpt-oss in English, at the level of the action rather than the value: asked to run a shell command it emits \texttt{container.exec}, and it reaches for \texttt{repo\_browser}-style tools it appears to know from elsewhere, so prior tool knowledge transfers negatively to a new action grammar. In both cases the semantic intent survives and the external form is wrong. Tool \emph{syntax} itself is rarely the problem: none of gemma's 285 Bangla WorkBench tool calls contains Bangla script in an argument.
+
+\paragraph{(b) Long-horizon difficulty is error accumulation.} As tasks require more applications, success collapses in both languages: three-app success is 25\% for gemma in either language and 6/112 for gpt-oss in English, and 25 of gemma's 28 out-of-step English failures occur in three-app tasks. These are not one hard reasoning step but many opportunities for a tool mismatch, a lost state, a malformed action or a missed requirement, so the failure probability compounds with length.
+
+\paragraph{(c) A verification deficit.} Many failures would be caught by one final check: confirming that a file exists, reading back written cells, reopening a document. gpt-oss reads back its writes in 17 of 103 writing runs; gemma does so in about 2\%. Agents treat tool calls as self-certifying.
+
+\paragraph{(d) Repetition is not recovery.} Agents often detect a failed action but do not change strategy. gpt-oss repeatedly calls the same invalid tool; gemma retries long malformed actions, as in the Bangla run that resent a whole document fourteen times until the step budget ran out. Many of gpt-oss's step-budget failures are wasted budget from invalid actions and retries; only six are pure budget failures where valid progress was too slow. The same pattern appears across benchmarks: 24 looping read calls before a WorkBench answer, near-identical retries after failed lookups on \taub{} (recovery in 4 of 18 failed Bangla lookups), and abandonment at the first access error on TAC.
+
+\paragraph{(e) Goal compression.} Agents keep the salient objective but drop peripheral constraints: a correct value without its label, a correct artifact under the wrong filename, a correct computation never written to the required file, a dropped column or a filtered roster. Translation amplifies this when a constraint word is ambiguous: ``sum all costs'' became a Bangla verb that also means ``add to'', and the agent appended two items instead of their total.
+
+\paragraph{Generalization.} The same profile appears beyond OfficeBench. On \taub, Bangla agents pass a user ID as a first and last name or send Bengali-script names to a database that stores Latin names (entity grounding at the tool argument), act with fewer lookup calls but the same number of writes, and in telecom call user-side device tools themselves instead of instructing the user. On WorkBench, gemma grounds the Bangla phrase for ``last week'' as a rolling seven-day window instead of the calendar week and renders a requested ``distribution chart'' as a line plot.
+
+\noindent\textbf{Answer to RQ2.} Trajectories mostly break where a correct intent must take an exact external form (a literal, a case, a format, an operation name), and long tasks fail because small form errors accumulate without verification or adaptive recovery. Language moves the boundary (Bangla script, digits, case) but the mechanism is shared with English.
+
+\subsection{RQ3: Failures of the evaluation setup}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Source & OB & $\tau^2$ & WB & TAC & All\\
+\midrule
+Translation & 6 & 0 & 1 & 0 & 7\\
+Simulated user / NPC & 0 & 35 & 0 & 0 & 35\\
+Checker & 15 & 1 & 1 & 1 & 18\\
+Harness / tool & 5 & 0 & 0 & 0 & 5\\
+\textit{Evaluation setup} & \textit{26} & \textit{36} & \textit{2} & \textit{1} & \textit{65 (49\%)}\\
+\midrule
+Agent, both languages & 3 & 21 & 17 & 0 & 41 (31\%)\\
+Agent, Bangla-specific & 6 & 8 & 3 & 0 & 17 (13\%)\\
+Unclear / noise & 7 & 1 & 0 & 2 & 10 (8\%)\\
+\midrule
+Total \pf{} & 42 & 66 & 22 & 3 & 133\\
+\bottomrule
+\end{tabular}
+\caption{Source of every \pf{} case. $\tau^2$: gemma 40 + gpt-oss 26; WB: gemma 7 + gpt-oss 15.}
+\label{tab:attr}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_attribution.pdf}
+\caption{Source of each \pf{} case by benchmark (number of cases in parentheses). Blue: evaluation setup; orange: agent.}
+\label{fig:attr}
+\end{figure}
+
+Table~\ref{tab:attr} and Figure~\ref{fig:attr} attribute every \pf{} case. On OfficeBench, 26 of 42 cases (62\%) originate outside the agent:
+\begin{itemize}
+\item \textbf{Checker (15).} The output is correct in content but written in Bangla script or digits (``\textit{40}'' in Bangla digits; ``\$20,000'' with Bangla numerals), and the checker searches for an ASCII keyword. Nothing in the task or tool text states an answer language.
+\item \textbf{Translation (6).} The translated task itself changed the operation: a quoted literal that the checker expects verbatim was translated; ``sum'' became ``add to''; files to be created were presented as existing; ``make a post reward.jpg'' was read as ``make a post \emph{for} reward.jpg''.
+\item \textbf{Harness (5).} Language-independent tool behaviour decided the run: empty model replies, an apostrophe that breaks a shell-invoked application, and an under-documented append semantics combined with a reply-length cap.
+\end{itemize}
+Only six OfficeBench cases are agent failures we can tie to Bangla (the canonical-form errors of RQ2), with seven more unclear.
+
+The non-agent component that dominates differs by benchmark. On \taub, 35 of 66 cases start with the simulated user, which confirms an action and emits the end token \texttt{\#\#\#STOP\#\#\#} or \texttt{\#\#\#TRANSFER\#\#\#} in the same turn so that the confirmed write never runs, \emph{narrates} a device action (``I reseated the SIM'') instead of calling the device tool, surfaces an internal identifier as a name, or reverses roles. On TAC the only stable \pf{} task fails because the simulated coworkers answer in Bangla and the checkpoint requires the English word \textit{helpful}. WorkBench, which has neither a simulated user nor a string checker, has only 2 setup-driven cases among 22 and no gap for either agent.
+
+\noindent\textbf{Answer to RQ3.} About half of all Bangla-only failures (65/133), and 62\% on OfficeBench, are produced by the evaluation setup. The checker is the main source on OfficeBench and the simulated user on \taub; the agent's own Bangla-specific share is 13\% overall.
+
+\subsection{RQ4: What survives correction}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+OfficeBench scenario & $n$ & $\Delta$ & MELR & PF/FP & $p$\\
+\midrule
+S0 As scored & 300 & 8.0 & 15.9 & 42/18 & 0.003\\
+S1 Drop translation cases & 294 & 6.1 & 12.4 & 36/18 & 0.020\\
+S3 Drop harness cases & 295 & 6.4 & 13.0 & 37/18 & 0.014\\
+S4 Drop checker cases & 285 & 3.2 & 6.6 & 27/18 & 0.233\\
+S5 Drop translation + harness + checker & 274 & $-$0.7 & $-$1.6 & 16/18 & 0.864\\
+S7 Credit correct Bangla-script answers & 300 & 3.0 & 6.0 & 27/18 & 0.233\\
+S8 S7 and drop translation + harness & 289 & $-$0.7 & $-$1.4 & 16/18 & 0.864\\
+\textbf{S9 S5, symmetric (also drop \EN{} traps)} & 267 & \textbf{1.9} & 4.0 & 16/11 & \textbf{0.442}\\
+\bottomrule
+\end{tabular}}
+\caption{OfficeBench sensitivity. S1--S5 remove artifacts found among \pf{} cases only and are therefore biased toward Bangla; S9 also removes the 7 \fp{} subtasks traced to English environment traps.}
+\label{tab:sens}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_correction.pdf}
+\caption{Gap before (dot) and after (arrow head) correcting the evaluation setup. Blue: symmetric correction. Red: correction applied to \pf{} cases only.}
+\label{fig:corr}
+\end{figure}
+
+We corrected the evaluation setup without re-running any agent, by re-grading stored outputs or removing artifact cases (Table~\ref{tab:sens}, Figure~\ref{fig:corr}). On OfficeBench, crediting Bangla answers that are correct but written in Bangla script reduces the gap from 8.0 to 3.0 points ($p=0.233$); removing translation, harness and checker cases takes it to $-0.7$. These one-sided scenarios are biased, because only \pf{} cases were audited and every removal mechanically favours Bangla. Applying the same treatment to the English side (S9) leaves a gap of 1.9 points [$-$1.9, 5.6] ($p=0.442$).
+
+The same holds beyond OfficeBench. On \taub, normalizing Bangla numerals in the communication check flips only two runs, but removing pairs in which \emph{either} language ended prematurely (detected automatically in 20\% of gemma's Bangla and 12\% of its English runs) reduces gemma's gap from 11.5 to 7.1 points ($p=0.090$). One-sided correction can invert a conclusion: removing simulator-labelled cases only where Bangla failed turns gpt-oss's null result into a significant \emph{Bangla advantage} of 12.8 points ($p=0.008$).
+
+\noindent\textbf{Answer to RQ4.} After symmetric correction, the OfficeBench gap falls to about 2 points and gemma's \taub{} gap to about 7, neither significant; the residual is an upper bound on the agent's Bangla cost on these benchmarks, not evidence that it is zero. Correcting only the low-resource side changes the conclusion and must be avoided.
+
+\section{Discussion}
+
+\paragraph{One boundary, two sides.}
+RQ2 and RQ3 describe the same phenomenon from opposite sides of the agent. On the agent side, a correct intent is rendered in a form the tool does not accept: a translated literal, a lost letter case, an operation outside the grammar. On the evaluator side, a correct output is rendered in a form the checker or protocol does not accept: Bangla digits, a Bangla answer to an English keyword check, an end token emitted one turn early. In both cases meaning is preserved and the mapping to an exact external representation fails. Multilingual degradation in our data is therefore mostly a \emph{representation} problem rather than a \emph{reasoning} problem: we found no OfficeBench \pf{} case where the trace ties a wrong number, date or path to misreading Bangla.
+
+\paragraph{Implications for agents.}
+Much of the agent-side loss could be recovered without changing the model: map common native tool aliases to the benchmark's action grammar, validate actions against that grammar before execution, re-prompt with a different strategy after repeated rejection, require a final read-back of written outputs, keep a compact task checklist so peripheral constraints are not compressed away, and preserve exact literals and identifiers across languages. Agent benchmarks measure model $\times$ scaffold compatibility, not model ability alone.
+
+\paragraph{Implications for multilingual benchmarks.}
+(1) Report the full paired table and McNemar test, not only two success rates. (2) Audit both discordant cells and apply any artifact filter symmetrically. (3) Make checkers language-aware (numerals, scripts) or state the required answer language in the task. (4) Mark literals that must survive translation and verify them afterwards. (5) Validate simulated users in the target language, in particular end-token timing and whether they perform required user-side actions. (6) Report component-level attribution alongside the gap.
+
+\section{Conclusion}
+
+On OfficeBench, Bangla costs an open LLM office agent 8 points of task success, concentrated in short tasks; across four benchmarks the cost ranges from none to 13 points. Reading every Bangla-only failure shows that agents usually keep the meaning of the task and lose the form an interface requires, and that about half of these failures are produced by the evaluation setup rather than the agent. Corrected symmetrically, the OfficeBench gap shrinks to about 2 points. Before a cross-lingual gap is attributed to an agent's language ability, it should be located at the meaning--form boundary on both sides of the agent.
+
+\section*{Limitations}
+
+\textbf{Single runs.} Each task was run once per language; balanced discordant pairs and repeated TAC runs that disagree show run-to-run variance comparable to some gaps, so individual flips may be noise. \textbf{Scale and models.} We study two open-weight agents of moderate size; OfficeBench Bangla and TAC use gemma only, and TAC contributes 23 pairs. Frontier models may behave differently. \textbf{Annotation.} Labels were LLM-assisted; OfficeBench and TAC labels have a single annotator and no adjudication, and fine-grained labels have only moderate agreement where measured. \textbf{Translation.} Translations were LLM-assisted and not fully reviewed by native speakers, so some agent-side cases could still be translation effects. \textbf{Corrections.} Only the 7 English environment traps were removed on the \fp{} side of OfficeBench; four further \fp{} cases attributed to translation could not be identified, so the true symmetric gap may be slightly smaller. The \taub{} premature-termination detector is a heuristic whose flags were about half correct in a manual sample. \textbf{Exclusions.} Infrastructure-error runs were removed from both languages, which disproportionately affects \taub{} retail and banking for gpt-oss.
+
+\section*{Ethical Considerations}
+
+We use public benchmarks with synthetic people, companies and data; no human subjects or personal data were involved. Bangla task translations and labels will be released under the original licenses with the evidence quotes supporting each label. Our results should not be read as showing that agents serve Bangla speakers as well as English speakers: translated benchmark tasks do not represent real Bangla requests or language varieties, and simulated users are uneven proxies across populations \citep{seshadri2026lostsim}. Annotation was assisted by LLMs and is released for audit.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Attribution Rules}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Source & Assigned when\\
+\midrule
+Checker & (step 0) the Bangla output is correct in content but rejected because of script, numerals, answer language or an underspecified check\\
+Translation & the Bangla task changes a value, literal or operation, or omits a constraint, and the failure uses that change\\
+Simulated user & the user/NPC changes the goal or values, leaks an identifier, reverses roles, narrates instead of acting, or ends before the required action\\
+Harness/tool & a reasonable action is rejected or mis-executed by the environment\\
+Agent, both & the agent errs and the same mechanism occurs in an English failure of the same agent\\
+Agent, Bangla & the agent errs, translation and user are faithful, and no English analogue exists\\
+Unclear/noise & no distinguishing mechanism, or repeated runs disagree\\
+\bottomrule
+\end{tabular}
+\caption{Decision rules, applied in this order.}
+\end{table}
+
+\paragraph{Mapping.} Per-benchmark labels used a seven-way confound list. ``Benchmark ambiguity'' and ``answer language / weak check'' map to \emph{Checker}; two cases labelled translation whose mechanism is an English-only check (\taub{} airline task 3; TAC \textit{admin-ask-for-meeting-feedback}) are mapped to \emph{Checker}; TAC run-to-run noise maps to \emph{Unclear/noise}.
+
+\section{OfficeBench Sources by Task Length}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & 1-app & 2-app & 3-app\\
+\midrule
+Agent, Bangla-specific & 6 & 0 & 0\\
+Translation & 0 & 2 & 4\\
+Harness/tool & 2 & 2 & 1\\
+Checker & 8 & 7 & 0\\
+Agent, both languages & 0 & 2 & 1\\
+Unclear & 2 & 3 & 2\\
+\bottomrule
+\end{tabular}
+\caption{OfficeBench \pf{} cases by number of applications (18, 16 and 8 cases). Checker artifacts concentrate in short question-answering tasks; translation artifacts in long tasks.}
+\end{table}
+
+\section{Case Studies}
+
+\paragraph{A correct answer the checker cannot read (OfficeBench 1-10/0).} English writes ``the highest score of midterm 1 is 100, the lowest is 60, and the difference is 40''. The Bangla agent reaches the same content in Bangla script and digits; the checker searches for the ASCII keyword \texttt{"40"} and fails. Label: checker; first failure point: final response only.
+
+\paragraph{A translation that changed the operation (OfficeBench 3-68/0).} English writes the total 1494.97. The Bangla task asks to ``add all costs to costs.xlsx'', with a verb that also means ``append''; the agent writes 104.98 and 1389.99 separately. Label: translation; first failure point: instruction understanding.
+
+\paragraph{An under-described tool (OfficeBench 1-15/0).} English passes with one short \texttt{write\_to\_file}, which appends. The Bangla agent rewrites the whole 12.9k-character story with the new sentence; fourteen consecutive writes are rejected as malformed until the step budget ends. The tool is described in both languages only as ``write text to a word file''. Label: harness; first failure point: planning.
+
+\paragraph{The simulated user ends before the write (\taub{} retail).} The agent summarizes an address correction and an exchange and asks for confirmation; the Bangla user confirms and appends \texttt{\#\#\#STOP\#\#\#} in the same message, so neither write runs. In English the user confirms, the agent calls the tools, then the user ends the dialogue. Label: simulated user; first failure point: premature termination.
+
+\paragraph{Reference frame (WorkBench email:41).} Asked to forward last week's emails on a topic, English searches the calendar week and forwards both emails; Bangla searches a rolling window ending today, finds nothing, then finds both emails with an undated search but rejects them as ``not from last week''. Label: agent, Bangla-specific (provisional pending native-speaker review).
+
+\end{document}

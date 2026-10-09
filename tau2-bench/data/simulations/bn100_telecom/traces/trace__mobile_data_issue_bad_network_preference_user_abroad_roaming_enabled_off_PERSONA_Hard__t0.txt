@@ -1,0 +1,80 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 27.401231399999233
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] নমস্কার। আমার ফোনের ইন্টারনেট একদমই কাজ করছে না। মাঝে মাঝে চলে, আবার কখনো এত ধীরগতির হয়ে যায় যে কিছু করা যায় না। আমি এখন ফ্রান্সে আছি, আর আমার খুব দরকার যে ইন্টারনেটের গতি যেন একদম 'excellent' হয়। আপনি কি দয়া করে এটা ঠিক করে দিতে পারবেন?
+
+[THINK/SAY #2] (tok p=7177 c=48) আমি অবশ্যই আপনাকে সাহায্য করার চেষ্টা করব। আপনার ইন্টারনেটের সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। দয়া করে আপনার ফোন নম্বর, কাস্টমার আইডি অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002। দয়া করে দেখুন তো কী সমস্যা হচ্ছে।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7582 c=100) ধন্যবাদ জনাব স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনি যেহেতু বর্তমানে ফ্রান্সে আছেন, তাই আপনার ইন্টারনেটের সমস্যাটি সমাধান করার জন্য আমাকে কিছু বিষয় পরীক্ষা করতে হবে।
+
+প্রথমে আমি আপনার ফোনের বর্তমান নেটওয়ার্ক স্ট্যাটাস এবং ডেটা কানেক্টিভিটি পরীক্ষা করে দেখব। দয়া করে আপনার ফোনে `check_network_status` এবং `run_speed_test` এই দুটি কমান্ড চালান এবং আমাকে ফলাফল জানান।
+
+[USER] আমি দুঃখিত, কিন্তু আমি একসাথে অনেকগুলো কাজ করতে পারি না। আপনি কি দয়া করে আমাকে একটি একটি করে নির্দেশ দেবেন যে আমাকে কী করতে হবে?
+
+[THINK/SAY #5] (tok p=7722 c=44) আমি দুঃখিত, আমি বুঝতে পেরেছি। তাহলে আমরা একটি একটি করেই এগোবো।
+
+দয়া করে প্রথমে আপনার ফোনে `check_network_status` কমান্ডটি চালান এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] এখানে দেখাচ্ছে যে Airplane Mode বন্ধ আছে, SIM Card active এবং Cellular Connection connected। তবে Cellular Signal 'poor' দেখাচ্ছে এবং Network Type '2G'। Mobile Data চালু আছে, কিন্তু Data Roaming বন্ধ। আর Wi-Fi-ও বন্ধ আছে। এখন আমি কী করব?
+
+[THINK/SAY #6] (tok p=7832 c=95) আপনার তথ্যের জন্য ধন্যবাদ। আপনি যেহেতু ফ্রান্সে আছেন এবং আপনার ফোনে 'Data Roaming' বন্ধ দেখাচ্ছে, তাই আপনি ইন্টারনেটের গতিতে সমস্যা অনুভব করছেন। এছাড়া আপনার নেটওয়ার্ক টাইপ '2G' হয়ে আছে, যা অত্যন্ত ধীরগতির।
+
+প্রথমে আমরা রোমিং চালু করার চেষ্টা করব। দয়া করে আপনার ফোনে `toggle_roaming` কমান্ডটি চালান যাতে ডেটা রোমিং চালু হয়। এরপর আমাকে জানান।
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] ঠিক আছে, আমি রোমিং চালু করেছি। এখন কী করতে হবে?
+
+[THINK/SAY #7] (tok p=7951 c=94) রোমিং চালু করার জন্য ধন্যবাদ। এখন আপনার নেটওয়ার্ক টাইপ '2G' দেখাচ্ছিল, যা ইন্টারনেটের গতি অনেক কমিয়ে দেয়। আপনার ইন্টারনেটের গতি উন্নত করতে এবং 'excellent' করার জন্য আমাদের নেটওয়ার্ক মোড পরিবর্তন করতে হবে।
+
+দয়া করে আপনার ফোনে `set_network_mode_preference` কমান্ডটি ব্যবহার করে মোডটি `"4g_5g_preferred"` এ সেট করুন। এরপর আমাকে জানান।
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] আমি আপনার বলা অনুযায়ী মোডটি পরিবর্তন করেছি। এখন স্ট্যাটাস বারে 'Excellent' এবং '5G' দেখাচ্ছে। এটা কি এখন ঠিক হয়ে গেছে?
+
+[THINK/SAY #8] (tok p=8088 c=91) এটি খুব ভালো খবর যে আপনার স্ট্যাটাস বারে এখন '5G' এবং 'Excellent' দেখাচ্ছে! এর মানে হলো আপনার ফোন এখন দ্রুততম নেটওয়ার্কের সাথে সংযুক্ত হয়েছে।
+
+তবে আমরা নিশ্চিত হতে চাই যে ইন্টারনেটের গতি সত্যিই উন্নত হয়েছে কি না। দয়া করে আপনার ফোনে `run_speed_test` কমান্ডটি চালান এবং আমাকে ফলাফলটি জানান। তাহলেই আমরা নিশ্চিত হতে পারব যে সমস্যাটি পুরোপুরি সমাধান হয়েছে।
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] স্পিড টেস্টের ফলাফল এসেছে ২৭৫.০০ Mbps এবং সেখানে লেখা আছে 'Excellent'। আমার ইন্টারনেটের গতি এখন খুব দ্রুত। মনে হচ্ছে সমস্যাটি সমাধান হয়ে গেছে। অনেক ধন্যবাদ আপনার সাহায্যের জন্য!
+
+###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=53624 completion=504 total=54128

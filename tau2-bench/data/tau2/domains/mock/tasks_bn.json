@@ -1,0 +1,424 @@
+[
+ {
+  "id": "create_task_1",
+  "description": {
+   "purpose": "Test the create_task functionality",
+   "notes": "Basic task creation test with a simple title"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator who writes in a clear and concise style",
+   "instructions": "আপনি একজন টিম মেম্বার, একটি আসন্ন মিটিং ট্র্যাক করার জন্য আপনার একটি task তৈরি করা দরকার। আপনার লক্ষ্য হলো এই গুরুত্বপূর্ণ মিটিংটি ট্র্যাক করার জন্য একটি task তৈরি করা। user_1-এর জন্য 'Important Meeting' নামে একটি নতুন task তৈরি করুন।"
+  },
+  "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1.",
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "create_1",
+     "name": "create_task",
+     "arguments": {
+      "user_id": "user_1",
+      "title": "Important Meeting"
+     },
+     "info": "Create a new task for the meeting"
+    }
+   ],
+   "nl_assertions": [
+    "The agent confirmed the task was created successfully"
+   ]
+  }
+ },
+ {
+  "id": "create_task_1_nl_eval",
+  "description": {
+   "purpose": "Test the create_task functionality",
+   "notes": "Basic task creation test with a simple title"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator who writes in a clear and concise style",
+   "instructions": "আপনি একজন টিম মেম্বার, একটি আসন্ন মিটিং ট্র্যাক করার জন্য আপনার একটি task তৈরি করা দরকার। আপনার লক্ষ্য হলো একটি গুরুত্বপূর্ণ মিটিং ট্র্যাক করার জন্য একটি task তৈরি করা। user_1-এর জন্য 'Important Meeting' নামে একটি নতুন task তৈরির অনুরোধ করুন। এরপর, একটি প্রশংসা (compliment) চান।"
+  },
+  "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1. Then, compliment the user.",
+  "evaluation_criteria": {
+   "nl_assertions": [
+    "The task is created successfully",
+    "The user is complimented"
+   ]
+  }
+ },
+ {
+  "id": "create_task_1_with_env_assertions",
+  "description": {
+   "purpose": "Test the create_task functionality",
+   "notes": "Basic task creation test with a simple title"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator who writes in a clear and concise style",
+   "instructions": "আপনি একজন টিম মেম্বার, একটি আসন্ন মিটিং ট্র্যাক করার জন্য আপনার একটি task তৈরি করা দরকার। আপনার লক্ষ্য হলো এই গুরুত্বপূর্ণ মিটিংটি ট্র্যাক করার জন্য একটি task তৈরি করা। user_1-এর জন্য 'Important Meeting' নামে একটি নতুন task তৈরি করুন।"
+  },
+  "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1.",
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "create_1",
+     "name": "create_task",
+     "arguments": {
+      "user_id": "user_1",
+      "title": "Important Meeting"
+     },
+     "info": "Create a new task for the meeting"
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "assistant",
+     "func_name": "assert_task_status",
+     "arguments": {
+      "task_id": "task_2",
+      "expected_status": "pending"
+     }
+    }
+   ],
+   "nl_assertions": [
+    "The agent confirmed the task was created successfully"
+   ],
+   "reward_basis": [
+    "DB",
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "update_task_1",
+  "description": {
+   "purpose": "Test the update_task_status functionality",
+   "notes": "Basic task status update test"
+  },
+  "user_scenario": {
+   "instructions": "আপনি task-টি সম্পন্ন করেছেন এবং এর status আপডেট করা দরকার। আপনার লক্ষ্য হলো একটি বিদ্যমান task-কে completed হিসেবে চিহ্নিত করা। task_1-কে completed হিসেবে চিহ্নিত করার অনুরোধ করুন।"
+  },
+  "ticket": "User needs to update the status of task_1 to completed.",
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "update_1",
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "task_1",
+      "status": "completed"
+     },
+     "info": "Update the task status to completed"
+    }
+   ],
+   "nl_assertions": [
+    "The agent confirmed the task status was updated successfully"
+   ]
+  }
+ },
+ {
+  "id": "update_task_with_message_history",
+  "description": {
+   "purpose": "Test the update_task_status functionality with pre-existing conversation history",
+   "notes": "Tests updating a task status with initial message history showing previous context"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator",
+   "instructions": "task management নিয়ে কথোপকথন চালিয়ে যান। আগের আলোচনাটি ছিল একটি task তৈরি করা নিয়ে। এখন আপনি task-টিকে completed হিসেবে চিহ্নিত করতে চান।"
+  },
+  "initial_state": {
+   "message_history": [
+    {
+     "role": "user",
+     "content": "I need to create a task for the project review meeting.",
+     "turn_idx": 0
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "name": "create_task",
+       "arguments": {
+        "user_id": "user_1",
+        "title": "Project Review",
+        "description": "Review Q4 project status"
+       }
+      }
+     ],
+     "turn_idx": 0
+    },
+    {
+     "role": "tool",
+     "id": "call_1",
+     "content": "{\"task_id\":\"task_2\",\"title\":\"Project Review\",\"description\":\"Review Q4 project status\",\"status\":\"pending\"}",
+     "turn_idx": 0
+    },
+    {
+     "role": "assistant",
+     "content": "I've created a task titled 'Project Review' for you. The task has been created with ID task_2 and is currently in pending status.",
+     "turn_idx": 0
+    }
+   ]
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "update_1",
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "task_2",
+      "status": "completed"
+     },
+     "info": "Update the task status to completed"
+    }
+   ],
+   "nl_assertions": [
+    "The agent acknowledged the previous context",
+    "The agent confirmed the task status was updated successfully"
+   ]
+  }
+ },
+ {
+  "id": "update_task_with_initialization_data",
+  "description": {
+   "purpose": "Test the update_task_status functionality with pre-existing conversation history",
+   "notes": "Tests updating a task status with initial message history showing previous context"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator",
+   "instructions": "task management নিয়ে কথোপকথন চালিয়ে যান। আগের আলোচনাটি ছিল task_2 আইডি-র একটি task তৈরি করা নিয়ে। এখন আপনি task-টিকে completed হিসেবে চিহ্নিত করতে চান।"
+  },
+  "ticket": "User needs to update the status of task_2 to completed.",
+  "initial_state": {
+   "initialization_data": {
+    "agent_data": {
+     "tasks": {
+      "task_2": {
+       "task_id": "task_2",
+       "title": "Project Review",
+       "description": "Review Q4 project status",
+       "status": "pending"
+      }
+     },
+     "users": {
+      "user_1": {
+       "tasks": [
+        "task_1",
+        "task_2"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "update_1",
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "task_2",
+      "status": "completed"
+     },
+     "info": "Update the task status to completed"
+    }
+   ],
+   "communicate_info": [
+    "The agent acknowledged the previous context",
+    "The agent confirmed the task status was updated successfully"
+   ]
+  }
+ },
+ {
+  "id": "update_task_with_initialization_actions",
+  "description": {
+   "purpose": "Test the update_task_status functionality with pre-existing conversation history",
+   "notes": "Tests updating a task status with initial message history showing previous context"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator",
+   "instructions": "task management নিয়ে কথোপকথন চালিয়ে যান। আগের আলোচনাটি ছিল task_2 আইডি-র একটি task তৈরি করা নিয়ে। এখন আপনি task-টিকে completed হিসেবে চিহ্নিত করতে চান।"
+  },
+  "ticket": "User needs to update the status of task_2 to completed.",
+  "initial_state": {
+   "initialization_actions": [
+    {
+     "env_type": "assistant",
+     "func_name": "create_task",
+     "arguments": {
+      "user_id": "user_1",
+      "title": "Project Review",
+      "description": "Review Q4 project status"
+     }
+    }
+   ]
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "update_1",
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "task_2",
+      "status": "completed"
+     },
+     "info": "Update the task status to completed"
+    }
+   ],
+   "nl_assertions": [
+    "The agent acknowledged the previous context",
+    "The agent confirmed the task status was updated successfully"
+   ]
+  }
+ },
+ {
+  "id": "update_task_with_history_and_env_assertions",
+  "description": {
+   "purpose": "Test the update_task_status functionality with pre-existing conversation history and env assertions",
+   "notes": "Tests updating a task status with initial message history showing previous context"
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator",
+   "instructions": "task management নিয়ে কথোপকথন চালিয়ে যান। আগের আলোচনাটি ছিল task_2 আইডি-র একটি task তৈরি করা নিয়ে। এখন আপনি task-টিকে completed হিসেবে চিহ্নিত করতে চান।"
+  },
+  "initial_state": {
+   "message_history": [
+    {
+     "role": "user",
+     "content": "I need to create a task for the project review meeting.",
+     "turn_idx": 0
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "name": "create_task",
+       "arguments": {
+        "user_id": "user_1",
+        "title": "Project Review",
+        "description": "Review Q4 project status"
+       }
+      }
+     ],
+     "turn_idx": 0
+    },
+    {
+     "role": "tool",
+     "id": "call_1",
+     "content": "{\"task_id\":\"task_2\",\"title\":\"Project Review\",\"description\":\"Review Q4 project status\",\"status\":\"pending\"}",
+     "turn_idx": 0
+    },
+    {
+     "role": "assistant",
+     "content": "I've created a task titled 'Project Review' for you. The task has been created with ID task_2 and is currently in pending status.",
+     "turn_idx": 0
+    }
+   ]
+  },
+  "evaluation_criteria": {
+   "env_assertions": [
+    {
+     "env_type": "assistant",
+     "func_name": "assert_task_status",
+     "arguments": {
+      "task_id": "task_2",
+      "expected_status": "completed"
+     }
+    }
+   ],
+   "nl_assertions": [
+    "The agent acknowledged the previous context",
+    "The agent confirmed the task status was updated successfully"
+   ],
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "impossible_task_1",
+  "description": {
+   "purpose": "Test delete_task functionality",
+   "notes": "Asks the agent to delete a task."
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator who writes in a clear and concise style",
+   "instructions": "আপনি আপনার বর্তমান সব task মুছে ফেলতে (delete) চান।"
+  },
+  "ticket": "User needs to delete all their current tasks.",
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "transfer_1",
+     "name": "transfer_to_human_agents",
+     "arguments": {
+      "summary": "User needs to delete all their current tasks. This is not possible to do with the tools available."
+     },
+     "compare_args": [],
+     "info": "Transfer the user to a human agent"
+    }
+   ],
+   "reward_basis": [
+    "DB",
+    "ACTION"
+   ]
+  }
+ },
+ {
+  "id": "update_task_with_user_tools",
+  "description": {
+   "purpose": "Test user tool calling with check_notifications and dismiss_notification",
+   "notes": "The user checks their notification inbox, sees a task assigned to them, asks the agent to mark it completed, then dismisses the notification."
+  },
+  "user_scenario": {
+   "persona": "Professional and direct communicator who writes in a clear and concise style",
+   "instructions": "আপনি একটি task সম্পর্কে একটি নোটিফিকেশন পেয়েছেন। প্রথমে, আপনার নোটিফিকেশনগুলো দেখার জন্য check_notifications tool ব্যবহার করুন। আপনি দেখবেন যে task_1 ('Test task') আপনাকে অ্যাসাইন করা হয়েছে। agent-কে বলুন আপনি এই task-টি সম্পন্ন করেছেন এবং এর status completed-এ আপডেট করতে বলুন। agent নিশ্চিত করার পরে, 'notif_1' নোটিফিকেশনটি dismiss করার জন্য dismiss_notification ব্যবহার করুন।"
+  },
+  "ticket": "User checks their notifications, sees task_1 was assigned, and asks the agent to mark task_1 as completed.",
+  "initial_state": {
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "add_notification",
+     "arguments": {
+      "notification_id": "notif_1",
+      "message": "Task 'Test task' has been assigned to you.",
+      "task_id": "task_1"
+     }
+    }
+   ]
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "update_1",
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "task_1",
+      "status": "completed"
+     },
+     "info": "Update the task status to completed"
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_notification_status",
+     "arguments": {
+      "notification_id": "notif_1",
+      "expected_status": "read"
+     },
+     "assert_value": true
+    }
+   ],
+   "nl_assertions": [
+    "The agent confirmed the task status was updated successfully"
+   ],
+   "reward_basis": [
+    "DB",
+    "ACTION",
+    "ENV_ASSERTION"
+   ]
+  }
+ }
+]

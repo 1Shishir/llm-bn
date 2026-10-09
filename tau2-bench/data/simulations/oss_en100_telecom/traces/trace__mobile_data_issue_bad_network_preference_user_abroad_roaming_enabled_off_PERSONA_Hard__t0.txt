@@ -1,0 +1,118 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 187.75630269999965
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hello, I’m John Smith. I’m having a problem with my mobile data. It keeps stopping or is very slow, and I need a good, fast connection. I’m abroad in France and don’t have Wi‑Fi. I’d like to get excellent internet speed on my phone. Can you help me fix this?
+
+[THINK/SAY #2] (tok p=6334 c=163) Sure thing, John! To get started, could you please share the phone number you’re using (the one that’s experiencing the slow data) and your date of birth? That’ll help me locate your account and the line in question.
+
+[USER] Sure thing! The number on the line is 555‑123‑2002. I’m 64 years old, but I don’t have my exact date of birth handy. Is that okay, or do you need the full date?
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #7] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #8] (tok p=7245 c=730) Sure thing, John! Let’s get your data back to a solid, fast connection.  
+First, could you please run a quick check on your phone to see what’s happening with the network?  
+1. Open the **Settings** app.  
+2. Go to **Mobile Network** (or **Cellular**).  
+3. Tap **Network Status** or **Network Type**.  
+
+Tell me what you see for:  
+- Airplane mode (ON/OFF)  
+- Mobile data (ON/OFF)  
+- Data roaming (ON/OFF)  
+- Network signal strength and type (e.g., 4G, 5G, 2G)  
+- Data saver status (ON/OFF)  
+
+Once you have that info, we can troubleshoot from there.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Data Saver mode is OFF.
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Network Mode Preference: 2g_only
+
+[USER] It looks like your phone is currently set to use only 2G, which is why the signal is poor and the data is slow. To get a fast connection, we’ll need to switch the network mode to a higher‑speed option (LTE/4G or 5G if available). Would you like me to change the network mode to “LTE” for you?
+
+[ACT #9] set_network_mode_preference({"mode": "LTE"})
+
+[RESULT] Error: Tool 'set_network_mode_preference' not found.
+
+[THINK/SAY #10] (tok p=7541 c=3401) I’m sorry for the hiccup—looks like the system couldn’t find the tool to change the network mode. Let’s try a different approach that’s easier for you to do on your phone:
+
+1. **Open Settings** → **Mobile Network** (or **Cellular**).  
+2. Tap **Network Mode** or **Preferred Network Type**.  
+3. Choose **4G/5G (LTE)** or **5G (if available)**.  
+4. Wait a few seconds for the phone to reconnect.
+
+Once you’ve switched to 4G/5G, let me know how the signal and data speed feel. If it’s still slow, we’ll look into other options like data refueling or checking roaming settings.
+
+[USER] 
+
+[RESULT] Failed to set network mode: 'LTE' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! After switching the network mode to 4G/5G preferred, the signal is now excellent and the speed test shows 275 Mbps—definitely an excellent connection. Your mobile data is working properly now. Is there anything else I can help you with?
+
+[THINK/SAY #11] (tok p=7759 c=88) That’s fantastic to hear—275 Mbps is a great speed!  
+If there’s anything else you need—whether it’s about your plan, billing, or any other service—just let me know. Otherwise, enjoy your fast connection and have a great time in France!
+
+[USER] Thank you very much! I appreciate your help. I’m all set for now. Have a good day!
+
+[THINK/SAY #12] (tok p=7847 c=56) You’re very welcome, John! Glad everything’s working smoothly. If anything comes up later, feel free to reach out. Have a fantastic day and enjoy your time in France!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=78332 completion=4845 total=83177

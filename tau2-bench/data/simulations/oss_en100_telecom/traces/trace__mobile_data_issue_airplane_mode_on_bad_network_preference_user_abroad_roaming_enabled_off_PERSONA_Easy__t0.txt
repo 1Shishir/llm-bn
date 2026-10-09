@@ -1,0 +1,468 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 356.41632969999955
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hello! I’m John Smith, and I’m having trouble with my mobile data. It keeps stopping or is very slow, and I need a reliable, fast connection. I’m currently abroad in France and don’t have Wi‑Fi access. I’d like to get the best possible speed—nothing less than excellent. I’m willing to top up 2 GB if needed, but I don’t want to change my data plan. Could you help me troubleshoot this?
+
+[THINK/SAY #2] (tok p=6363 c=170) Sure thing, John! To help you get the best possible data speed while you’re in France, I’ll need to locate your account and the line you’re using. Could you please share the phone number (or the line ID) that’s experiencing the issue?
+
+[USER] Sure, the phone number on the line experiencing the issue is 555‑123‑2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "555-123-2002"})
+
+[RESULT] Error: Unknown ID format or type: 555-123-2002
+
+[ACT #6] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #7] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #8] (tok p=7142 c=869) Got it—thanks for the phone number. I’ve pulled up your line details. It looks like your line is active, roaming‑enabled, and you’re still well below your 15 GB data limit (you’ve used about 8.7 GB so far).
+
+To pinpoint why the data is slow or dropping, let’s check a few settings on your phone:
+
+1. **Network status** – This will show if you’re on a 2G/3G/4G/5G network, whether airplane mode is on, and if mobile data is enabled.  
+   *Please run the `check_network_status()` tool on your phone and paste the output here.*
+
+2. **Data‑restriction status** – This tells us if Data Saver is on or if background data is limited.  
+   *Please run the `check_data_restriction_status()` tool on your phone and paste the output here.*
+
+Once I see those results, I can guide you through the next steps (e.g., enabling roaming, switching to a higher‑speed network, or turning off Data Saver). If you’re already on a 4G/5G network and Data Saver is off, we’ll look into other possibilities.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like your phone is currently in Airplane Mode, so it’s not connecting to any cellular network. That’s why you’re seeing “no service” and no signal. Also, data roaming is turned off, which would prevent you from using the network while abroad.
+
+To get a working connection, we’ll need to:
+
+1. Turn Airplane Mode off.  
+2. Enable data roaming so you can use the local network in France.
+
+Could you please confirm that you’d like me to proceed with those changes? Once I toggle them, we can run a speed test to see if the connection improves.
+
+[THINK/SAY #9] (tok p=7523 c=2660) I’m ready to help you get a solid connection.
+
+**Here’s what we can do from here:**
+
+1. **Turn off Airplane Mode** – This can’t be done through our system, so please switch Airplane Mode off on your phone manually.  
+2. **Enable roaming** – I’ll enable roaming for your line so you can use the local network in France.  
+3. **Check your speed** – Once roaming is on, run a speed test on your phone (you can use the “run_speed_test” app or any speed‑test app) and let me know the result.
+
+Shall I enable roaming for line L1002 now?
+
+[USER] Yes, please enable roaming for line L1002. I’ll switch Airplane Mode off on my phone right now and then run a speed test once roaming is enabled. Let me know when you’ve turned it on.
+
+[ACT #10] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming was already enabled
+
+[THINK/SAY #11] (tok p=7761 c=78) Roaming is already enabled on your line. Once you’ve turned off Airplane Mode, you should be able to connect to the local network in France. After you run a speed test, let me know the results and we can see if the connection meets your “excellent” speed requirement. If you still experience slow or dropped data, we can explore other troubleshooting steps.
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] I’ve turned off Airplane Mode and am ready to test the connection. Unfortunately, the speed test says “No Connection.” I’m a bit frustrated—this isn’t the excellent speed I need. Could you suggest what I should check next?
+
+[THINK/SAY #12] (tok p=7894 c=353) Let’s dig a bit deeper to see why the phone still reports “No Connection.”  
+Could you run the following checks on your device and paste the results here?
+
+1. **Network status** – `check_network_status()`  
+   (This will show if mobile data is enabled, the network type, and whether you’re actually connected to a cellular network.)
+
+2. **SIM status** – `check_sim_status()`  
+   (This will confirm the SIM is active and not locked or missing.)
+
+3. **APN settings** – `check_apn_settings()`  
+   (Incorrect APN settings can block data even when roaming is enabled.)
+
+Once we have those outputs, we can pinpoint the issue and fix it.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Thanks for the guidance. I’ve turned Airplane Mode off on my phone. Could you please run the network status check again for me? Once I have that, I’ll run the SIM status and APN settings checks.
+
+[ACT #13] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #14] (tok p=8146 c=123) I don’t have direct access to your phone’s network status, so I’ll need you to run the check on your device. Please open your phone’s diagnostics or use the “check_network_status” function on your phone and paste the output here. Once I see that, we can move on to the SIM status and APN settings checks.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like the tool still reports that Airplane Mode is ON and that there’s no cellular service. I’m guessing the phone’s settings might not have updated yet, or the tool is showing a cached state.
+
+Could you double‑check that Airplane Mode is definitely off on your phone? If it is, try toggling it off again (just to be sure) and then run the `check_network_status()` function one more time. Once we have an updated status that shows a network connection, we can move on to checking the SIM status and APN settings.
+
+[THINK/SAY #15] (tok p=8340 c=220) It sounds like the phone’s settings haven’t refreshed yet. Let’s try a quick reset:
+
+1. **Toggle Airplane Mode again**  
+   - Turn Airplane Mode **ON** for a few seconds, then turn it **OFF**.  
+   - This forces the phone to re‑scan for networks.
+
+2. **Wait a moment** (about 10–15 seconds) for the phone to reconnect.
+
+3. **Run the network status check** again on your device:  
+   ```bash
+   check_network_status()
+   ```
+   Paste the output here.
+
+Once we see a network connection (e.g., “📶³ Good” or “5G” and “📱 Data Enabled”), we can move on to checking the SIM status and APN settings. Let me know what the updated status shows.
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] I’ve run the check again, and it still shows Airplane Mode as ON with no cellular service. It looks like the phone’s settings haven’t refreshed yet. Could you please confirm that you’ve toggled Airplane Mode off (turn it ON for a few seconds, then OFF again) and let me know when you’re ready? Once you’ve done that, I’ll run the `check_network_status()` function again to see if the phone now shows a network connection.
+
+[THINK/SAY #16] (tok p=8615 c=242) I don’t have the ability to toggle Airplane Mode on your phone from here.  
+Please try the following on your device:
+
+1. **Turn Airplane Mode ON**  
+   - Keep it on for about 10–15 seconds.
+
+2. **Turn Airplane Mode OFF**  
+   - Wait a few seconds for the phone to re‑scan for networks.
+
+3. **Run the network status check again**  
+   ```bash
+   check_network_status()
+   ```
+   and paste the output.
+
+Once you see a network connection (e.g., a signal icon and “📱 Data Enabled”), we can proceed with checking the SIM status and APN settings. Let me know what the updated status shows.
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Great, I’ve turned Airplane Mode off and the phone now shows a connection: it’s on a 2G network with a poor signal. Data roaming is still disabled, which is why I’m not getting a good connection. I’ll enable roaming next and then run a speed test. Let me know if you need anything else from me.
+
+[THINK/SAY #17] (tok p=8841 c=592) Great to hear the phone is now connecting!  
+Since you’re still on a 2G network and roaming is disabled on the device, let’s get you back to a fast 4G/5G connection.
+
+**Here’s what to do next:**
+
+1. **Enable roaming on the phone**  
+   - Go to **Settings → Mobile Data → Data Roaming** (or similar) and turn it **ON**.  
+   - This allows your phone to use the local French network while abroad.
+
+2. **Switch to a higher‑speed network**  
+   - Open **Settings → Mobile Network → Network Mode** (or “Preferred network type”).  
+   - Choose **“4G/5G preferred”** (or “LTE/5G”).  
+   - This will force the phone to look for a 4G/5G connection instead of 2G.
+
+3. **Make sure mobile data is enabled**  
+   - In the same Mobile Data section, confirm the toggle for **“Mobile Data”** is ON.
+
+4. **Turn off Data Saver (if it’s on)**  
+   - Settings → Data Usage → Data Saver → OFF.  
+   - Data Saver can throttle speeds even on a good network.
+
+5. **Reset APN settings (just in case)**  
+   - Settings → Mobile Network → Access Point Names → Reset to default.  
+   - After resetting, reboot the phone.
+
+6. **Run a speed test**  
+   - Open your preferred speed‑test app (or use the built‑in “run_speed_test” tool) and share the result.
+
+Once you’ve completed those steps, let me know the speed‑test outcome. If you still see “No Connection” or a very slow speed, we’ll look into other possibilities (e.g., SIM issues, device reset, or contacting the local carrier).
+
+[USER] Thanks for the clear steps. I’ll follow them right now:
+
+1. I’ll enable roaming in Settings → Mobile Data → Data Roaming.  
+2. I’ll set the network mode to “4G/5G preferred” in Settings → Mobile Network → Network Mode.  
+3. I’ll double‑check that Mobile Data is on.  
+4. I’ll turn off Data Saver in Settings → Data Usage.  
+5. I’ll reset the APN settings to default and then reboot the phone.  
+6. After the phone restarts, I’ll run a speed test with the built‑in “run_speed_test” tool and let you know the result.
+
+I’ll get back to you as soon as I have the speed‑test outcome.
+
+[THINK/SAY #18] (tok p=9386 c=61) Sounds good! Once you’ve completed those steps and run the speed test, just let me know the results. I’ll be ready to help you troubleshoot further if needed.
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Failed to set network mode: '4G/5G preferred' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] APN settings will reset at reboot.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Resetting APN settings...
+Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 55.00 Mbps (Good). Connection is good for most activities, including HD streaming.
+
+[USER] I’ve completed all the steps: enabled roaming, set the network mode to 4G/5G preferred, turned off Data Saver, reset the APN settings, rebooted the phone, and ran a speed test. The test shows **55 Mbps (Good)**. I’m still not getting the “excellent” speed I was hoping for. Could you help me figure out what else I can try?
+
+[THINK/SAY #19] (tok p=9513 c=3089) I’m glad you’re getting a connection now! A 55 Mbps “Good” speed is solid, but I understand you’re hoping for an “Excellent” experience. Here are a few quick things you can try that often make the difference:
+
+| What to check | Why it matters | How to do it |
+|---------------|----------------|--------------|
+| **Confirm you’re on 5G** | 5G can deliver 100 Mbps+ in many areas. 4G is still good, but 5G is the only way to hit “Excellent.” | Open **Settings → Mobile Network → Network Mode** and set it to **“5G only”** (or “5G/4G preferred”). If the phone still shows 4G, the local coverage may not support 5G in that spot. |
+| **Toggle roaming again** | A quick off‑on can force the phone to re‑scan for the best network. | Turn **Data Roaming** off → wait 10 s → turn it back on. |
+| **Check for VPN** | VPNs can throttle speeds, especially if the server is far away. | Settings → VPN → disconnect any active VPN. |
+| **Disable background data limits** | Some phones limit background data even when Data Saver is off. | Settings → Data Usage → make sure “Background data” is allowed for all apps. |
+| **Move to a different location** | Signal quality can vary a lot in cities. 5G coverage is spotty in some neighborhoods. | Try a different spot (e.g., near a tall building or a known 5G hotspot). |
+| **Restart the phone** | A full reboot can clear any lingering network glitches. | Hold power → Restart. |
+| **Check device 5G support** | If your phone is 4G‑only, you can’t get 5G speeds. | Settings → About phone → Look for “5G” in the network capabilities. |
+
+**Next steps**
+
+1. Try setting the network mode to **5G only** (or 5G/4G preferred) and see if the speed test improves.  
+2. If you still see 55 Mbps, try moving to a different spot or restarting the phone.  
+3. If the speed stays the same, it’s likely a coverage issue in that area. In that case, you can either:
+   * **Move to a location with better coverage**, or  
+   * **Use a local Wi‑Fi hotspot** (if available).
+
+Let me know what you find after trying these, and we can keep troubleshooting from there!
+
+[USER] 
+
+[RESULT] Data Roaming is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Failed to set network mode: '5g_only' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 55.00 Mbps (Good). Connection is good for most activities, including HD streaming.
+
+[USER] I toggled roaming off and back on, and I set the network mode to “4G/5G preferred” again (the tool only accepts that option). The phone still shows a 5G connection with an excellent signal, but the speed test remains at **55 Mbps (Good)**. I’m a bit disappointed—I was hoping for an “Excellent” speed. I’ll try moving to a different spot and restarting the phone, but I’m not sure if that will help. What should I do next?
+
+[THINK/SAY #20] (tok p=10170 c=1034) I’m sorry you’re still not seeing the “Excellent” speed you were hoping for. Let’s try a few more things that often make the difference:
+
+| What to try | Why it matters | How to do it |
+|-------------|----------------|--------------|
+| **Move to a different spot** | Signal quality can vary a lot in cities. 5G coverage is spotty in some neighborhoods. | Find a location with a clearer line‑of‑sight to a tower (e.g., a high‑rise, a street corner, or a nearby park). |
+| **Restart the phone** | A full reboot clears any lingering network glitches. | Hold the power button → “Restart.” |
+| **Check for an active VPN** | VPNs can throttle speeds, especially if the server is far away. | Settings → VPN → disconnect any active VPN. |
+| **Verify background‑data limits** | Some phones limit background data even when Data Saver is off. | Settings → Data Usage → make sure “Background data” is allowed for all apps. |
+| **Confirm 5G support** | If your phone is 4G‑only, you can’t get 5G speeds. | Settings → About phone → look for “5G” in the network capabilities. |
+| **Try “5G only” mode** | If the phone supports it, forcing 5G can give the best speeds. | Settings → Mobile Network → Network Mode → “5G only” (if available). |
+| **Check for local carrier throttling** | Some carriers throttle speeds after a certain data usage or during peak times. | Since you’re on the Premium Plan (15 GB) and have used only ~8.7 GB, throttling is unlikely, but it can still happen during congestion. |
+| **Use a local Wi‑Fi hotspot** | If the cellular speed is still below your expectation, Wi‑Fi is the next best option. | Look for a nearby café or hotel Wi‑Fi, or use a personal hotspot from another device. |
+
+**Next steps for you**
+
+1. **Move to a different spot** (e.g., a higher floor or a street corner) and run the speed test again.  
+2. **Restart your phone** after moving.  
+3. **Check for an active VPN** and disconnect it if you see one.  
+4. **Verify that background data is allowed** for all apps.  
+5. **Confirm your phone supports 5G** (you can usually find this in the “About phone” section). If it does, try setting the network mode to “5G only” if the option is available.
+
+If after all that the speed still stays around 55 Mbps, it’s likely that the local 5G coverage in that area is limited or congested. In that case, the best workaround is to use a Wi‑Fi hotspot or move to a spot with stronger 5G coverage.
+
+Let me know how it goes after you try these steps, and we’ll keep troubleshooting from there!
+
+[USER] I’ve moved to a higher floor near a street corner, restarted the phone, disconnected any VPN, and verified that background data is allowed for all apps. My phone definitely shows 5G support in the “About phone” section, and I’ve set the network mode to “4G/5G preferred” (the only option the tool accepts). After all that, the speed test still comes back at **55 Mbps (Good)**.
+
+I’m a bit frustrated—this isn’t the “Excellent” speed I was hoping for. Is there anything else I can try, or is this likely a coverage limitation in this area?
+
+[THINK/SAY #21] (tok p=10935 c=778) I’m sorry you’re still not seeing the “Excellent” speed you were hoping for. Based on what we’ve tried so far, it looks like the most likely cause is a **coverage limitation** in the specific spot you’re in. Even with 5G support and the “4G/5G preferred” setting, the actual throughput can be capped by the local network’s capacity, congestion, or the specific 5G band the carrier is using.
+
+Here are a few final things you can try before we consider other options:
+
+1. **Try a different 5G hotspot**  
+   - If you have a friend or a nearby café with a 5G Wi‑Fi hotspot, connect to that and run the speed test.  
+   - This will confirm whether the issue is with the cellular network or your device.
+
+2. **Use a personal hotspot from another device**  
+   - If you have a tablet or another phone that can act as a hotspot, enable it and connect your phone to that Wi‑Fi network.  
+   - Run the speed test again to see if you get “Excellent” speeds.
+
+3. **Check for local carrier throttling**  
+   - Some carriers throttle speeds during peak hours or after a certain data threshold.  
+   - Since you’re on the Premium Plan (15 GB) and have used only ~8.7 GB, throttling is unlikely, but it can still happen during congestion.  
+   - If you’re testing during a busy time (e.g., late afternoon or evening), try again at a quieter time.
+
+4. **Contact the local carrier’s support**  
+   - If the speed remains at ~55 Mbps even on a different 5G hotspot or personal hotspot, it’s a good idea to let the carrier know.  
+   - They can check if there’s a known outage or coverage issue in that area and may be able to provide a workaround or a temporary solution.
+
+5. **Consider a Wi‑Fi‑only solution**  
+   - If you need “Excellent” speeds for a short period (e.g., for a video call or large download), using a reliable Wi‑Fi network (public hotspot, hotel, or a friend’s Wi‑Fi) is the most reliable way to get that performance.
+
+If you’d like, I can help you draft a quick message to the carrier’s support team or walk you through setting up a personal hotspot. Let me know what you’d prefer to do next!
+
+[USER] Thanks for the suggestions. I’d like to try using a personal hotspot from another device first. Could you walk me through setting that up and then running a speed test on my phone? Once I have the results, I’ll let you know if it improves.
+
+[THINK/SAY #22] (tok p=11503 c=777) Sure thing! Here’s a quick step‑by‑step guide to set up a personal hotspot on another device (e.g., a tablet, laptop, or another phone) and then test the speed on your phone.
+
+---
+
+## 1. Set Up the Personal Hotspot
+
+### On an Android phone or tablet
+1. **Open Settings** → **Network & Internet** (or **Connections**).  
+2. Tap **Hotspot & tethering** (or **Portable hotspot**).  
+3. Toggle **Wi‑Fi hotspot** to **ON**.  
+4. Tap **Hotspot settings** to set:
+   - **Network name (SSID)** – e.g., “MyHotspot”
+   - **Security** – choose **WPA‑2** (or WPA‑3 if available)
+   - **Password** – create a strong password
+5. (Optional) Set a **band** (2.4 GHz or 5 GHz). 5 GHz gives faster speeds but shorter range.
+
+### On an iPhone
+1. **Open Settings** → **Personal Hotspot**.  
+2. Toggle **Allow Others to Join** to **ON**.  
+3. Note the **Wi‑Fi password** shown; you’ll need it to connect.
+
+### On a Windows laptop
+1. **Open Settings** → **Network & Internet** → **Mobile hotspot**.  
+2. Toggle **Share my Internet connection** to **ON**.  
+3. Click **Edit** to set the network name and password.  
+4. Choose the **Internet connection** you want to share (e.g., Wi‑Fi or Ethernet).
+
+### On a Mac
+1. **Open System Settings** → **Sharing**.  
+2. Select **Internet Sharing** from the list.  
+3. Choose the source connection (e.g., Wi‑Fi) and the interface to share (e.g., Wi‑Fi).  
+4. Check the box next to **Internet Sharing** and confirm.
+
+---
+
+## 2. Connect Your Phone to the Hotspot
+
+1. On your phone, open **Settings** → **Wi‑Fi**.  
+2. Find the hotspot SSID you created (e.g., “MyHotspot”).  
+3. Tap it, enter the password, and connect.  
+4. Once connected, you should see a Wi‑Fi icon in the status bar.
+
+---
+
+## 3. Run a Speed Test
+
+1. Open your preferred speed‑test app (e.g., **Speedtest by Ookla**, **Fast.com**, or the built‑in “run_speed_test” tool if you have it).  
+2. Start the test and wait for the results.  
+3. Note the **download speed** (e.g., 120 Mbps) and the **upload speed**.
+
+---
+
+## 4. Share the Results
+
+- Once you have the speed numbers, just let me know what they are.  
+- If the speed is “Excellent” (typically 100 Mbps+), great!  
+- If it’s still below your expectation, we can explore other options (e.g., contacting the carrier, using a public Wi‑Fi hotspot, or checking for local coverage issues).
+
+---
+
+### Quick Tips
+
+- **Keep the hotspot device close** to your phone for the best signal.  
+- **Avoid heavy background downloads** on the hotspot device while testing.  
+- If you’re using a 5 GHz hotspot, make sure your phone supports 5 GHz Wi‑Fi.
+
+Let me know once you’ve set it up and run the test, and we’ll see how it goes!
+
+[USER] I set up a personal hotspot on my tablet, connected my phone to it, and ran the speed test. The download speed came back at **120 Mbps** (Excellent) and the upload was 20 Mbps. I’m happy to say the issue is resolved! Thanks for all the help. 
+
+###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=171867 completion=11535 total=183402

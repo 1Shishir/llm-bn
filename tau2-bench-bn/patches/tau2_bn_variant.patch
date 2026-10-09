@@ -1,0 +1,40 @@
+diff --git a/src/tau2/agent/llm_agent.py b/src/tau2/agent/llm_agent.py
+index 652974f..e555cd7 100644
+--- a/src/tau2/agent/llm_agent.py
++++ b/src/tau2/agent/llm_agent.py
+@@ -29,6 +29,10 @@ In each turn you can either:
+ You cannot do both at the same time.
+ 
+ Try to be helpful and always follow the policy. Always make sure you generate valid JSON only.
++
++# >>>BN_LANG
++ভাষা নির্দেশনা (LANGUAGE): ব্যবহারকারীর উদ্দেশ্যে লেখা প্রতিটি বার্তা এবং আপনার সমস্ত যুক্তি/চিন্তা অবশ্যই বাংলায় লিখুন। তবে সমস্ত tool call, argument, JSON key/value, id, reservation code, এবং নম্বর ইংরেজিতে যেমন আছে তেমন রাখুন — অনুবাদ করবেন না।
++# <<<BN_LANG
+ """.strip()
+ 
+ SYSTEM_PROMPT = """
+diff --git a/src/tau2/orchestrator/orchestrator.py b/src/tau2/orchestrator/orchestrator.py
+index da03014..6746c34 100644
+--- a/src/tau2/orchestrator/orchestrator.py
++++ b/src/tau2/orchestrator/orchestrator.py
+@@ -45,7 +45,7 @@ class Role(str, Enum):
+ 
+ 
+ DEFAULT_FIRST_AGENT_MESSAGE = AssistantMessage(
+-    role="assistant", content="Hi! How can I help you today?", cost=0.0
++    role="assistant", content="হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?", cost=0.0
+ )
+ 
+ # Type variables for generic orchestrators
+diff --git a/data/tau2/user_simulator/simulation_guidelines.md b/data/tau2/user_simulator/simulation_guidelines.md
+index b55a28a..a6dd770 100644
+--- a/data/tau2/user_simulator/simulation_guidelines.md
++++ b/data/tau2/user_simulator/simulation_guidelines.md
+@@ -15,3 +15,7 @@ Your goal is to simulate realistic customer interactions while following specifi
+ - If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.
+ - If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.
+ Remember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.
++
++<!-- >>>BN_LANG -->
++ভাষা নির্দেশনা: ব্যবহারকারী (user) হিসেবে আপনার লেখা প্রতিটি বার্তা অবশ্যই বাংলায় লিখুন। তবে id, reservation code, confirmation number, নম্বর, email, এবং নিয়ন্ত্রণ টোকেন (###STOP###, ###TRANSFER###, ###OUT-OF-SCOPE###) ইংরেজিতে যেমন আছে তেমন রাখুন — অনুবাদ করবেন না।
++<!-- <<<BN_LANG -->

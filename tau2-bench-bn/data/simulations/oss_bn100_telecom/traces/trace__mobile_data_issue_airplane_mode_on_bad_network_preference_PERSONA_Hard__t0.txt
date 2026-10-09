@@ -1,0 +1,177 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 111.97198919999937
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ। আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না—কখনও বন্ধ হয়ে যায়, কখনও খুব ধীর। আমি চাই আমার ফোনে ‘excellent’ ইন্টারনেট গতি থাকুক, আর অন্য কোনো গতি (poor, fair, good) মেনে নিতে পারি না। আমার Wi‑Fi-তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=6447 c=98) হ্যালো জন! আপনার ডেটা সমস্যাটি সমাধান করতে আমি আপনার ফোন নম্বরটি জানতে চাই। অনুগ্রহ করে আপনার ফোন নম্বরটি আমাকে জানান।
+
+[USER] Sure thing! My phone number is **555‑123‑2002**.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #7] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #8] (tok p=7315 c=490) জন, আপনার ডেটা সমস্যাটি নির্ণয় করতে কয়েকটি পরীক্ষা চালাতে হবে। অনুগ্রহ করে আপনার ফোনে নিচের টুলটি চালান এবং ফলাফল আমাকে জানান:
+
+1. **check_network_status()** – এটি আপনাকে এয়ারপ্লেন মোড, সিগন্যাল শক্তি, নেটওয়ার্ক টাইপ, মোবাইল ডেটা ও রোমিং স্ট্যাটাস দেখাবে।  
+
+আপনি যখন ফলাফল পাবেন, আমাকে জানান, আমরা পরবর্তী ধাপে এগোবো।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Here’s what I see from the network status check:
+
+- **Airplane Mode:** ON  
+- **SIM Card Status:** active  
+- **Cellular Connection:** no_service  
+- **Cellular Signal:** none  
+- **Cellular Network Type:** none  
+- **Mobile Data Enabled:** Yes  
+- **Data Roaming Enabled:** No  
+- **Wi‑Fi Radio:** OFF  
+- **Wi‑Fi Connected:** No  
+
+It looks like your phone is currently in airplane mode, which is why you’re not getting any cellular service. Let me know what you’d like to do next!
+
+[ACT #9] toggle_airplane_mode({"state": "OFF"})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #10] (tok p=7603 c=207) দারুণ! এখন যেহেতু এয়ারপ্লেন মোড চালু আছে, অনুগ্রহ করে আপনার ফোনে **Airplane Mode** বন্ধ করে দিন।  
+1. আপনার ফোনের “Settings” → “Airplane Mode” টগলটি OFF করুন।  
+2. এরপর আবার **check_network_status()** চালিয়ে দেখুন সিগন্যাল ও ডেটা ঠিকমতো কাজ করছে কিনা।  
+
+আপনি যখন ফলাফল শেয়ার করবেন, আমি পরবর্তী ধাপে আপনাকে গাইড করব।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Great news—airplane mode is now off. Here’s the updated network status:
+
+- **Airplane Mode:** OFF  
+- **SIM Card Status:** active  
+- **Cellular Connection:** connected  
+- **Cellular Signal:** poor  
+- **Cellular Network Type:** 2G  
+- **Mobile Data Enabled:** Yes  
+- **Data Roaming Enabled:** No  
+- **Wi‑Fi Radio:** OFF  
+- **Wi‑Fi Connected:** No  
+
+So we’re getting a 2G connection with a poor signal. Let’s see if we can improve that. What would you like to try next?
+
+[ACT #11] set_network_mode_preference({"mode": "4g_5g_preferred"})
+
+[RESULT] Error: Tool 'set_network_mode_preference' not found.
+
+[THINK/SAY #12] (tok p=7906 c=699) দারুণ! এখন ২G‑এর বদলে দ্রুততর নেটওয়ার্কে সংযোগ করার জন্য নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **নেটওয়ার্ক মোড পরিবর্তন করুন**  
+   - আপনার ফোনে **Settings** → **Mobile Network** → **Network mode preference** (বা “Preferred network type”) এ যান।  
+   - সেখানে **“4G/5G preferred”** অথবা **“4G only”** নির্বাচন করুন।  
+   - সেটিংটি সংরক্ষণ করুন এবং ফোনটি স্বয়ংক্রিয়ভাবে ৪জি/৫জি‑তে সুইচ করবে।  
+
+2. **রোমিং সক্রিয় করুন (যদি আপনি ভ্রমণ করছেন)**  
+   - একই মেনুতে **Data roaming** টগলটি ON করুন।  
+   - (আপনার লাইন ইতিমধ্যে রোমিং‑এ আছে, তবে নিশ্চিত হোন যে ফোনে রোমিং সক্রিয় আছে।)
+
+3. **সিগন্যাল পরীক্ষা করুন**  
+   - নেটওয়ার্ক সেটিং পরিবর্তনের পর **check_network_status()** আবার চালিয়ে দেখুন:  
+     - **Cellular Signal** এখন “good” বা “excellent” হওয়া উচিত।  
+     - **Cellular Network Type** 4G/5G দেখানো উচিত।  
+
+4. **ডেটা গতি পরীক্ষা করুন**  
+   - সিগন্যাল ঠিক থাকলে **run_speed_test()** চালিয়ে গতি যাচাই করুন।  
+   - যদি গতি “excellent” না হয়, তাহলে আপনার প্ল্যানের ডেটা সীমা অতিক্রান্ত হতে পারে (ডেটা রিফুয়েল বা প্ল্যান পরিবর্তন বিবেচনা করুন)।
+
+অনুগ্রহ করে উপরের ধাপগুলো অনুসরণ করে ফলাফল আমাকে জানান। যদি এখনও “poor” বা “fair” গতি থাকে, তাহলে আমরা ডেটা রিফুয়েল বা প্ল্যান আপগ্রেডের বিকল্পগুলো দেখব।
+
+[USER] 
+
+[RESULT] Failed to set network mode: '4G/5G preferred' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! After switching to the 4G/5G preferred mode, my signal is now **excellent** and the network type is 5G. The speed test shows **275 Mbps**, which is definitely “excellent.” It looks like the issue is resolved. Thank you for your help!
+
+[THINK/SAY #13] (tok p=8397 c=70) চমৎকার! এখন আপনার ডেটা গতি “excellent” এবং সবকিছু ঠিকঠাক চলছে। যদি ভবিষ্যতে কোনো প্রশ্ন বা সমস্যা থাকে, আমাকে জানাতে দ্বিধা করবেন না। শুভ দিন কাটুক!
+
+[USER] ধন্যবাদ! আপনার দিনটিও শুভ হোক!
+
+[THINK/SAY #14] (tok p=8468 c=36) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! শুভ দিন!
+
+[THINK/SAY #15] (tok p=8500 c=31) আপনাকেও ধন্যবাদ! শুভ দিন!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=104509 completion=2261 total=106770

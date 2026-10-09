@@ -1,0 +1,13 @@
+diff --git a/src/tau2/runner/helpers.py b/src/tau2/runner/helpers.py
+index fd15027..072c47e 100644
+--- a/src/tau2/runner/helpers.py
++++ b/src/tau2/runner/helpers.py
+@@ -116,6 +116,8 @@ def make_run_name(config: RunConfig) -> str:
+     if is_voice:
+         name = f"{name}_audio_native"
+ 
++    # Windows-safe: ':' (from model tags like gemma4:31b) is illegal in paths
++    name = name.replace(":", "-")
+     return name
+ 
+ 

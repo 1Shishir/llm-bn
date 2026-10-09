@@ -1,0 +1,243 @@
+======================================================================
+TASK [service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 593.4494885999993
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমার ফোনে গত কয়েক ঘণ্টা ধরে “No Service” দেখাচ্ছে। আমি ৪১ বছর বয়সী অফিস অ্যাডমিনিস্ট্রেটর, নাম জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #5] get_bills_for_customer({"customer_id": "C1001", "limit": 10})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #6] (tok p=7764 c=447) হ্যালো জন, আপনার ফোনে “No Service” দেখানোর কারণ হলো আপনার লাইন (555‑123‑2002) বর্তমানে **সাসপেন্ড** অবস্থায় আছে। লাইনটি সাসপেন্ড হয়েছে কারণ আপনার একটি **অবৈতনিক বিল** রয়েছে (বিল আইডি B1234321)।
+
+এই বিলটি পরিশোধ করলে সাসপেনশন তুলে দেওয়া যাবে এবং সেবা পুনরায় সক্রিয় হবে। আমি এখনই আপনার জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠাচ্ছি। আপনি পেমেন্ট রিকোয়েস্টটি আপনার অ্যাপ বা ওয়েবসাইটে দেখতে পাবেন এবং সেখানে থেকে পেমেন্ট সম্পন্ন করতে পারবেন।
+
+আপনি কি এখনই পেমেন্ট করতে চান, নাকি পরে করতে চান? যদি এখনই করতে চান, আমাকে জানান, আমি পেমেন্ট প্রক্রিয়া শুরু করব।
+
+[USER] হ্যাঁ, অনুগ্রহ করে এখনই পেমেন্ট প্রক্রিয়া শুরু করুন। ধন্যবাদ!
+
+[ACT #7] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #8] (tok p=8038 c=102) পেমেন্ট রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে! এখন আপনি আপনার অ্যাপ বা ওয়েবসাইটে লগইন করে পেমেন্ট রিকোয়েস্টটি দেখতে পাবেন। সেখানে থেকে পেমেন্ট সম্পন্ন করুন। পেমেন্ট সম্পন্ন হলে লাইনটি স্বয়ংক্রিয়ভাবে পুনরায় সক্রিয় হবে এবং আপনি আবার সেবা ব্যবহার করতে পারবেন। যদি কোনো প্রশ্ন থাকে বা সহায়তা প্রয়োজন হয়, আমাকে জানান। ধন্যবাদ!
+
+[USER] ধন্যবাদ! আমি এখনই অ্যাপ/ওয়েবসাইটে লগইন করে পেমেন্ট রিকোয়েস্টটি সম্পন্ন করব। পেমেন্ট হয়ে গেলে লাইনটি স্বয়ংক্রিয়ভাবে পুনরায় সক্রিয় হবে বলে আশা করছি। যদি পেমেন্টের পরও “No Service” দেখা যায়, অনুগ্রহ করে আমাকে জানান, আমি পরবর্তী পদক্ষেপ জানতে চাই। ধন্যবাদ!
+
+[THINK/SAY #9] (tok p=8238 c=139) দারুণ! পেমেন্ট সম্পন্ন হলে আমি লাইনটি পুনরায় সক্রিয় করব। পেমেন্ট নিশ্চিত হওয়া মাত্র আপনার ফোনে “No Service” আর দেখা যাবে না এবং আপনি আবার সেবা ব্যবহার করতে পারবেন। যদি পেমেন্টের পরও কোনো সমস্যা থাকে, আমাকে জানান—আমি পরবর্তী পদক্ষেপে আপনাকে সহায়তা করব। শুভকামনা!
+
+[USER] পেমেন্ট সম্পন্ন করেছি। এখন লাইনটি পুনরায় সক্রিয় হবে বলে আশা করছি। আর কিছু করতে হবে কি?
+
+[ACT #10] resume_line({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"message": "Line resumed successfully", "line": {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}}
+
+[THINK/SAY #11] (tok p=8535 c=100) চমৎকার! লাইনটি এখন **সক্রিয়** (Active) হয়েছে। আপনার ফোনে আবার সেবা ফিরে আসা উচিত। যদি আপনি এখনও “No Service” দেখেন, আপনার ফোনটি **রিবুট** (পুনরায় চালু) করে দেখুন—এটি সাময়িক সফটওয়্যার সমস্যাগুলো সমাধান করতে পারে। অন্য কোনো প্রশ্ন বা সহায়তা দরকার হলে আমাকে জানান। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] ধন্যবাদ! কিন্তু এখনো স্ক্রিনে “No Service” দেখাচ্ছে—status bar-এ 📵 No Signal দেখাচ্ছে। একটু হতাশ লাগছে, কারণ লাইনটি সক্রিয় বলে জানানো হয়েছে। পরবর্তী কী করা উচিত?
+
+[THINK/SAY #12] (tok p=8696 c=1223) জন, লাইনটি সক্রিয় হলেও “No Service” দেখানোর কয়েকটি সম্ভাব্য কারণ আছে। চলুন একে একে যাচাই করি:
+
+1. **SIM‑এর অবস্থা**  
+   - আপনার ফোনে **SIM কার্ডটি সঠিকভাবে বসানো আছে কি?**  
+   - যদি আপনি নিশ্চিত না হন, অনুগ্রহ করে SIM‑টি বের করে আবার বসিয়ে দেখুন (reseat_sim_card)।
+
+2. **এয়ারপ্লেন মোড**  
+   - এয়ারপ্লেন মোড চালু থাকলে সব রেডিও বন্ধ হয়ে যায়।  
+   - অনুগ্রহ করে **check_status_bar()** চালিয়ে দেখুন “✈️ Airplane Mode” আইকন আছে কি না।  
+   - যদি থাকে, **toggle_airplane_mode()** দিয়ে বন্ধ করুন।
+
+3. **নেটওয়ার্ক মোড পছন্দ**  
+   - পুরনো মোড (2G/3G) থাকলে সিগন্যাল দুর্বল হতে পারে।  
+   - **check_network_mode_preference()** চালিয়ে দেখুন আপনার ফোন কোন মোডে আছে।  
+   - যদি 2G/3G হয়, **set_network_mode_preference("4g_5g_preferred")** দিয়ে 4G/5G‑এ সুইচ করুন।
+
+4. **APN সেটিংস**  
+   - ভুল APN হলে সিগন্যাল না আসতে পারে।  
+   - **check_apn_settings()** চালিয়ে দেখুন APN সঠিক আছে কি না।  
+   - যদি ভুল বা “Incorrect” দেখায়, **reset_apn_settings()** চালিয়ে ডিফল্টে ফিরিয়ে দিন এবং পরে **reboot_device()** করুন।
+
+5. **রোমিং**  
+   - আপনি যদি ভ্রমণে থাকেন, রোমিং সক্রিয় না থাকলে সিগন্যাল নাও আসতে পারে।  
+   - **check_roaming()** চালিয়ে নিশ্চিত করুন রোমিং চালু আছে কি না।  
+   - যদি বন্ধ থাকে, **toggle_roaming()** দিয়ে চালু করুন।
+
+6. **ডেটা সেভার / VPN**  
+   - ডেটা সেভার বা VPN চালু থাকলে সিগন্যাল প্রভাবিত হতে পারে।  
+   - **check_data_restriction_status()** ও **check_vpn_status()** চালিয়ে দেখুন।  
+   - প্রয়োজন হলে **toggle_data_saver_mode()** ও **disconnect_vpn()** চালান।
+
+7. **ডিভাইস রিবুট**  
+   - উপরের সব ধাপের পরও যদি সমস্যা থাকে, আপনার ফোনটি **reboot_device()** করে দেখুন।
+
+**দয়া করে প্রথমে**  
+- **check_status_bar()**  
+- **check_sim_status()**  
+- **check_network_status()**  
+
+এই তিনটি চালিয়ে ফলাফল আমাকে জানান। এরপর আমরা পরবর্তী ধাপে এগোবো।
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] **Status bar:** 📵 No Signal | 📵 Data Disabled | 🔋 80%  
+**SIM status:** লকড (PIN প্রয়োজন)  
+**নেটওয়ার্ক স্ট্যাটাস:**  
+- এয়ারপ্লেন মোড: OFF  
+- সিম লকড (PIN)  
+- সেলুলার সংযোগ: no_service  
+- সিগন্যাল: none  
+- নেটওয়ার্ক টাইপ: none  
+- মোবাইল ডেটা: ON  
+- ডেটা রোমিং: OFF  
+- Wi‑Fi: OFF  
+
+এখন কীভাবে এগোতে হবে? আমি সিমের PIN আনলক করতে প্রস্তুত আছি, অথবা অন্য কোনো পদক্ষেপ নিতে চাইলে জানান।
+
+[THINK/SAY #13] (tok p=9480 c=398) জন, আপনার SIM কার্ডটি **PIN‑লকড** আছে, তাই ফোনটি সিগন্যাল পেতে পারছে না। প্রথমে PIN‑টি প্রবেশ করিয়ে SIM‑টি আনলক করুন।  
+
+**কীভাবে করবেন:**
+
+1. আপনার ফোনের **সেটিংস** → **মোবাইল নেটওয়ার্ক** → **SIM কার্ড ম্যানেজমেন্ট** (অথবা অনুরূপ) এ যান।  
+2. সেখানে **“SIM PIN”** বা **“Enter PIN”** অপশনটি দেখবেন।  
+3. আপনার PIN (সাধারণত ৪‑৬ ডিজিট) লিখে **Enter** চাপুন।  
+
+যদি PIN সঠিক হয়, SIM আনলক হবে এবং সিগন্যাল স্বাভাবিকভাবে আসবে।  
+
+**PIN ভুল হলে:**  
+- ৩ বার ভুল দিলে SIM লক হয়ে যাবে এবং আপনাকে **PUK** কোড দরকার হবে।  
+- PUK কোড আপনার সিম কার্ডের প্যাকেজে বা আপনার অ্যাকাউন্টে পাওয়া যাবে।  
+
+**PIN প্রবেশের পর**  
+- ফোনটি স্বয়ংক্রিয়ভাবে সিগন্যাল পেতে শুরু করবে।  
+- যদি এখনও “No Signal” দেখায়, অনুগ্রহ করে **reboot_device()** চালিয়ে দেখুন।  
+
+আপনি PIN প্রবেশ করে দেখুন, এরপর আমাকে ফলাফল জানান। যদি PIN সঠিক না হয় বা অন্য কোনো সমস্যা থাকে, আমাকে জানান—আমি আরও সহায়তা করব।
+
+[USER] ঠিক আছে, আমি এখন PIN প্রবেশ করে SIM আনলক করছি। পরে ফলাফল জানাই।
+
+[THINK/SAY #14] (tok p=9832 c=54) ঠিক আছে, জন! PIN প্রবেশ করে SIM আনলক করার পর আমাকে জানাবেন কীভাবে ফলাফল হয়েছে। আমি এখানে থাকব আপনার সহায়তার জন্য।
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] দয়া করে আপনার SIM‑এর PIN (সাধারণত ৪‑৬ ডিজিট) লিখে দিন, যাতে আমি যাচাই করতে পারি SIM আনলক হয়েছে কি না। আপনি PIN লিখে “Enter” চাপার পর আমাকে জানাবেন ফলাফল কী হয়েছে।
+
+[THINK/SAY #15] (tok p=9935 c=100) দুঃখিত, আমি আপনার SIM‑এর PIN সরবরাহ করতে পারি না। অনুগ্রহ করে আপনার অ্যাকাউন্ট বা সিম কার্ডের প্যাকেজে থাকা PIN ব্যবহার করুন। যদি PIN প্রবেশের পরও কোনো সমস্যা থাকে, আমাকে জানান—আমি পরবর্তী পদক্ষেপে সহায়তা করব।
+
+[USER] ঠিক আছে, আমি আমার SIM‑এর প্যাকেজে থাকা PIN ব্যবহার করে আনলক করার চেষ্টা করব। যদি PIN সঠিক হয়, আশা করি সিগন্যাল ফিরে আসবে। পরে ফলাফল জানাই—ধন্যবাদ!
+
+[THINK/SAY #16] (tok p=10066 c=61) দারুণ! PIN সঠিকভাবে প্রবেশ করলে সিগন্যাল ফিরে আসা উচিত। পরে ফলাফল জানালে আমি পরবর্তী ধাপে আপনাকে সহায়তা করব। শুভকামনা!
+
+[USER] ধন্যবাদ! আমি এখনই PIN প্রবেশ করছি। পরে ফলাফল জানাই।
+
+[THINK/SAY #17] (tok p=10137 c=81) দয়া করে PIN প্রবেশের পর স্ক্রিনে কী দেখাচ্ছে তা আমাকে জানান—সিগন্যাল ফিরে এসেছে কি, নাকি এখনও “No Signal” দেখাচ্ছে? আপনার আপডেটের অপেক্ষায় আছি।
+
+[USER] PIN প্রবেশ করেছি, কিন্তু স্ক্রিনে এখনও “No Signal” দেখাচ্ছে। সিগন্যাল ফিরে আসেনি। আপডেটের জন্য অপেক্ষা করছি।
+
+[ACT #18] check_sim_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #19] check_sim_status({})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #20] get_details_by_id({"id": "D1002"})
+
+[RESULT] {"device_id": "D1002", "device_type": "phone", "model": "Smartphone Pro Max", "imei": "234567890123456", "is_esim_capable": true, "activated": true, "activation_date": "2025-02-15 11:45:00", "last_esim_transfer_date": "2025-01-20 09:30:00"}
+
+[ACT #21] reseat_sim_card({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'reseat_sim_card' not found.
+
+[ACT #22] reset_apn_settings({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'reset_apn_settings' not found.
+
+[ACT #23] transfer_to_human_agents({"summary": "User has SIM PIN locked and no signal after unlocking; unable to resolve with available tools."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #24] (tok p=10589 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=206848 completion=4408 total=211256

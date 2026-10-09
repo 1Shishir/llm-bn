@@ -1,0 +1,123 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 67.40832060000139
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমার ফোনটি গত কয়েক ঘণ্টা ধরে 'No Service' দেখাচ্ছে। আমি কোনো কল করতে পারছি না বা মেসেজ পাঠাতে পারছি না। দয়া করে আমাকে সাহায্য করুন।
+
+[THINK/SAY #2] (tok p=7149 c=48) আমি অবশ্যই আপনাকে সাহায্য করার চেষ্টা করব। আপনার সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর, কাস্টমার আইডি (Customer ID), অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7555 c=69) ধন্যবাদ জন স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনার ফোনে 'No Service' সমস্যার কারণ নির্ণয় করার জন্য, আমি প্রথমে আপনার ফোনের স্ট্যাটাস বার পরীক্ষা করে দেখতে চাই। অনুগ্রহ করে আপনার ফোনের `check_status_bar()` টুলটি ব্যবহার করুন এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] আমার ফোনের স্ট্যাটাস বারে দেখাচ্ছে যে এয়ারপ্লেন মোড (Airplane Mode) চালু আছে এবং ব্যাটারি ৮০%।
+
+[THINK/SAY #5] (tok p=7660 c=73) আপনার ফোনে এয়ারপ্লেন মোড (Airplane Mode) চালু থাকার কারণেই আপনি 'No Service' দেখছেন, কারণ এটি সব ধরণের ওয়্যারলেস কানেকশন বন্ধ করে দেয়।
+
+অনুগ্রহ করে আপনার ফোনের `toggle_airplane_mode()` টুলটি ব্যবহার করে এয়ারপ্লেন মোডটি বন্ধ করুন। এরপর দেখুন আপনার সার্ভিস ফিরে এসেছে কি না।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি এয়ারপ্লেন মোড বন্ধ করেছি, কিন্তু আমার ফোনে এখনও কোনো সিগন্যাল নেই। স্ট্যাটাস বারে 'No Signal' এবং 'Data Disabled' দেখাচ্ছে।
+
+[THINK/SAY #6] (tok p=7779 c=59) এয়ারপ্লেন মোড বন্ধ করার পরেও সিগন্যাল না পাওয়ার বিষয়টি দুঃখজনক। এখন আমি আপনার সিম কার্ডের অবস্থা পরীক্ষা করে দেখতে চাই।
+
+অনুগ্রহ করে আপনার ফোনের `check_sim_status()` টুলটি ব্যবহার করুন এবং আমাকে জানান সিম কার্ডটি কী অবস্থায় আছে।
+
+[USER] 
+
+[RESULT] Your SIM card is active and working.
+
+[USER] আমার সিম কার্ডটি সক্রিয় (active) এবং ঠিকঠাক কাজ করছে।
+
+[THINK/SAY #7] (tok p=7862 c=71) সিম কার্ড সক্রিয় থাকা সত্ত্বেও সিগন্যাল না পাওয়াটা অস্বাভাবিক। এখন আমি আপনার APN (Access Point Name) সেটিংস পরীক্ষা করে দেখতে চাই, কারণ ভুল সেটিংসের কারণেও সার্ভিস সমস্যা হতে পারে।
+
+অনুগ্রহ করে আপনার ফোনের `check_apn_settings()` টুলটি ব্যবহার করুন এবং আমাকে জানান সেখানে কী দেখাচ্ছে।
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] আমার APN সেটিংস-এ দেখাচ্ছে যে APN Name হলো 'internet' এবং MMSC URL হলো 'http://mms.carrier.com/mms/wapenc'।
+
+[THINK/SAY #8] (tok p=7980 c=133) আপনার APN সেটিংস সঠিক মনে হচ্ছে। এখন আমি পরীক্ষা করে দেখব যে আপনার লাইনটি কোনো কারণে স্থগিত (suspended) করা হয়েছে কি না। এর জন্য আমাকে আপনার লাইনের বিস্তারিত তথ্য দেখতে হবে।
+
+আমি আপনার অ্যাকাউন্টের সাথে যুক্ত লাইনগুলো পরীক্ষা করছি। অনুগ্রহ করে একটু অপেক্ষা করুন।
+[ACT #8] get_details_by_id({"id": "L1001"})
+[ACT #8] get_details_by_id({"id": "L1002"})
+[ACT #8] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #9] get_bills_for_customer({"customer_id": "C1001"})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #10] (tok p=9644 c=124) আমি দেখতে পাচ্ছি যে আপনার ফোন নম্বর 555-123-2002 (Line ID: L1002) এর সার্ভিসটি বর্তমানে স্থগিত (Suspended) করা হয়েছে। এর কারণ হলো আপনার একটি বিল (Bill ID: B1234321) বকেয়া বা ওভারডিউ (Overdue) হয়ে আছে, যার পরিমাণ ৬৫.০০ টাকা।
+
+আপনার সার্ভিসটি পুনরায় চালু করতে হলে প্রথমে এই বকেয়া বিলটি পরিশোধ করতে হবে। আমি কি আপনার জন্য এই বিলটির একটি পেমেন্ট রিকোয়েস্ট পাঠাব?
+
+[USER] হ্যাঁ, দয়া করে পেমেন্ট রিকোয়েস্টটি পাঠান। আমি বিলটি পরিশোধ করতে রাজি আছি।
+
+[ACT #11] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #12] (tok p=9865 c=82) আমি আপনার বকেয়া বিল (Bill ID: B1234321) এর জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠিয়েছি।
+
+অনুগ্রহ করে আপনার ফোনের `check_payment_request()` টুলটি ব্যবহার করে রিকোয়েস্টটি পরীক্ষা করুন এবং পেমেন্ট সম্পন্ন করুন। পেমেন্ট হয়ে গেলে আমাকে জানান, যাতে আমি আপনার লাইনটি পুনরায় সক্রিয় করতে পারি।
+
+[USER] 
+
+[RESULT] You have a payment request for bill B1234321 of 65.0 USD.
+
+[RESULT] Payment of 65.0 USD has been made for bill B1234321.
+
+[USER] আমি পেমেন্ট রিকোয়েস্টটি পেয়েছি এবং ৬৫.০০ ডলারের বিলটি পরিশোধ করেছি। এখন দয়া করে আমার লাইনটি পুনরায় সক্রিয় করে দিন।
+
+[ACT #13] get_details_by_id({"id": "B1234321"})
+
+[RESULT] {"bill_id": "B1234321", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-01", "total_due": 65.0, "due_date": "2025-01-15", "line_items": [{"description": "Charge for line L1002", "amount": 65.0, "date": "2025-02-25", "item_type": "Charge"}], "status": "Paid"}
+
+[ACT #14] resume_line({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"message": "Line resumed successfully", "line": {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}}
+
+[THINK/SAY #15] (tok p=10416 c=71) আমি নিশ্চিত হয়েছি যে আপনার বিলটি পরিশোধ করা হয়েছে এবং আমি আপনার লাইনটি (555-123-2002) সফলভাবে পুনরায় সক্রিয় করে দিয়েছি।
+
+এখন সার্ভিস ফিরে পাওয়ার জন্য অনুগ্রহ করে আপনার ফোনটি একবার রিবুট (reboot) বা রিস্টার্ট করুন। আপনার আর কোনো সাহায্য প্রয়োজন কি?
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] আমি ফোনটি রিবুট করেছি এবং এখন আমার স্ট্যাটাস বারে দেখাচ্ছে যে সিগন্যাল চমৎকার (Excellent), 5G কানেকশন আছে এবং ডেটা চালু হয়েছে। আমার সমস্যাটি সমাধান হয়ে গেছে। আপনার সাহায্যের জন্য অনেক ধন্যবাদ!
+
+###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=121788 completion=892 total=122680

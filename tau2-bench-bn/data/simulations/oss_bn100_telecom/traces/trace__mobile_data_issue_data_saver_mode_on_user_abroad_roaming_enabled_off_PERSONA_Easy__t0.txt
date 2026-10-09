@@ -1,0 +1,140 @@
+======================================================================
+TASK [mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 116.62037089999649
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমি জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায় অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। Wi‑Fi-তে আমার অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #7] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #8] (tok p=7330 c=3174) ধন্যবাদ জন! আপনার ফোনে “excellent” ইন্টারনেট স্পিড পেতে আমরা কয়েকটি ধাপ অনুসরণ করব। যেহেতু আপনি ফ্রান্সে আছেন, তাই সম্ভবত আপনার লাইনটি রোমিং‑এ আছে এবং নেটওয়ার্ক সেটিংস সঠিক না। নিচের ধাপগুলো অনুসরণ করে দেখুন:
+
+1. **নেটওয়ার্ক স্ট্যাটাস চেক করুন**  
+   আপনার ফোনে **`check_network_status()`** চালিয়ে দেখুন:
+   - এয়ারপ্লেন মোড কি চালু আছে?  
+   - সিগন্যাল কি 4G/5G‑এ আছে?  
+   - ডেটা রোমিং চালু আছে কি না?  
+
+2. **রোমিং সক্রিয় আছে কিনা নিশ্চিত করুন**  
+   আপনার লাইন (555‑123‑2002) ইতিমধ্যে রোমিং‑এ আছে, তবে ফোনে রোমিং বন্ধ থাকলে ডেটা ধীর হতে পারে।  
+   - **`toggle_roaming()`** চালিয়ে রোমিং চালু করুন (যদি বন্ধ থাকে)।  
+
+3. **নেটওয়ার্ক মোড প্রেফারেন্স**  
+   - **`check_network_mode_preference()`** চালিয়ে দেখুন আপনার ফোন 2G/3G‑এ আছে কিনা।  
+   - যদি 2G/3G হয়, তাহলে **`set_network_mode_preference("4g_5g_preferred")`** চালিয়ে 4G/5G‑এ সুইচ করুন।  
+
+4. **ডেটা সেভার ও VPN**  
+   - **`check_data_restriction_status()`** চালিয়ে ডেটা সেভার চালু আছে কিনা দেখুন।  
+   - যদি চালু থাকে, **`toggle_data_saver_mode()`** দিয়ে বন্ধ করুন।  
+   - **`check_vpn_status()`** চালিয়ে VPN চালু থাকলে **`disconnect_vpn()`** দিয়ে বন্ধ করুন।  
+
+5. **APN সেটিংস রিসেট**  
+   - **`check_apn_settings()`** চালিয়ে দেখুন APN সঠিক আছে কিনা।  
+   - যদি ভুল বা “Incorrect” দেখায়, **`reset_apn_settings()`** চালিয়ে ডিফল্টে ফিরিয়ে নিন, তারপর **`reboot_device()`** দিয়ে ফোন রিবুট করুন।  
+
+6. **সিম স্ট্যাটাস**  
+   - **`check_sim_status()`** চালিয়ে সিম সঠিকভাবে বসানো আছে কিনা নিশ্চিত করুন।  
+   - যদি “Missing” বা “Locked” দেখায়, সিমটি বের করে আবার বসিয়ে নিন বা **`reseat_sim_card()`** চালান।  
+
+7. **স্পিড টেস্ট**  
+   সব সেটিংস ঠিক করার পর **`run_speed_test()`** চালিয়ে দেখুন স্পিড “excellent” হচ্ছে কিনা।  
+
+---
+
+**দ্রষ্টব্য**  
+- আপনার ডেটা ব্যবহার 8.7 GB, যা আপনার প্ল্যানের 15 GB সীমার মধ্যে আছে, তাই ডেটা রিফুয়েল দরকার নেই।  
+- যদি উপরোক্ত সব ধাপের পরও স্পিড “excellent” না হয়, তাহলে সম্ভবত নেটওয়ার্ক কভারেজ বা ক্যারিয়ার‑সাইড সমস্যা হতে পারে। সেই ক্ষেত্রে আমি আপনাকে একটি মানব এজেন্টের কাছে রিডাইরেক্ট করব।  
+
+আপনি কি উপরের ধাপগুলো অনুসরণ করে ফলাফল জানাতে পারবেন? যদি কোনো ধাপে সমস্যা হয়, আমাকে জানান, আমি আরও সাহায্য করব।
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Network Mode Preference: 4g_5g_preferred
+
+[USER] 
+
+[RESULT] Data Saver mode is ON (limits data usage).
+
+[USER] 
+
+[RESULT] VPN is turned OFF.
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] 
+
+[RESULT] Your SIM card is active and working.
+
+[USER] 
+
+[RESULT] Data Roaming is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! After enabling roaming, turning off Data Saver, and confirming the network settings, the speed test shows **275 Mbps – Excellent**. It looks like the issue is resolved. If you need anything else, just let me know!
+
+[THINK/SAY #9] (tok p=8151 c=67) দারুণ! 275 Mbps‑এর “Excellent” স্পিড পেয়ে খুশি হলাম। যদি ভবিষ্যতে আর কোনো সহায়তা প্রয়োজন হয়, আমাকে জানাবেন। শুভ দিন কাটুক!
+
+[USER] ধন্যবাদ! আপনিও শুভ দিন কাটান!
+
+[THINK/SAY #10] (tok p=8218 c=33) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনার দিনটিও শুভ হোক!
+
+[THINK/SAY #11] (tok p=8255 c=33) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=73510 completion=4314 total=77824

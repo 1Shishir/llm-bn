@@ -1,0 +1,86 @@
+======================================================================
+TASK [service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 0.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 118.50418999999965
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, ফোন নম্বর ৫৫৫-১২৩-২০০২। গত কয়েক ঘণ্টা ধরে আমার ফোনে 'No Service' দেখাচ্ছে। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[THINK/SAY #6] (tok p=7122 c=184) দয়া করে আপনার ফোনে **check_network_status()** চালিয়ে ফলাফল আমাকে জানান। এতে আমরা জানতে পারব এয়ারপ্লেন মোড, সিগন্যাল, ডেটা স্ট্যাটাস ইত্যাদি কী আছে।
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Airplane Mode: OFF  
+SIM Card Status: locked_pin  
+Cellular Connection: no_service  
+Cellular Signal: none  
+Cellular Network Type: none  
+Mobile Data Enabled: Yes  
+Data Roaming Enabled: No  
+Wi‑Fi Radio: OFF  
+Wi‑Fi Connected: No
+
+[THINK/SAY #7] (tok p=7240 c=413) আপনার ফোনে SIM কার্ডটি **PIN‑লকড** অবস্থায় আছে, তাই নেটওয়ার্কে সংযোগ স্থাপন হচ্ছে না।  
+এটি সমাধান করতে নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **PIN প্রবেশ করুন**  
+   - ফোনের “সেটিংস” → “মোবাইল নেটওয়ার্ক” → “SIM কার্ড” → “PIN প্রবেশ করুন” এ যান।  
+   - আপনার SIM‑এর PIN (সাধারণত ৪‑৬ অঙ্কের) লিখে “OK” টিপুন।  
+
+2. **PIN ভুল হলে**  
+   - যদি আপনি PIN ভুলে যান, তাহলে “PIN ভুল” অপশন থেকে “PUK প্রবেশ করুন” নির্বাচন করুন।  
+   - PUK কোডটি আপনার SIM কার্ডের সাথে আসা স্টিকার বা আপনার অ্যাকাউন্ট ড্যাশবোর্ডে পাবেন।  
+   - PUK প্রবেশের পর নতুন PIN সেট করতে বলা হবে।  
+
+3. **SIM পুনরায় প্রবেশ**  
+   - PIN সঠিকভাবে প্রবেশ করার পরও যদি “no_service” দেখায়, তাহলে SIM কার্ডটি বের করে আবার ঢোকান।  
+
+4. **সার্ভিস পুনরায় পরীক্ষা**  
+   - SIM লক মুক্ত হওয়ার পর “check_network_status()” চালিয়ে দেখুন সিগন্যাল ও সার্ভিস ঠিক আছে কিনা।  
+
+যদি উপরোক্ত ধাপগুলো অনুসরণ করার পরও সমস্যা থেকে যায়, তাহলে আমাদের টেকনিক্যাল টিমের সাথে যোগাযোগ করতে হবে। সেই ক্ষেত্রে আমি আপনাকে হিউম্যান এজেন্টের কাছে রিডাইরেক্ট করব।  
+
+আপনি কি এখন PIN প্রবেশ করে দেখতে চান?
+
+[USER] অবশ্যই! দয়া করে আপনার SIM‑এর PIN লিখে দিন, আমি আপনাকে কীভাবে তা প্রবেশ করতে হবে তা নির্দেশনা দেব।
+
+[THINK/SAY #8] (tok p=7647 c=112) দুঃখিত, আমি আপনার SIM‑এর PIN জানি না। PIN আপনার ব্যক্তিগত নিরাপত্তা তথ্য, তাই আমি তা শেয়ার করতে পারি না। আপনি আপনার SIM কার্ডের সাথে আসা ডকুমেন্টেশন বা আপনার অ্যাকাউন্ট ড্যাশবোর্ডে PIN দেখতে পারেন। যদি PIN ভুলে যান, তাহলে “PUK প্রবেশ করুন” অপশন ব্যবহার করে নতুন PIN সেট করতে পারেন।
+
+[USER] ধন্যবাদ জানাই আপনার ব্যাখ্যার জন্য। আমি এখনই আমার SIM‑এর PIN খুঁজে বের করার চেষ্টা করব। যদি PIN ভুল হয়ে যায়, তাহলে PUK কোড ব্যবহার করে নতুন PIN সেট করব। এরপর আবার নেটওয়ার্ক স্ট্যাটাস চেক করব। ধন্যবাদ!
+
+[THINK/SAY #9] (tok p=7813 c=74) স্বাগতম! আপনার SIM‑এর PIN বা PUK কোড পেয়ে গেলে, আবার নেটওয়ার্ক স্ট্যাটাস চেক করে দেখুন। যদি কোনো সমস্যা থেকে যায় বা অন্য কোনো প্রশ্ন থাকে, আমাকে জানাতে দ্বিধা করবেন না। শুভ দিন!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=56628 completion=1128 total=57756

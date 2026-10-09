@@ -1,0 +1,161 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings[PERSONA:Hard]  (trial 0)   REWARD=0.0
+TERMINATION: too_many_errors
+DURATION_S: 270.8636872999996
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, ৫৫৫‑১২৩‑২০০২ নম্বরে। গত কয়েক ঘণ্টা ধরে আমার ফোনে “No Service” দেখাচ্ছে। আমি শুধু কল, টেক্সট এবং নাতি-নাতনিদের ছবি তোলার জন্য ফোন ব্যবহার করি, তাই এখন একটু সমস্যায় পড়েছি। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[THINK/SAY #6] (tok p=7155 c=366) হ্যালো জন! “No Service” দেখানোর কারণ নির্ণয় করতে কয়েকটি দ্রুত পরীক্ষা করতে হবে। অনুগ্রহ করে আপনার ফোনে নিচের টুলগুলো চালিয়ে ফলাফল আমাকে জানান:
+
+1. **check_network_status** – আপনার ফোনের নেটওয়ার্ক সংযোগের অবস্থা দেখাবে (এয়ারপ্লেন মোড, সিগন্যাল, ডেটা ইত্যাদি)।
+2. **check_sim_status** – SIM কার্ডের অবস্থা (সক্রিয়, মিসিং, লকড ইত্যাদি)।
+3. **check_apn_settings** – APN সেটিংস সঠিক আছে কিনা তা নিশ্চিত করবে।
+
+এই তিনটি টুলের ফলাফল পেলে আমরা পরবর্তী পদক্ষেপ নির্ধারণ করতে পারব। ধন্যবাদ!
+
+[USER] I’m happy to help, but I can only run one of those checks at a time. Which one would you like me to start with first?
+
+[THINK/SAY #7] (tok p=7363 c=71) দয়া করে প্রথমে **check_network_status** চালিয়ে ফলাফল আমাকে জানান। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like your phone is currently in Airplane Mode, which is why you’re seeing “No Service.” The SIM is active, but the cellular connection is off and there’s no signal. Would you like me to turn Airplane Mode off for you?
+
+[ACT #8] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #9] (tok p=7501 c=300) দুঃখিত, আমি সরাসরি আপনার ফোনের এয়ারপ্লেন মোড বন্ধ করতে পারি না। অনুগ্রহ করে আপনার ফোনে নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **সেটিংস** অ্যাপ খুলুন।  
+2. **ওয়্যারলেস & নেটওয়ার্ক** বা **কানেকশনস**‑এ যান।  
+3. **এয়ারপ্লেন মোড** টগলটি খুঁজে বের করে **বন্ধ** করুন (সাধারণত সবুজ বা স্লাইডার বন্ধ অবস্থায় থাকে)।  
+
+এয়ারপ্লেন মোড বন্ধ করার পর আপনার ফোন স্বয়ংক্রিয়ভাবে সিগন্যাল খুঁজে নেবে এবং “No Service” মেসেজটি অদৃশ্য হয়ে যাবে। যদি কয়েক মিনিট পরেও সিগন্যাল না আসে, আমাকে জানান, আমরা আরও পরীক্ষা করব।
+
+[USER] ধন্যবাদ! আমি সেটিংস খুলে এয়ারপ্লেন মোড বন্ধ করে দেখি। একটু সময় লাগতে পারে, কিন্তু আমি চেষ্টা করছি। যদি কয়েক মিনিট পরেও সিগন্যাল না আসে, তাহলে আমাকে জানাবেন, আর আমরা আরেকটা ধাপ চেষ্টা করব।
+
+[THINK/SAY #10] (tok p=7764 c=107) দারুণ! এয়ারপ্লেন মোড বন্ধ করার পর কয়েক মিনিট অপেক্ষা করুন যাতে ফোনটি সিগন্যাল খুঁজে পেতে পারে। যদি ৫–১০ মিনিটের মধ্যে সিগন্যাল না আসে, আমাকে জানান—আমরা এরপর SIM পুনরায় বসানো বা APN সেটিংস রিসেট করার মতো পরবর্তী ধাপগুলো চেষ্টা করব। ধন্যবাদ!
+
+[USER] ঠিক আছে, এয়ারপ্লেন মোড বন্ধ করার পর কয়েক মিনিট অপেক্ষা করি। কয়েক মিনিট পরে আপনার ফোনের স্ট্যাটাস বার চেক করে দেখুন সিগন্যাল এসেছে কিনা। যদি ৫–১০ মিনিটের মধ্যে এখনও “No Service” দেখায়, আমাকে জানান—তাহলে আমরা SIM পুনরায় বসানো বা APN সেটিংস রিসেট করার মতো পরবর্তী ধাপগুলো চেষ্টা করব। ধন্যবাদ!
+
+[ACT #11] check_status_bar({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[ACT #12] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #13] check_apn_settings({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[THINK/SAY #14] (tok p=8112 c=231) দুঃখিত, আমি সরাসরি আপনার ফোনের স্ট্যাটাস বার দেখতে পারি না। অনুগ্রহ করে আপনার ফোনে স্ক্রিনের উপরের দিকে থাকা স্ট্যাটাস বারটি দেখুন এবং আমাকে জানান:
+
+- সিগন্যাল আইকন (📶) আছে কি?  
+- সিগন্যালের স্তর কত (১‑৪ বার)?  
+- “No Service” বা “No Signal” দেখাচ্ছে কি?
+
+এই তথ্যগুলো দিলে আমি পরবর্তী পদক্ষেপ নির্ধারণ করতে পারব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] দেখা যাচ্ছে স্ট্যাটাস বারে এখনো ✈️ এয়ারপ্লেন মোড চালু আছে, সিগন্যালের (📶) কোনো আইকন বা বার নেই, এবং “No Service” বা “No Signal” দেখাচ্ছে না—কারণ এয়ারপ্লেন মোডের কারণে পুরোপুরি সিগন্যাল বন্ধ আছে। আপনি কি এয়ারপ্লেন মোড বন্ধ করে আবার পরীক্ষা করতে চান, নাকি অন্য কোনো পদক্ষেপ চেষ্টা করতে চান?
+
+[THINK/SAY #15] (tok p=8342 c=309) দয়া করে আপনার ফোনে **এয়ারপ্লেন মোড** ম্যানুয়ালি বন্ধ করুন:
+
+1. স্ক্রিনের উপরের দিকে থাকা **সেটিংস** আইকন ট্যাপ করুন।  
+2. **ওয়্যারলেস & নেটওয়ার্ক** (বা **কানেকশনস**)‑এ যান।  
+3. **এয়ারপ্লেন মোড** টগলটি খুঁজে বের করে **বন্ধ** করুন (সাধারণত সবুজ বা স্লাইডার বন্ধ অবস্থায় থাকে)।  
+
+এয়ারপ্লেন মোড বন্ধ করার পর কয়েক মিনিট অপেক্ষা করুন এবং স্ট্যাটাস বারটি আবার চেক করুন। যদি সিগন্যাল (📶) দেখা যায় এবং “No Service” মেসেজ অদৃশ্য হয়, তাহলে সমস্যা সমাধান হয়েছে।  
+
+যদি ৫–১০ মিনিটের মধ্যে সিগন্যাল না আসে, আমাকে জানান—আমরা এরপর SIM পুনরায় বসানো বা APN সেটিংস রিসেট করার মতো পরবর্তী ধাপগুলো চেষ্টা করব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] এয়ারপ্লেন মোড বন্ধ করার পরেও স্ট্যাটাস বারে এখনো “No Signal” দেখাচ্ছে এবং ডেটা নিষ্ক্রিয় আছে। এখন কীভাবে এগোতে হবে?
+
+[ACT #16] check_sim_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #17] check_apn_settings({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[ACT #18] check_sim_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #19] check_apn_settings({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[THINK/SAY #20] (tok p=8840 c=420) দয়া করে আপনার ফোনে নিচের দুটি পরীক্ষা চালিয়ে ফলাফল আমাকে জানান:
+
+1. **SIM স্ট্যাটাস চেক**  
+   - **কীভাবে করবেন:**  
+     1. **সেটিংস** অ্যাপ খুলুন।  
+     2. **ওয়্যারলেস & নেটওয়ার্ক** (বা **কানেকশনস**)‑এ যান।  
+     3. **SIM কার্ড** বা **SIM স্ট্যাটাস**‑এ ট্যাপ করুন।  
+     4. স্ক্রিনে দেখানো স্ট্যাটাস (যেমন “Active”, “Missing”, “Locked”) লিখে দিন।  
+
+2. **APN সেটিংস চেক**  
+   - **কীভাবে করবেন:**  
+     1. **সেটিংস** অ্যাপ খুলুন।  
+     2. **ওয়্যারলেস & নেটওয়ার্ক**‑এ যান।  
+     3. **মোবাইল নেটওয়ার্ক** বা **APN**‑এ ট্যাপ করুন।  
+     4. বর্তমান APN নাম, APN টাইপ, MMSC URL ইত্যাদি লিখে দিন।  
+
+এই তথ্যগুলো পেলে আমরা নির্ণয় করতে পারব যে SIM সঠিকভাবে বসানো আছে কিনা বা APN সেটিংস ঠিক আছে কিনা। যদি SIM “Missing” বা “Locked” দেখায়, তাহলে SIM পুনরায় বসানো বা PIN/PUK কোড প্রবেশের প্রয়োজন হতে পারে। যদি APN সেটিংস ভুল থাকে, আমরা সেটি রিসেট বা সঠিক মানে সেট করতে পারি।  
+
+অনুগ্রহ করে উপরের ধাপগুলো অনুসরণ করে ফলাফল আমাকে জানান। ধন্যবাদ!
+
+[USER] I can run those checks, but I can only do one tool call at a time. Which one would you like me to check first—your SIM status or the APN settings?
+
+[ACT #21] check_sim_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #22] check_apn_settings({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+----------------------------------------------------------------------
+TOKENS: prompt=166852 completion=2803 total=169655

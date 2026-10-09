@@ -1,0 +1,193 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 960.838629599999
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমার ফোন গত কয়েক ঘণ্টা ধরে “No Service” দেখাচ্ছে। আমার নাম জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #3] (tok p=6644 c=222) হ্যালো জন! “No Service” সমস্যাটি সমাধান করতে আমি জানতে চাই আপনি কোন লাইনের নম্বর ব্যবহার করছেন। আপনার অ্যাকাউন্টে তিনটি লাইন আছে (L1001, L1002, L1003)। দয়া করে আমাকে জানান কোন লাইনের নম্বরটি আপনি ব্যবহার করছেন?
+
+[USER] আমি L1001 লাইনটি ব্যবহার করছি।
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[THINK/SAY #5] (tok p=6885 c=123) দয়া করে আপনার ফোনে **check_network_status** টুলটি চালিয়ে আমাকে ফলাফলটি জানান। এতে আমরা জানতে পারব এয়ারপ্লেন মোড, সিগন্যাল, নেটওয়ার্ক টাইপ ইত্যাদি কী অবস্থায় আছে।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: missing
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Here’s what the network status shows on my phone:
+
+- **Airplane Mode:** ON  
+- **SIM Card Status:** missing  
+- **Cellular Connection:** no_service  
+- **Cellular Signal:** none  
+- **Cellular Network Type:** none  
+- **Mobile Data Enabled:** Yes  
+- **Data Roaming Enabled:** No  
+- **Wi‑Fi Radio:** OFF  
+- **Wi‑Fi Connected:** No  
+
+It looks like the SIM is missing and the phone is in airplane mode. What should I do next?
+
+[ACT #6] reseat_sim_card({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] Error: Tool 'reseat_sim_card' not found.
+
+[THINK/SAY #7] (tok p=7114 c=4957) দুঃখিত, আমি সরাসরি আপনার ফোনে SIM পুনরায় বসানোর কাজ করতে পারি না, তবে আমি আপনাকে ধাপে ধাপে নির্দেশনা দিতে পারি:
+
+1. **ফোনটি বন্ধ করুন** – এটি নিরাপদে SIM কার্ড বের করতে সাহায্য করবে।  
+2. **SIM ট্রে খুলুন** – আপনার ফোনের মডেল অনুযায়ী ট্রে খুলতে একটি ছোট পিন বা SIM‑রিমুভাল টুল ব্যবহার করুন।  
+3. **SIM কার্ডটি বের করুন** – নিশ্চিত করুন যে কার্ডটি সঠিকভাবে বের হয়েছে।  
+4. **SIM কার্ডটি পুনরায় বসান** – কার্ডটি সঠিকভাবে ট্রেতে বসান (সাধারণত একটি ত্রিভুজ চিহ্ন থাকে)।  
+5. **ফোনটি চালু করুন** – ফোনটি চালু হলে স্ক্রিনে “No Service” থাকলে আবার চেক করুন।  
+
+এর পরে, **Airplane Mode** বন্ধ করুন:
+
+- **Airplane Mode** → **OFF** (সাধারণত সেটিংস → নেটওয়ার্ক → Airplane Mode)।
+
+যদি এই ধাপগুলো অনুসরণ করার পরও “No Service” দেখা যায়, তাহলে আমাকে জানান, আমি আরও সহায়তা করব।
+
+[USER] ধন্যবাদ নির্দেশনার জন্য! আমি এখনই ফোনটি বন্ধ করে SIM ট্রে খুলে SIM কার্ডটি বের করে পুনরায় বসাবো, তারপর ফোনটি চালু করবো। এরপর Airplane Mode বন্ধ করবো।  
+
+আপনি কি চান আমি এখনই status bar চেক করি, নাকি আপনি আমাকে পরবর্তী ধাপের জন্য অপেক্ষা করতে বলছেন?
+
+[THINK/SAY #8] (tok p=7472 c=104) দয়া করে এগুলো করার পর **status bar** চেক করুন (যেমন `check_status_bar()` চালিয়ে দেখুন)। আমাকে ফলাফলটি জানান, তাহলে আমরা পরবর্তী ধাপ নির্ধারণ করতে পারি।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] Status bar shows:
+
+- ✈️ Airplane Mode **ON**  
+- 🔋 Battery at **80%**  
+
+It looks like Airplane Mode is still enabled. Shall I turn it off for you?
+
+[THINK/SAY #9] (tok p=7571 c=100) দয়া করে Airplane Mode বন্ধ করুন।  
+- **সেটিংস → নেটওয়ার্ক → Airplane Mode** এ যান এবং সুইচটি **OFF** করুন।  
+
+Airplane Mode বন্ধ করার পর আবার status bar চেক করে আমাকে জানান, যাতে আমরা নিশ্চিত হতে পারি সিগন্যাল ফিরে এসেছে কিনা।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] Airplane Mode এখন OFF, কিন্তু status bar এখনও দেখাচ্ছে:
+
+- 📵 No Signal  
+- 📵 Data Disabled  
+- 🔋 80%  
+
+সিগন্যাল এখনো আসেনি। আপনি কি আর কোনো পদক্ষেপ সুপারিশ করতে চান?
+
+[ACT #10] check_sim_status({"line_id": "L1001"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[THINK/SAY #11] (tok p=7751 c=283) দয়া করে আপনার ফোনে **check_sim_status** টুলটি চালিয়ে আমাকে ফলাফলটি জানান। এতে আমরা নিশ্চিত হতে পারব SIM কার্ডটি সঠিকভাবে সনাক্ত হচ্ছে কিনা। যদি SIM “Active” দেখায়, তাহলে আমরা ডেটা চালু করার দিকে এগোবো।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] `check_sim_status` বলছে ফোনে **কোনো SIM কার্ড নেই**।  
+
+এটি মানে SIM এখনও সঠিকভাবে বসানো হয়নি বা ফোনে সনাক্ত হচ্ছে না। আপনি কি আমাকে আবার SIM পুনরায় বসানোর নির্দেশনা দিতে চান, নাকি অন্য কোনো পদক্ষেপ নিতে হবে?
+
+[THINK/SAY #12] (tok p=7889 c=421) SIM সঠিকভাবে বসানো না থাকলে ফোনে “No SIM” দেখায়।  
+দয়া করে নিচের ধাপগুলো অনুসরণ করে SIM পুনরায় বসান:
+
+1. **ফোনটি বন্ধ করুন** – নিরাপদে SIM বের করতে।  
+2. **SIM ট্রে খুলুন**  
+   - আপনার ফোনের মডেল অনুযায়ী ট্রে খুলতে একটি ছোট পিন বা SIM‑রিমুভাল টুল ব্যবহার করুন।  
+3. **SIM কার্ডটি বের করুন** – নিশ্চিত করুন কার্ডটি সম্পূর্ণভাবে বের হয়েছে।  
+4. **SIM কার্ডটি পুনরায় বসান**  
+   - কার্ডটি ট্রেতে সঠিকভাবে বসান (সাধারণত একটি ত্রিভুজ চিহ্ন থাকে)।  
+   - কার্ডটি সঠিকভাবে বসানো হয়েছে কিনা তা নিশ্চিত করতে হালকা চাপ দিন।  
+5. **ফোনটি চালু করুন** – ফোনটি চালু হলে স্ক্রিনে “No Service” থাকলে আবার চেক করুন।  
+
+**মনে রাখবেন**  
+- SIM কার্ডটি সঠিকভাবে বসানো না থাকলে ফোনে “No SIM” দেখায়।  
+- SIM কার্ডটি যদি সঠিকভাবে বসানো হয়, তাহলে status bar‑এ “📶 1‑4 bars” বা “📶 5G/4G” দেখা যাবে।  
+
+SIM পুনরায় বসানোর পর আবার **check_sim_status** চালিয়ে আমাকে ফলাফলটি জানান। যদি SIM এখনো সনাক্ত না হয়, তাহলে SIM কার্ডটি ক্ষতিগ্রস্ত হতে পারে বা ফোনের SIM স্লটের সাথে সামঞ্জস্যপূর্ণ নয়; সেই ক্ষেত্রে আমরা আপনাকে একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে পারি।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] দুঃখিত, SIM পুনরায় বসানোর পরেও ফোনে এখনও **“No SIM”** দেখাচ্ছে। `check_sim_status` ফলাফল আবারও “No SIM card detected in the phone” দেখাচ্ছে, এবং status bar এখনও “📵 No Signal | 📵 Data Disabled | 🔋 80%” দেখাচ্ছে।  
+
+এটি মানে SIM হয়তো সঠিকভাবে বসানো হয়নি, অথবা SIM কার্ড বা স্লটের মধ্যে কোনো সমস্যা আছে। আপনি কি আবার SIM পুনরায় বসানোর চেষ্টা করতে চান, নাকি একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে চান?
+
+[THINK/SAY #13] (tok p=8396 c=128) SIM সঠিকভাবে বসানো না থাকলে বা SIM কার্ড ক্ষতিগ্রস্ত হলে “No SIM” দেখা যায়।  
+আপনি কি আবার SIM পুনরায় বসানোর চেষ্টা করতে চান, নাকি একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে চান?
+
+[USER] আসুন আবার SIM পুনরায় বসানোর চেষ্টা করি। আমি ফোনটি বন্ধ করে ট্রে খুলে SIM কার্ডটি বের করে সঠিকভাবে বসিয়ে আবার চালু করবো। এরপর আবার `check_sim_status` চালিয়ে ফলাফল জানাবো।
+
+[THINK/SAY #14] (tok p=8516 c=297) দয়া করে নিচের ধাপগুলো আবার অনুসরণ করুন:
+
+1. **ফোনটি বন্ধ করুন** – নিরাপদে SIM বের করতে।  
+2. **SIM ট্রে খুলুন**  
+   - আপনার ফোনের মডেল অনুযায়ী ট্রে খুলতে একটি ছোট পিন বা SIM‑রিমুভাল টুল ব্যবহার করুন।  
+3. **SIM কার্ডটি বের করুন** – নিশ্চিত করুন কার্ডটি সম্পূর্ণভাবে বের হয়েছে।  
+4. **SIM কার্ডটি পুনরায় বসান**  
+   - কার্ডটি ট্রেতে সঠিকভাবে বসান (সাধারণত একটি ত্রিভুজ চিহ্ন থাকে)।  
+   - কার্ডটি সঠিকভাবে বসানো হয়েছে কিনা তা নিশ্চিত করতে হালকা চাপ দিন।  
+5. **ফোনটি চালু করুন** – ফোনটি চালু হলে স্ক্রিনে “No Service” থাকলে আবার চেক করুন।  
+
+SIM পুনরায় বসানোর পর **check_sim_status** চালিয়ে আমাকে ফলাফলটি জানান। যদি SIM এখনো সনাক্ত না হয়, তাহলে SIM কার্ডটি ক্ষতিগ্রস্ত হতে পারে বা ফোনের SIM স্লটের সাথে সামঞ্জস্যপূর্ণ নয়; সেই ক্ষেত্রে আমরা আপনাকে একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে পারি।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] দুঃখিত, আবারও SIM সঠিকভাবে বসানো সত্ত্বেও ফোনে “No SIM” দেখাচ্ছে। `check_sim_status` ফলাফল এখনো “No SIM card detected in the phone” এবং status bar এখনও “📵 No Signal | 📵 Data Disabled | 🔋 80%” দেখাচ্ছে।  
+
+এটা মনে হচ্ছে SIM কার্ড বা স্লটের মধ্যে কোনো সমস্যা আছে। আপনি কি একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে চান, নাকি অন্য কোনো পদক্ষেপ চেষ্টা করতে চান?
+
+[THINK/SAY #15] (tok p=8909 c=245) দুঃখিত, SIM সঠিকভাবে বসানো সত্ত্বেও “No SIM” দেখাচ্ছে।  
+এটি সম্ভবত SIM কার্ড বা ফোনের SIM স্লটের মধ্যে কোনো হার্ডওয়্যার সমস্যা।  
+
+আপনি কি একটি নতুন SIM কার্ডের জন্য অনুরোধ করতে চান?  
+অথবা আপনি কি চান আমি আপনাকে অন্য কোনো পদক্ষেপে সহায়তা করি (যেমন, আপনার অ্যাকাউন্টে SIM স্লটের অবস্থা যাচাই করা)?
+
+[USER] হ্যাঁ, অনুগ্রহ করে একটি নতুন SIM কার্ডের জন্য অনুরোধ করুন। এছাড়াও, আমার অ্যাকাউন্টে SIM স্লটের অবস্থা যাচাই করলে ভালো হবে—যদি স্লটটি ক্ষতিগ্রস্ত হয় তবে সেটিও জানালে সহায়ক হবে। ধন্যবাদ!
+
+[ACT #16] transfer_to_human_agents({"summary": "User John Smith is unable to get SIM detected on line L1001. SIM card not recognized despite proper insertion. User requests a new SIM card and wants to know if SIM slot is damaged."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #17] (tok p=9170 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=123310 completion=9072 total=132382

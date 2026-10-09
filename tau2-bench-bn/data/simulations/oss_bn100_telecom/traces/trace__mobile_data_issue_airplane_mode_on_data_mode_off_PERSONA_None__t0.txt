@@ -1,0 +1,208 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|data_mode_off[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 111.36166219999723
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ (ফোন নম্বর ৫৫৫‑১২৩‑২০০২)। আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না—কখনও বন্ধ হয়ে যায়, কখনও খুব ধীর। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পাই। আমার ওয়াই‑ফাইতে অ্যাক্সেস নেই, তাই কেবল মোবাইল ডেটা ব্যবহার করতে হবে। ধন্যবাদ!
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #3] (tok p=6693 c=163) হ্যালো জন! আপনার মোবাইল ডেটা সমস্যাটি সমাধান করতে, প্রথমে জানতে হবে কোন লাইনের (ফোন নম্বর) জন্য আপনি “excellent” ইন্টারনেট স্পিড চান। আপনার অ্যাকাউন্টে তিনটি লাইন আছে:
+
+- 555‑123‑2002 (L1001)  
+- 555‑123‑2003 (L1002)  
+- 555‑123‑2004 (L1003)
+
+দয়া করে জানান, কোন লাইনের জন্য আপনি ডেটা গতি উন্নত করতে চান?
+
+[USER] I’d like to improve the data speed on my line 555‑123‑2002 (L1001).
+
+[ACT #4] get_data_usage({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "data_used_gb": "3.2", "data_limit_gb": "5.0", "data_refueling_gb": "0.0", "cycle_end_date": "2025-02-28"}
+
+[ACT #5] check_network_status({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #6] (tok p=6993 c=456) জন, আপনার লাইন (555‑123‑2002 / L1001) বর্তমানে ৩.২ GB ডেটা ব্যবহার করছে, যা ৫ GB সীমার মধ্যে আছে, তাই ডেটা সীমা পৌঁছায়নি। তবে আপনি “excellent” গতি পাচ্ছেন না, তাই সম্ভবত নেটওয়ার্ক সেটিংস বা রোমিং সমস্যার কারণে।  
+
+দয়া করে আপনার ফোনে নিচের ডায়াগনস্টিক টুলটি চালান এবং ফলাফল আমাকে জানান:
+
+**`check_network_status()`**  
+(এই টুলটি আপনার ফোনে নেটওয়ার্ক সংযোগ, সিগন্যাল শক্তি, মোবাইল ডেটা স্ট্যাটাস, রোমিং স্ট্যাটাস ইত্যাদি দেখায়।)
+
+ফলাফলটি এভাবে দেখতে হবে (উদাহরণ):
+
+```
+{
+  "airplane_mode": "OFF",
+  "signal_strength": "3 bars",
+  "network_type": "4G",
+  "mobile_data_enabled": true,
+  "data_roaming_enabled": false,
+  "roaming_status": "Not roaming"
+}
+```
+
+এই তথ্যটি শেয়ার করলে আমি আপনাকে পরবর্তী পদক্ষেপে গাইড করতে পারব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Here’s what the network status shows:
+
+```
+Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: No
+Wi‑Fi Radio: OFF
+Wi‑Fi Connected: No
+```
+
+Let me know what to do next.
+
+[ACT #7] toggle_airplane_mode({"customer_id": "C1001", "line_id": "L1001", "state": "OFF"})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #8] (tok p=7401 c=602) জন, আপনার ফোনে Airplane Mode চালু আছে বলে দেখা যাচ্ছে, তাই সেলুলার নেটওয়ার্কে সংযোগ হচ্ছে না। অনুগ্রহ করে নিচের ধাপগুলো অনুসরণ করে Airplane Mode বন্ধ করুন:
+
+1. **সেটিংস খুলুন**  
+   আপনার ফোনের হোম স্ক্রিনে *Settings* (সেটিংস) আইকন ট্যাপ করুন।
+
+2. **Airplane Mode খুঁজে বের করুন**  
+   *Wireless & networks* বা *Connections*‑এর মধ্যে *Airplane Mode* অপশনটি দেখুন।  
+   (কিছু ফোনে এটি সরাসরি হোম স্ক্রিনের দ্রুত সেটিংস প্যানেলে থাকে।)
+
+3. **Airplane Mode বন্ধ করুন**  
+   সুইচটি ট্যাপ করে *OFF* অবস্থায় আনুন।  
+   আপনি যখন এটি বন্ধ করবেন, আপনার ফোন স্বয়ংক্রিয়ভাবে সেলুলার নেটওয়ার্কে পুনরায় সংযোগ স্থাপন করবে।
+
+4. **নেটওয়ার্ক স্ট্যাটাস পুনরায় পরীক্ষা করুন**  
+   Airplane Mode বন্ধ করার পর, আপনার ফোনে **`check_network_status()`** টুলটি চালিয়ে ফলাফল আমাকে জানান।  
+   উদাহরণস্বরূপ, আপনি দেখতে পাবেন:
+
+   ```
+   Airplane Mode: OFF
+   Cellular Signal: 3 bars
+   Network Type: 4G
+   Mobile Data Enabled: Yes
+   ```
+
+Airplane Mode বন্ধ করার পর যদি এখনও “excellent” গতি না পান, তাহলে আমরা আরও কিছু সেটিংস পরীক্ষা করব (যেমন নেটওয়ার্ক মোড, ডেটা রোমিং ইত্যাদি)। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: No
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Airplane Mode is now OFF.  
+The network status shows I’m connected to 5G with an excellent signal, but mobile data is still disabled. Could you please enable mobile data for me?
+
+[ACT #9] toggle_data({"customer_id": "C1001", "line_id": "L1001", "state": "ON"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[ACT #10] toggle_data({"customer_id": "C1001", "line_id": "L1001", "state": "ON"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[ACT #11] toggle_data({"customer_id": "C1001", "line_id": "L1001", "state": "ON"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[THINK/SAY #12] (tok p=7970 c=1382) দুঃখিত, টুলটি চালাতে কিছু সমস্যা হচ্ছে। আমি আপনাকে ম্যানুয়ালি নির্দেশনা দিতে পারি যাতে আপনি নিজে মোবাইল ডেটা চালু করতে পারেন। অনুগ্রহ করে নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **সেটিংস খুলুন**  
+   হোম স্ক্রিনে *Settings* (সেটিংস) আইকন ট্যাপ করুন।
+
+2. **নেটওয়ার্ক ও ইন্টারনেট**  
+   *Wireless & networks* বা *Connections*‑এর মধ্যে *Mobile network* বা *Cellular network*‑এ ট্যাপ করুন।
+
+3. **মোবাইল ডেটা চালু করুন**  
+   *Mobile data* বা *Data usage*‑এর পাশে থাকা সুইচটি ট্যাপ করে *ON* অবস্থায় আনুন।  
+   (কিছু ফোনে এটি *Data* বা *Cellular data* নামে থাকতে পারে।)
+
+4. **নেটওয়ার্ক স্ট্যাটাস পুনরায় পরীক্ষা করুন**  
+   মোবাইল ডেটা চালু করার পর, আপনার ফোনে **`check_network_status()`** টুলটি চালিয়ে ফলাফল আমাকে জানান।  
+   উদাহরণস্বরূপ, আপনি দেখতে পাবেন:
+
+   ```
+   Airplane Mode: OFF
+   Cellular Signal: 5 bars
+   Network Type: 5G
+   Mobile Data Enabled: Yes
+   ```
+
+যদি এই ধাপগুলো অনুসরণ করার পরও ডেটা চালু না হয় বা গতি এখনও ধীর থাকে, আমাকে জানান, আমরা আরও সেটিংস (যেমন নেটওয়ার্ক মোড, ডেটা রোমিং ইত্যাদি) পরীক্ষা করব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Great! Mobile data is now ON and I’m connected to 5G with an excellent signal. However, I still haven’t seen an “excellent” internet speed when I try to browse or stream. Could you help me check the actual speed? I’d like to confirm it’s truly excellent.
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] The speed test shows 275 Mbps, which is definitely “excellent.” I’m satisfied that the data speed is now great. Thank you for your help!
+
+[THINK/SAY #13] (tok p=8377 c=65) দারুণ খবর! 275 Mbps গতি সত্যিই “excellent”। আপনার ডেটা সংযোগ এখন ঠিকঠাক কাজ করছে জেনে আমি আনন্দিত। যদি ভবিষ্যতে কোনো প্রশ্ন বা সহায়তার প্রয়োজন হয়, নির্দ্বিধায় জানান। শুভ দিন কাটুক!
+
+[USER] Thank you! Have a great day!
+
+[THINK/SAY #14] (tok p=8456 c=36) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] You're welcome! Take care!
+
+[THINK/SAY #15] (tok p=8487 c=30) ধন্যবাদ! আপনিও ভালো থাকুন!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=105548 completion=3569 total=109117

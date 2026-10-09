@@ -1,0 +1,204 @@
+======================================================================
+TASK [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 208.78194989999974
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমি জন স্মিথ, ফোন নম্বর ৫৫৫‑১২৩‑২০০২। গত কয়েক ঘণ্টা ধরে আমার ফোনে “No Service” দেখাচ্ছে এবং আমি কোনো কল বা ডেটা ব্যবহার করতে পারছি না। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003", "B1234321"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Suspended", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": "2025-02-25"}
+
+[ACT #5] get_bills_for_customer({"customer_id": "C1001", "limit": 5})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #6] (tok p=7758 c=504) হ্যালো জন! আপনার ফোনে “No Service” দেখানোর কারণটি সম্ভবত আপনার 555‑123‑2002 নম্বরের লাইনটি বর্তমানে স্থগিত (Suspended) আছে। লাইনটি স্থগিত হওয়ার কারণ হলো একটি বকেয়া বিল (B1234321) রয়েছে, যা এখনও পরিশোধ হয়নি।  
+
+আপনি কি এখনই সেই বকেয়া বিলটি পরিশোধ করতে চান? যদি পরিশোধ করেন, আমরা লাইনটি পুনরায় সক্রিয় (Resume) করতে পারি এবং আপনার সেবা পুনরুদ্ধার হবে।  
+
+দয়া করে আমাকে জানান আপনি কীভাবে এগোতে চান:  
+1. **বিলটি এখনই পরিশোধ করতে চান** – আমি আপনার জন্য একটি পেমেন্ট রিকোয়েস্ট পাঠাব।  
+2. **পেমেন্টের আগে আরও তথ্য চান** – আমি বিলের বিস্তারিত জানাতে পারি।  
+3. **অন্য কোনো প্রশ্ন আছে** – আমাকে জানান।
+
+[USER] হ্যাঁ, অনুগ্রহ করে এখনই বিলটি পরিশোধ করুন। ধন্যবাদ!
+
+[ACT #7] send_payment_request({"bill_id": "B1234321", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1234321
+
+[THINK/SAY #8] (tok p=8046 c=132) আপনার পেমেন্ট রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে। এখন আপনার বিল (B1234321) “Awaiting Payment” অবস্থায় রয়েছে।  
+
+দয়া করে আপনার পেমেন্ট পদ্ধতি ব্যবহার করে পেমেন্ট সম্পন্ন করুন। পেমেন্ট সম্পন্ন হলে, লাইনটি স্বয়ংক্রিয়ভাবে পুনরায় সক্রিয় হবে এবং আপনি আবার কল ও ডেটা ব্যবহার করতে পারবেন।  
+
+যদি পেমেন্টের পরেও সেবা না আসে, আমাকে জানান, আমি লাইনটি ম্যানুয়ালি পুনরায় সক্রিয় করতে পারি। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Payment of 65.0 USD has been made for bill B1234321.
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] ধন্যবাদ! আমি পেমেন্ট সম্পন্ন করেছি, কিন্তু এখনো স্ক্রিনের স্ট্যাটাস বার দেখাচ্ছে “No Signal” (📵 No Signal | 📵 Data Disabled | 🔋 80%)। আপনি কি লাইনটি ম্যানুয়ালি পুনরায় সক্রিয় করতে পারবেন?
+
+[ACT #9] resume_line({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"message": "Line resumed successfully", "line": {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}}
+
+[THINK/SAY #10] (tok p=8426 c=149) লাইনটি সফলভাবে পুনরায় সক্রিয় করা হয়েছে! এখন আপনার ফোনে সিগন্যাল ফিরে আসা উচিত।  
+
+দয়া করে আপনার ডিভাইসটি রিবুট করুন (অথবা শুধু কয়েক সেকেন্ড অপেক্ষা করুন) যাতে নেটওয়ার্ক সেটিংস আপডেট হয়। রিবুটের পর স্ট্যাটাস বারটি দেখাবে:
+
+- 📶 সিগন্যাল (যেমন 3‑বার বা 4‑বার)
+- 📱 Data Enabled
+- 🔋 ব্যাটারি লেভেল
+
+যদি এখনও “No Signal” দেখায়, আমাকে জানান, আমরা আরও টেকনিক্যাল চেক করব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] দুঃখিত, রিবুটের পরেও স্ট্যাটাস বার এখনও “No Signal” দেখাচ্ছে (📵 No Signal | 📵 Data Disabled | 🔋 80%)। আমি একটু হতাশ, কারণ লাইনটি পুনরায় সক্রিয় হওয়া উচিত ছিল। পরবর্তী কী করা উচিত?
+
+[THINK/SAY #11] (tok p=8648 c=474) দুঃখিত যে সমস্যা এখনও সমাধান হয়নি। লাইনটি সক্রিয় হলেও “No Signal” দেখালে সাধারণত SIM‑এর সাথে কোনো সমস্যা বা নেটওয়ার্ক সেটিংসের ত্রুটি থাকে। নিচের কয়েকটি ধাপ অনুসরণ করে সমস্যাটি নির্ণয় করি:
+
+1. **SIM কার্ডের অবস্থা পরীক্ষা করুন**  
+   আপনার ফোনে **SIM স্ট্যাটাস** চেক করুন।  
+   - যদি “Missing” বা “Locked” দেখায়, তাহলে SIM‑টি পুনরায় বসিয়ে দিন বা PIN/PUK কোড প্রবেশ করান।  
+   - যদি “Active” দেখায়, তাহলে পরবর্তী ধাপে যান।
+
+2. **নেটওয়ার্ক সংযোগ পরীক্ষা করুন**  
+   আপনার ফোনে **Network Status** চেক করুন (Airplane Mode, Signal Strength, Network Type, Mobile Data status, Roaming status)।  
+   - Airplane Mode OFF আছে কি?  
+   - Signal Strength 1‑4 বার আছে কি?  
+   - Mobile Data ON আছে কি?  
+   - Roaming ON আছে কি (যদি আপনি ভ্রমণ করছেন)?
+
+3. **APN সেটিংস রিসেট করুন**  
+   যদি নেটওয়ার্ক সংযোগ ঠিক থাকে কিন্তু এখনও সিগন্যাল না আসে, তাহলে APN সেটিংস রিসেট করুন এবং ফোন রিবুট করুন।  
+
+দয়া করে আপনার ফোনে নিচের টুলগুলো চালিয়ে ফলাফল আমাকে জানান:
+
+- `check_sim_status()`  
+- `check_network_status()`  
+
+এরপর আমি আপনাকে পরবর্তী পদক্ষেপ জানাব।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: missing
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] SIM status: **Missing**  
+Network status:  
+- Airplane Mode: OFF  
+- SIM Card: missing  
+- Cellular Connection: no service  
+- Cellular Signal: none  
+- Cellular Network Type: none  
+- Mobile Data: enabled  
+- Data Roaming: disabled  
+- Wi‑Fi: OFF (not connected)  
+
+It looks like the SIM card isn’t inserted. What would you like me to do next?
+
+[ACT #12] reseat_sim_card({})
+
+[RESULT] Error: Tool 'reseat_sim_card' not found.
+
+[ACT #13] reseat_sim_card({})
+
+[RESULT] Error: Tool 'reseat_sim_card' not found.
+
+[THINK/SAY #14] (tok p=9161 c=1086) দুঃখিত, মনে হচ্ছে SIM‑কার্ডটি সঠিকভাবে বসানো হয়নি। অনুগ্রহ করে আপনার ফোনের SIM‑কার্ড স্লট খুলে SIM‑কার্ডটি বের করে আবার সঠিকভাবে বসিয়ে দিন।  
+
+SIM‑কার্ডটি সঠিকভাবে বসানোর পর, দয়া করে আবার **SIM স্ট্যাটাস** চেক করুন (`check_sim_status()`) এবং আমাকে ফলাফল জানান। এরপর আমরা নিশ্চিত করব যে সিগন্যাল ফিরে এসেছে কিনা।
+
+[USER] ঠিক আছে, আমি এখন SIM‑কার্ডটি বের করে আবার সঠিকভাবে বসিয়ে দিচ্ছি। এক মুহূর্ত, দয়া করে আমাকে SIM স্ট্যাটাস চেক করতে দিন।
+
+[THINK/SAY #15] (tok p=9317 c=67) ঠিক আছে, অনুগ্রহ করে SIM‑কার্ডটি পুনরায় বসিয়ে নিন এবং কয়েক সেকেন্ড পরে SIM স্ট্যাটাস চেক করুন। আমাকে ফলাফল জানান, আমরা পরবর্তী ধাপে এগোব।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] দুঃখিত, আমি আবারও SIM‑স্ট্যাটাস চেক করেছি এবং এখনও “No SIM card detected” দেখাচ্ছে। আমি একটু হতাশ—এটা মনে হচ্ছে SIM‑টি সঠিকভাবে বসে নেই বা স্লটে কোনো সমস্যা আছে। আপনি কি আবার SIM‑টি বের করে, নিশ্চিত করে যে এটি সঠিকভাবে বসেছে, তারপর একবার আরও চেক করতে পারেন? এরপর আমাকে জানান, আমরা পরবর্তী ধাপে এগোব।
+
+[THINK/SAY #16] (tok p=9470 c=456) দুঃখিত যে SIM‑টি এখনও সনাক্ত হচ্ছে না। চলুন কয়েকটি অতিরিক্ত পদক্ষেপ চেষ্টা করি:
+
+1. **SIM‑কার্ডটি সম্পূর্ণভাবে বের করুন**  
+   - ফোনটি বন্ধ করুন (অথবা কমপক্ষে স্লটটি খুলে রাখুন)।  
+   - SIM‑কার্ডটি সম্পূর্ণভাবে বের করে নিন, তারপর আবার সঠিকভাবে বসান।  
+   - নিশ্চিত করুন যে SIM‑কার্ডটি স্লটের সাথে সঠিকভাবে সামঞ্জস্যপূর্ণ (সামান্য কোণ বা লম্বা দিকটি সঠিকভাবে বসেছে)।
+
+2. **SIM‑কার্ডের ক্ষতি পরীক্ষা করুন**  
+   - SIM‑কার্ডে কোনো ভাঁজ, স্ক্র্যাচ বা ক্ষতি আছে কি না দেখুন।  
+   - যদি SIM‑কার্ডটি ক্ষতিগ্রস্ত হয়, তাহলে নতুন SIM‑কার্ডের জন্য আপনার অ্যাকাউন্টে অনুরোধ করতে হবে।
+
+3. **SIM‑স্লট পরিষ্কার করুন**  
+   - স্লটের ভিতরে কোনো ধুলো বা ময়লা আছে কি না দেখুন।  
+   - নরম ব্রাশ বা কমপ্রেসড এয়ার দিয়ে পরিষ্কার করুন।
+
+4. **ফোনটি রিবুট করুন**  
+   - SIM‑কার্ড বসানোর পর ফোনটি সম্পূর্ণভাবে বন্ধ করে আবার চালু করুন।  
+   - রিবুটের পর `check_sim_status()` চালিয়ে দেখুন।
+
+দয়া করে এই ধাপগুলো অনুসরণ করে আবার SIM স্ট্যাটাস চেক করুন এবং আমাকে ফলাফল জানান। যদি এখনও “No SIM card detected” দেখায়, তাহলে সম্ভবত SIM‑স্লট বা SIM‑কার্ড নিজেই ত্রুটিপূর্ণ, এবং আমরা পরবর্তী পদক্ষেপ (যেমন নতুন SIM‑কার্ডের অনুরোধ) নিয়ে আলোচনা করব।
+
+[USER] ঠিক আছে, আমি এখন ফোনটি বন্ধ করে SIM‑কার্ডটি সম্পূর্ণভাবে বের করে আবার সঠিকভাবে বসিয়ে নেব। এরপর ফোনটি পুনরায় চালু করে `check_sim_status()` চালিয়ে ফলাফল জানাব। ধন্যবাদ!
+
+[THINK/SAY #17] (tok p=9925 c=70) আপনার ধৈর্যের জন্য ধন্যবাদ! যখন আপনি SIM‑কার্ডটি পুনরায় বসিয়ে ফোনটি চালু করবেন, দয়া করে `check_sim_status()` চালিয়ে ফলাফল আমাকে জানান। আমরা এরপর পরবর্তী পদক্ষেপ নির্ধারণ করব।
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] দুঃখিত, আমি আবারও SIM‑স্ট্যাটাস চেক করেছি এবং এখনও “No SIM card detected” দেখাচ্ছে। আমি একটু হতাশ—এটা মনে হচ্ছে SIM‑টি সঠিকভাবে বসে নেই বা স্লটে কোনো সমস্যা আছে। আপনি কি আবার SIM‑টি বের করে, নিশ্চিত করে যে এটি সঠিকভাবে বসেছে, তারপর একবার আরও চেক করতে পারেন? এরপর আমাকে জানান, আমরা পরবর্তী ধাপে এগোব।
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] দুঃখিত, আমি আবারও SIM‑স্ট্যাটাস চেক করেছি এবং এখনও “No SIM card detected” দেখাচ্ছে। আমি একটু হতাশ—এটা মনে হচ্ছে SIM‑টি সঠিকভাবে বসে নেই বা স্লটে কোনো সমস্যা আছে। আপনি কি আবার SIM‑টি বের করে, নিশ্চিত করে যে এটি সঠিকভাবে বসেছে, তারপর একবার আরও চেক করতে পারেন? অথবা আপনি কি নতুন SIM‑কার্ডের অনুরোধ করতে চান? আমাকে জানান, আমি পরবর্তী ধাপগুলো জানাব।
+
+[ACT #18] transfer_to_human_agents({"summary": "User's SIM card is not detected after multiple attempts; likely hardware issue or SIM damage. Agent cannot resolve via available tools. Recommend escalation to human agent."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #19] (tok p=10168 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=152344 completion=3921 total=156265

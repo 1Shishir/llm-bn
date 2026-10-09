@@ -1,0 +1,172 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=0.0
+TERMINATION: too_many_errors
+DURATION_S: 131.47268910000275
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, আমার ফোন নম্বর ৫৫৫-১২৩-২০০২। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায়, অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, আর অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi-তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #3] (tok p=6717 c=168) হ্যালো জন! আপনার ফোনে ডেটা সংযোগের সমস্যা হচ্ছে শুনে দুঃখিত। আপনি কি দয়া করে আমাকে বলতে পারবেন কোন লাইন (ফোন নম্বর) আপনি ব্যবহার করছেন? আপনার অ্যাকাউন্টে তিনটি লাইন আছে: 555‑123‑2002, 555‑123‑2003, এবং 555‑123‑2004। কোনটি আপনার ফ্রান্সে ব্যবহৃত হচ্ছে?
+
+[USER] ধন্যবাদ! আমি ৫৫৫‑১২৩‑২০০২ লাইনটি ব্যবহার করছি, যেটি আমার ফ্রান্সে থাকা ফোন নম্বর।
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #6] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #7] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #8] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #9] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[ACT #10] get_data_usage({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "data_used_gb": "8.7", "data_limit_gb": "15.0", "data_refueling_gb": "0.0", "cycle_end_date": "2025-02-28"}
+
+[ACT #11] run_speed_test({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'run_speed_test' not found.
+
+[ACT #12] check_network_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #13] (tok p=7973 c=2121) জন, আপনার ফ্রান্সে থাকা ফোনে ডেটা সংযোগের সমস্যাগুলো সমাধান করতে আমরা কয়েকটি ধাপ অনুসরণ করতে পারি। যেহেতু আপনার লাইন (555‑123‑2002) বর্তমানে **রোমিং নিষ্ক্রিয়** ছিল, আমি ইতিমধ্যে আপনার অ্যাকাউন্টে রোমিং সক্রিয় করেছি। এখন নিচের বিষয়গুলো পরীক্ষা করে দেখুন:
+
+1. **এয়ারপ্লেন মোড**  
+   - নিশ্চিত করুন যে আপনার ফোনে এয়ারপ্লেন মোড বন্ধ আছে।  
+   - যদি চালু থাকে, `toggle_airplane_mode()` ব্যবহার করে বন্ধ করুন।
+
+2. **মোবাইল ডেটা**  
+   - ডেটা চালু আছে কিনা যাচাই করুন।  
+   - `toggle_data()` ব্যবহার করে ডেটা চালু করুন (যদি বন্ধ থাকে)।
+
+3. **ডেটা রোমিং**  
+   - ফ্রান্সে আপনি রোমিং ব্যবহার করছেন, তাই ডেটা রোমিং চালু আছে কিনা নিশ্চিত করুন।  
+   - `toggle_roaming()` ব্যবহার করে রোমিং চালু করুন (যদি বন্ধ থাকে)।
+
+4. **ডেটা সেভার**  
+   - ডেটা সেভার চালু থাকলে ডেটা গতি কমে যেতে পারে।  
+   - `toggle_data_saver_mode()` ব্যবহার করে ডেটা সেভার বন্ধ করুন।
+
+5. **APN সেটিংস**  
+   - ভুল APN সেটিংস ডেটা সংযোগে সমস্যা সৃষ্টি করতে পারে।  
+   - `reset_apn_settings()` চালিয়ে ডিফল্ট APN সেটিংস রিসেট করুন, এরপর `reboot_device()` দিয়ে ফোন রিবুট করুন।
+
+6. **নেটওয়ার্ক মোড**  
+   - নিশ্চিত করুন আপনার ফোন 4G/5G মোডে আছে।  
+   - `set_network_mode_preference("4g_5g_preferred")` ব্যবহার করে 4G/5G প্রেফারেন্সে সেট করুন।
+
+7. **ডেটা ব্যবহার**  
+   - আপনার লাইন বর্তমানে 8.7 GB ব্যবহার করেছে, যা 15 GB সীমার মধ্যে আছে।  
+   - যদি আপনি 15 GB অতিক্রম করেন, ডেটা রিফুয়েল করতে পারেন:  
+     ```json
+     {
+       "customer_id":"C1001",
+       "line_id":"L1002",
+       "gb_amount":2
+     }
+     ```
+     (এটি সর্বোচ্চ 2 GB পর্যন্ত রিফুয়েল করবে, প্রতি GB‑এর মূল্য $2.00।)
+
+8. **স্পিড টেস্ট**  
+   - ফোনে `run_speed_test()` চালিয়ে দেখুন গতি “excellent” হচ্ছে কিনা।  
+   - যদি এখনও “poor”, “fair”, বা “good” হয়, উপরের ধাপগুলো পুনরায় যাচাই করুন।
+
+আপনি কি উপরের ধাপগুলো অনুসরণ করে দেখতে চান? যদি কোনো ধাপে সাহায্যের প্রয়োজন হয়, আমাকে জানান।
+
+[USER] ধন্যবাদ, জন! আমি প্রথমে ধাপ ১ থেকে শুরু করতে চাই—এয়ারপ্লেন মোড বন্ধ আছে কিনা নিশ্চিত করা। এরপর আপনি কি আমাকে পরবর্তী ধাপে এগিয়ে যেতে বলবেন?
+
+[THINK/SAY #14] (tok p=8674 c=411) ধাপ ১: **এয়ারপ্লেন মোড বন্ধ আছে কিনা নিশ্চিত করুন**
+
+1. আপনার ফোনের **সেটিংস** খুলুন।  
+2. “ওয়্যারলেস & নেটওয়ার্ক” বা “কানেকশন”‑এ যান।  
+3. “এয়ারপ্লেন মোড”‑এর টগলটি দেখুন।  
+   - যদি টগলটি **বন্ধ** (অফ) থাকে, তাহলে এয়ারপ্লেন মোড নিষ্ক্রিয়।  
+   - যদি টগলটি **চালু** (অন) থাকে, তাহলে টগলটি বন্ধ করে দিন।
+
+আপনি কি নিশ্চিত করতে পারেন যে এয়ারপ্লেন মোড এখন বন্ধ আছে? যদি বন্ধ থাকে, আমাকে জানান, তাহলে আমরা ধাপ ২‑এ এগোতে পারি।
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] এয়ারপ্লেন মোড বন্ধ আছে—অফ। এখন কি আমরা ধাপ ২‑এ এগোতে পারি?
+
+[THINK/SAY #15] (tok p=8890 c=250) চমৎকার! এয়ারপ্লেন মোড বন্ধ আছে। এখন ধাপ ২‑এ যাই:
+
+**ধাপ ২: মোবাইল ডেটা চালু আছে কিনা নিশ্চিত করুন**
+
+1. আপনার ফোনের **সেটিংস** খুলুন।  
+2. “ওয়্যারলেস & নেটওয়ার্ক” বা “কানেকশন”‑এ যান।  
+3. “মোবাইল ডেটা” বা “ডেটা ব্যবহার”‑এর টগলটি দেখুন।  
+   - যদি টগলটি **বন্ধ** (অফ) থাকে, তাহলে টগলটি **চালু** (অন) করুন।  
+   - যদি টগলটি ইতিমধ্যে **চালু** থাকে, তাহলে কোনো পরিবর্তন দরকার নেই।
+
+আপনি কি নিশ্চিত করতে পারেন যে মোবাইল ডেটা এখন চালু আছে? যদি চালু থাকে, আমাকে জানান, তাহলে আমরা ধাপ ৩‑এ এগোতে পারি।
+
+[USER] মোবাইল ডেটা ইতিমধ্যে চালু আছে—অন। এখন কি আমরা ধাপ ৩‑এ এগোতে পারি?
+
+[ACT #16] check_sim_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #17] check_apn_settings({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[ACT #18] check_data_restriction_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_data_restriction_status' not found.
+
+[ACT #19] check_network_mode_preference({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_network_mode_preference' not found.
+
+[ACT #20] check_network_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[ACT #21] check_wifi_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_wifi_status' not found.
+
+[ACT #22] check_roaming({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_roaming' not found.
+
+[ACT #23] check_vpn_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_vpn_status' not found.
+
+----------------------------------------------------------------------
+TOKENS: prompt=180814 completion=4432 total=185246

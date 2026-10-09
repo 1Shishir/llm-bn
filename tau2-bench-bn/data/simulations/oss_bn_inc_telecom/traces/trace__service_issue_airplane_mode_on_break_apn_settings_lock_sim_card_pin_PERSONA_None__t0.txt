@@ -1,0 +1,118 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 130.81111470000178
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] Hi, my phone has been showing “No Service” for the past few hours. I’m hoping you can help me get it back online.
+
+[THINK/SAY #2] (tok p=6384 c=102) দয়া করে আপনার ফোনের নম্বরটি আমাকে জানাবেন যাতে আমি আপনার অ্যাকাউন্টটি খুঁজে দেখতে পারি।
+
+[USER] 
+
+[RESULT] The following apps are installed on the phone: messaging, browser
+
+[USER] Sure! My phone number is **555‑123‑2002**.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=6678 c=143) ধন্যবাদ, জন! আপনার অ্যাকাউন্টে তিনটি লাইন আছে (L1001, L1002, L1003)। দয়া করে আমাকে জানান কোন লাইনের জন্য “No Service” দেখাচ্ছে, অথবা আপনি যদি প্রধান লাইনের কথা বলছেন তবে সেটি কোন নম্বর?
+
+[USER] It looks like the issue is on my main line – 555‑123‑2002.
+
+[ACT #5] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #7] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[THINK/SAY #8] (tok p=7248 c=168) দয়া করে আপনার ফোনে **check_network_status()** চালিয়ে ফলাফলটি আমাকে জানান। এতে আমরা জানতে পারব এয়ারপ্লেন মোড, সিগন্যাল, ডেটা ইত্যাদি কেমন আছে।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Here’s what I’m seeing on my phone right now:
+
+- **Airplane Mode:** ON  
+- **SIM Card Status:** Locked (PIN required)  
+- **Cellular Connection:** No Service  
+- **Cellular Signal:** None  
+- **Cellular Network Type:** None  
+- **Mobile Data:** Enabled  
+- **Data Roaming:** Disabled  
+- **Wi‑Fi Radio:** OFF  
+- **Wi‑Fi Connected:** No  
+
+It looks like the phone is in airplane mode and the SIM is locked. Let me know what you’d like me to try next.
+
+[THINK/SAY #9] (tok p=7424 c=511) দারুণ, এখন আমরা কয়েকটি ধাপ অনুসরণ করে সার্ভিস ফিরিয়ে আনতে পারি:
+
+1. **এয়ারপ্লেন মোড বন্ধ করুন**  
+   - আপনার ফোনে *Airplane Mode* টগল করে OFF করুন।  
+   - এয়ারপ্লেন মোড বন্ধ হলে সেলুলার রেডিও স্বয়ংক্রিয়ভাবে পুনরায় চালু হবে।
+
+2. **SIM লক খুলুন**  
+   - যেহেতু SIM “Locked (PIN required)” দেখাচ্ছে, আপনাকে আপনার SIM‑এর PIN প্রবেশ করতে হবে।  
+   - যদি আপনি PIN ভুলে যান, তাহলে আপনার ক্যারিয়ার (আমাদের সাপোর্ট টিম) থেকে PIN রিসেট করতে হবে।  
+   - PIN প্রবেশের পর SIM সক্রিয় হয়ে যাবে এবং ফোনটি স্বয়ংক্রিয়ভাবে নেটওয়ার্কে সংযোগ স্থাপন করবে।
+
+3. **সার্ভিস যাচাই করুন**  
+   - এয়ারপ্লেন মোড বন্ধ ও PIN প্রবেশের পর, আপনার ফোনের স্ট্যাটাস বার বা *check_network_status()* টুলে দেখুন “No Service” আর নেই কিনা।  
+   - যদি এখনও “No Service” দেখা যায়, তাহলে দয়া করে আমাকে জানান; আমরা আরও টেকনিক্যাল চেক করতে পারি (যেমন SIM পুনরায় সন্নিবেশ, APN সেটিংস রিসেট ইত্যাদি)।
+
+এই ধাপগুলো সম্পন্ন করার পর আমাকে আপডেট দিন, যাতে আমরা নিশ্চিত হতে পারি যে আপনার ফোন আবার অনলাইনে এসেছে।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I’ve just turned Airplane Mode off. The status bar now shows “No Signal” and data is disabled. I’ll go ahead and enter my SIM PIN now.
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: locked_pin
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] I’ve entered my SIM PIN, but the status still shows the SIM as locked and the phone is still “No Service.” It looks like the PIN didn’t unlock it. Could you please help me reset the PIN or guide me through the next step?
+
+[ACT #10] transfer_to_human_agents({"summary": "User's SIM is locked and PIN entry did not unlock it. Unable to reset PIN via available tools. Escalate to human agent for SIM security assistance."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #11] (tok p=7885 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=70654 completion=1348 total=72002

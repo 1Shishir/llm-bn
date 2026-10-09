@@ -1,0 +1,159 @@
+======================================================================
+TASK [mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 62.757594400000016
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো! আমি গত কয়েক ঘণ্টা ধরে আমার মেসেজিং অ্যাপ থেকে MMS মেসেজ পাঠাতে পারছি না। আমি এটা ঠিক করতে চাই যাতে আমি সফলভাবে মেসেজ পাঠাতে পারি। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[THINK/SAY #2] (tok p=7154 c=44) আমি অবশ্যই আপনাকে সাহায্য করতে পারি। আপনার MMS সমস্যাটি সমাধান করার জন্য আমাকে প্রথমে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর, কাস্টমার আইডি অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7546 c=66) ধন্যবাদ জন স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনার MMS সমস্যাটি পরীক্ষা করার জন্য, আমি প্রথমে আপনার ফোনের কিছু সেটিংস যাচাই করতে চাই।
+
+আমি কি আপনার ফোনের `can_send_mms` টুলটি ব্যবহার করে দেখতে পারি যে বর্তমানে MMS পাঠানো সম্ভব কি না?
+
+[USER] 
+
+[RESULT] Your messaging app cannot send MMS messages.
+
+[USER] হ্যাঁ, আপনি পরীক্ষা করতে পারেন। আমি দেখলাম যে আমার মেসেজিং অ্যাপ থেকে বর্তমানে MMS মেসেজ পাঠানো যাচ্ছে না।
+
+[ACT #5] can_send_mms({})
+
+[RESULT] Error: Tool 'can_send_mms' not found.
+
+[THINK/SAY #6] (tok p=7682 c=90) আমি দুঃখিত, একটি কারিগরি ত্রুটির কারণে আমি সরাসরি পরীক্ষাটি করতে পারিনি। তবে চিন্তার কিছু নেই, আমরা ধাপে ধাপে এটি সমাধান করতে পারি।
+
+MMS কাজ করার জন্য প্রথমে আপনার ফোনে সেলুলার সার্ভিস এবং মোবাইল ডেটা চালু থাকা প্রয়োজন। আমি কি আপনার ফোনের নেটওয়ার্ক স্ট্যাটাস (`check_network_status`) পরীক্ষা করে দেখতে পারি যে আপনার সংযোগ ঠিক আছে কি না?
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: No
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] হ্যাঁ, অবশ্যই। আমি পরীক্ষা করে দেখলাম যে আমার এয়ারপ্লেন মোড বন্ধ আছে এবং সিম কার্ডটি সক্রিয়। সেলুলার কানেকশন এবং সিগন্যাল খুব ভালো (5G), তবে আমার মোবাইল ডেটা বর্তমানে বন্ধ (Disabled) আছে। এছাড়া ওয়াই-ফাইও বন্ধ আছে।
+
+[THINK/SAY #7] (tok p=7843 c=63) আপনার মোবাইল ডেটা বন্ধ থাকার কারণেই আপনি MMS পাঠাতে পারছেন না, কারণ MMS-এর জন্য মোবাইল ডেটা সংযোগ প্রয়োজন।
+
+অনুগ্রহ করে আপনার ফোনের মোবাইল ডেটা চালু করুন। আপনি চাইলে আমি আপনার হয়ে `toggle_data` টুলটি ব্যবহার করে এটি চালু করে দিতে পারি। আমি কি এটি করব?
+
+[USER] হ্যাঁ, দয়া করে আপনিই `toggle_data` টুলটি ব্যবহার করে আমার মোবাইল ডেটা চালু করে দিন। আমি আপনার নির্দেশনার অপেক্ষায় আছি।
+
+[ACT #8] toggle_data({})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[THINK/SAY #9] (tok p=7975 c=80) আমি আন্তরিকভাবে দুঃখিত, কারিগরি সমস্যার কারণে আমি সরাসরি আপনার ফোনের সেটিংস পরিবর্তন করতে পারছি না। 
+
+অনুগ্রহ করে আপনি নিজেই আপনার ফোনের সেটিংস থেকে **মোবাইল ডেটা (Mobile Data)** চালু করুন। ডেটা চালু করার পর, দয়া করে আমাকে জানান যে আপনি এখন MMS পাঠাতে পারছেন কি না। আমি আপনার উত্তরের অপেক্ষায় আছি।
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[RESULT] Your messaging app cannot send MMS messages.
+
+[USER] আমি আমার ফোনের মোবাইল ডেটা চালু করে দিয়েছি। কিন্তু আমি পরীক্ষা করে দেখলাম যে, এখনও আমার মেসেজিং অ্যাপ থেকে MMS মেসেজ পাঠানো যাচ্ছে না। এটা খুব হতাশাজনক।
+
+[THINK/SAY #10] (tok p=8100 c=102) আমি বুঝতে পারছি এটি আপনার জন্য হতাশাজনক, তবে আমরা এটি সমাধান করার চেষ্টা করছি। মোবাইল ডেটা চালু করার পরেও যদি MMS কাজ না করে, তবে এর পেছনে আরও কিছু কারণ থাকতে পারে।
+
+আমি এখন আপনার ফোনের নেটওয়ার্ক মোড প্রেফারেন্স (`check_network_mode_preference`) পরীক্ষা করে দেখতে চাই। MMS-এর জন্য অন্তত 3G বা তার বেশি উন্নত নেটওয়ার্ক প্রয়োজন; 2G নেটওয়ার্কে এটি কাজ করে না। আমি কি এই পরীক্ষাটি করতে পারি?
+
+[USER] 
+
+[RESULT] Network Mode Preference: 4g_5g_preferred
+
+[USER] হ্যাঁ, আপনি পরীক্ষা করতে পারেন। আমি দেখলাম যে আমার নেটওয়ার্ক মোড প্রেফারেন্স বর্তমানে '4g_5g_preferred' হিসেবে সেট করা আছে।
+
+[THINK/SAY #11] (tok p=8246 c=77) আপনার নেটওয়ার্ক মোড সঠিক আছে, তাই এটি সমস্যা নয়। এখন আমি আপনার APN (Access Point Name) সেটিংস পরীক্ষা করতে চাই। MMS-এর জন্য সঠিক MMSC URL থাকা অত্যন্ত জরুরি।
+
+আমি কি আপনার ফোনের `check_apn_settings` টুলটি ব্যবহার করে দেখতে পারি যে আপনার APN সেটিংস এবং MMSC URL সঠিক আছে কি না?
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] হ্যাঁ, আপনি পরীক্ষা করতে পারেন। আমি দেখলাম যে আমার বর্তমান APN নাম হলো 'internet' এবং MMSC URL হলো 'http://mms.carrier.com/mms/wapenc'।
+
+[THINK/SAY #12] (tok p=8373 c=72) আপনার APN এবং MMSC URL সেটিংস সঠিক মনে হচ্ছে। এখন আমরা Wi-Fi Calling সেটিংসটি পরীক্ষা করে দেখতে পারি, কারণ কখনও কখনও এটি MMS-এর সাথে সংঘাত তৈরি করতে পারে।
+
+আমি কি আপনার ফোনের `check_wifi_calling_status` টুলটি ব্যবহার করে দেখতে পারি যে Wi-Fi Calling চালু আছে কি না?
+
+[USER] 
+
+[RESULT] Wi-Fi Calling is currently turned ON.
+
+[USER] হ্যাঁ, আমি পরীক্ষা করে দেখলাম যে আমার ফোনে Wi-Fi Calling বর্তমানে চালু (ON) আছে।
+
+[THINK/SAY #13] (tok p=8475 c=73) যেহেতু আপনার ফোনে Wi-Fi Calling চালু আছে, এটি কখনও কখনও MMS কার্যকারিতায় বাধা সৃষ্টি করতে পারে। আমরা এটি বন্ধ করে পরীক্ষা করে দেখতে পারি।
+
+আমি কি আপনার হয়ে `toggle_wifi_calling` টুলটি ব্যবহার করে Wi-Fi Calling বন্ধ করে দেব? অথবা আপনি চাইলে নিজেই এটি বন্ধ করে দেখতে পারেন। আমি কি এটি করব?
+
+[USER] হ্যাঁ, দয়া করে আপনিই `toggle_wifi_calling` টুলটি ব্যবহার করে এটি বন্ধ করে দিন। আমি দেখতে চাই এতে কোনো কাজ হয় কি না।
+
+[ACT #14] toggle_wifi_calling({})
+
+[RESULT] Error: Tool 'toggle_wifi_calling' not found.
+
+[THINK/SAY #15] (tok p=8625 c=76) আমি আন্তরিকভাবে দুঃখিত, কারিগরি সমস্যার কারণে আমি সরাসরি আপনার ফোনের সেটিংস পরিবর্তন করতে পারছি না।
+
+অনুগ্রহ করে আপনি নিজেই আপনার ফোনের সেটিংস থেকে **Wi-Fi Calling** বন্ধ করুন। এটি বন্ধ করার পর, দয়া করে একবার চেষ্টা করে দেখুন যে আপনি এখন MMS পাঠাতে পারছেন কি না। আমি আপনার উত্তরের অপেক্ষায় আছি।
+
+[USER] 
+
+[RESULT] Wi-Fi Calling is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[RESULT] Your messaging app cannot send MMS messages.
+
+[USER] আমি আপনার কথা মতো Wi-Fi Calling বন্ধ করে দিয়েছি। কিন্তু আমি আবারও পরীক্ষা করে দেখলাম যে, এখনও MMS মেসেজ পাঠানো যাচ্ছে না। আমি সত্যিই খুব বিরক্ত হয়ে উঠছি, কারণ আমরা অনেক কিছু চেষ্টা করলাম কিন্তু কোনোটিই কাজ করল না।
+
+[THINK/SAY #16] (tok p=8761 c=113) আমি আপনার বিরক্তি বুঝতে পারছি এবং আমি আন্তরিকভাবে দুঃখিত যে আমরা এখনও সমস্যার সমাধান করতে পারিনি। আমরা নেটওয়ার্ক, ডেটা, APN এবং Wi-Fi Calling সব যাচাই করেছি, তাই এখন শেষ সম্ভাবনা হিসেবে মেসেজিং অ্যাপের পারমিশনগুলো পরীক্ষা করা প্রয়োজন।
+
+MMS পাঠানোর জন্য মেসেজিং অ্যাপের স্টোরেজ (storage) এবং SMS পারমিশন থাকা আবশ্যক। আমি কি আপনার ফোনের `check_app_permissions` টুলটি ব্যবহার করে দেখতে পারি যে আপনার মেসেজিং অ্যাপের এই পারমিশনগুলো দেওয়া আছে কি না?
+
+[USER] হ্যাঁ, আপনি পরীক্ষা করে দেখতে পারেন। আমার মেসেজিং অ্যাপের পারমিশনগুলো ঠিক আছে কি না তা যাচাই করে দেখুন।
+
+[ACT #17] check_app_permissions({"app_name": "messaging"})
+
+[RESULT] Error: Tool 'check_app_permissions' not found.
+
+[THINK/SAY #18] (tok p=8952 c=96) আমি অত্যন্ত দুঃখিত, কারিগরি ত্রুটির কারণে আমি আপনার অ্যাপের পারমিশনগুলো সরাসরি পরীক্ষা করতে পারছি না।
+
+অনুগ্রহ করে আপনি আপনার ফোনের **Settings > Apps > Messaging > Permissions**-এ গিয়ে দেখুন যে **Storage** এবং **SMS** পারমিশন দুটি 'Allowed' বা চালু আছে কি না। যদি না থাকে, তবে দয়া করে সেগুলো চালু করে দিন এবং তারপর আবার MMS পাঠানোর চেষ্টা করুন। আমাকে জানান এটি কাজ করল কি না।
+
+[USER] আমি আমার ফোনের সেটিংস চেক করে দেখলাম যে Storage এবং SMS পারমিশন দুটিই 'Allowed' বা চালু আছে। তাই পারমিশনের কোনো সমস্যা নেই। আমি আবারও চেষ্টা করলাম, কিন্তু এখনও MMS পাঠানো যাচ্ছে না। এখন আমি কী করব?
+
+[THINK/SAY #19] (tok p=9110 c=187) আমরা সম্ভাব্য সবগুলি সাধারণ সমাধান চেষ্টা করেছি—মোবাইল ডেটা, নেটওয়ার্ক মোড, APN সেটিংস, Wi-Fi Calling এবং অ্যাপ পারমিশন—কিন্তু দুর্ভাগ্যবশত আপনার সমস্যাটি সমাধান হয়নি।
+
+যেহেতু এই ধাপগুলোর পরেও সমস্যাটি রয়ে গেছে, তাই এটি একটি জটিল কারিগরি সমস্যা হতে পারে যা আমার ক্ষমতার বাইরে। আমি এখন আপনাকে একজন বিশেষজ্ঞ টেকনিক্যাল সাপোর্ট এজেন্টের কাছে ট্রান্সফার করছি, যিনি আপনার এই সমস্যাটি গভীরভাবে তদন্ত করে সমাধান করতে পারবেন।
+[ACT #19] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is unable to send MMS. Verified: Mobile data is ON, Network mode is 4g_5g_preferred, APN/MMSC settings are correct, Wi-Fi Calling is OFF, and Messaging app has Storage and SMS permissions. Issue persists after all basic troubleshooting."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #20] (tok p=9312 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=156483 completion=1242 total=157725

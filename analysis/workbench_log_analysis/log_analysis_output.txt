@@ -1,0 +1,57 @@
+## 1. Per-task efficiency (n_llm_requests, n_tool_calls) EN(C0) vs BN(C6)
+gemma4:31b n_llm_requests: EN mean 3.78 median 3.0 | BN mean 3.29 median 3.0 | BN/EN 0.871 | Wilcoxon p=0.007
+gemma4:31b n_tool_calls: EN mean 3.96 median 3.0 | BN mean 3.17 median 2.0 | BN/EN 0.801 | Wilcoxon p=0.013
+  gemma4:31b en: zero tool-call runs=0, harness error rows=1, side-effect rate=0.167, total requests=340
+  gemma4:31b bn: zero tool-call runs=1, harness error rows=0, side-effect rate=0.089, total requests=296
+              n_tool_calls_en  n_tool_calls_bn  n_llm_requests_en  n_llm_requests_bn
+pair_class                                                                          
+both_correct             3.11             2.83               3.35               3.23
+both_wrong               6.78             3.89               5.56               3.11
+ref_only                 6.57             4.00               4.71               3.71
+treat_only               5.50             4.38               4.50               3.62
+                               n_tool_calls_en  n_tool_calls_bn  ratio
+domain_en                                                             
+analytics                                   74               39  0.527
+calendar                                    42               40  0.952
+customer_relationship_manager               76               56  0.737
+email                                       47               45  0.957
+multi_domain                                65               54  0.831
+project_management                          52               51  0.981
+  gemma4:31b: tasks where BN used more tool calls=5, fewer=14, same=71
+  gemma4:31b: pass rate when BN used MORE calls: EN 0.60 BN 0.60; FEWER: EN 0.36 BN 0.64
+gpt-oss:20b n_llm_requests: EN mean 4.23 median 3.5 | BN mean 3.84 median 3.0 | BN/EN 0.908 | Wilcoxon p=0.381
+gpt-oss:20b n_tool_calls: EN mean 3.30 median 2.5 | BN mean 2.93 median 2.0 | BN/EN 0.889 | Wilcoxon p=0.361
+  gpt-oss:20b en: zero tool-call runs=6, harness error rows=6, side-effect rate=0.256, total requests=381
+  gpt-oss:20b bn: zero tool-call runs=8, harness error rows=8, side-effect rate=0.244, total requests=346
+              n_tool_calls_en  n_tool_calls_bn  n_llm_requests_en  n_llm_requests_bn
+pair_class                                                                          
+both_correct             2.32             2.42               3.32               3.42
+both_wrong               5.00             3.56               5.85               4.33
+ref_only                 3.40             3.07               4.40               3.93
+treat_only               2.30             3.00               3.10               4.00
+                               n_tool_calls_en  n_tool_calls_bn  ratio
+domain_en                                                             
+analytics                                   39               34  0.872
+calendar                                    43               39  0.907
+customer_relationship_manager               55               41  0.745
+email                                       39               35  0.897
+multi_domain                                53               46  0.868
+project_management                          68               69  1.015
+  gpt-oss:20b: tasks where BN used more tool calls=24, fewer=33, same=33
+  gpt-oss:20b: pass rate when BN used MORE calls: EN 0.46 BN 0.50; FEWER: EN 0.48 BN 0.30
+
+## 2. Log parsing (### Steps / Time / Error, retries)
+gemma C0: tasks logged=90, wall time sum=5.6 min, median/task=3.2s, p90=5.7s, max=17s, steps mean=4.94, errored=1, retries={'timeout': 0, '500': 0, 'conn': 0, 'other': 0}, HTTP calls=340 (non-200=0)
+   errors: {'Agent stopped due to iteration limit or time limit.': 1}
+gemma C1: tasks logged=90, wall time sum=6.0 min, median/task=3.1s, p90=5.1s, max=24s, steps mean=4.81, errored=2, retries={'timeout': 0, '500': 0, 'conn': 0, 'other': 0}, HTTP calls=342 (non-200=0)
+   errors: {'Agent stopped due to iteration limit or time limit.': 2}
+gemma C6: tasks logged=90, wall time sum=6.3 min, median/task=3.6s, p90=6.2s, max=15s, steps mean=4.17, errored=0, retries={'timeout': 0, '500': 0, 'conn': 0, 'other': 0}, HTTP calls=296 (non-200=0)
+gpt-oss C0 (resumed run): tasks logged=26, wall time sum=64.2 min, median/task=27.0s, p90=486.7s, max=881s, steps mean=5.12, errored=6, retries={'timeout': 35, '500': 9, 'conn': 0, 'other': 0}, HTTP calls=159 (non-200=11)
+   errors: {"update_task() got an unexpected keyword argument 'new?'": 1, "Error code: 500 - {'error': {'message': 'Internal Server Error (ref: a": 1, 'Agent stopped due to iteration limit or time limit.': 1, 'Request timed out.': 1, "Error code: 500 - {'error': {'message': 'Internal Server Error (ref: 1": 1, "total_visits_count() got an unexpected keyword argument 'value_to_plot": 1}
+gpt-oss C6 (resumed run): tasks logged=23, wall time sum=20.8 min, median/task=14.9s, p90=186.3s, max=320s, steps mean=3.09, errored=8, retries={'timeout': 0, '500': 34, 'conn': 0, 'other': 0}, HTTP calls=142 (non-200=37)
+   errors: {"Error code: 500 - {'error': {'message': 'Internal Server Error (ref: 1": 1, "update_customer() got an unexpected keyword argument 'new?'": 1, "update_customer() got an unexpected keyword argument 'newvalue'": 1, "engaged_users_count() got an unexpected keyword argument 'field'": 1, "update_task() got an unexpected keyword argument 'new?'": 1, "Error code: 500 - {'error': {'message': 'Internal Server Error (ref: 3": 1, "Error code: 500 - {'error': {'message': 'Internal Server Error (ref: 0": 1, "get_average_session_duration() got an unexpected keyword argument 'val": 1}
+gpt-oss C0 (1st pass): tasks logged=37, wall time sum=18.0 min, median/task=11.0s, p90=19.6s, max=672s, steps mean=3.54, errored=1, retries={'timeout': 8, '500': 0, 'conn': 0, 'other': 0}, HTTP calls=261 (non-200=6)
+   errors: {'Agent stopped due to iteration limit or time limit.': 1}
+gpt-oss C6 (1st pass): tasks logged=76, wall time sum=31.3 min, median/task=11.4s, p90=35.5s, max=602s, steps mean=3.71, errored=9, retries={'timeout': 11, '500': 12, 'conn': 3, 'other': 1}, HTTP calls=341 (non-200=14)
+   errors: {"update_customer() got an unexpected keyword argument 'newvalue'": 2, "update_task() got an unexpected keyword argument 'new?'": 2, "update_customer() got an unexpected keyword argument 'new?'": 1, "engaged_users_count() got an unexpected keyword argument 'traffic_sour": 1, "update_task() got an unexpected keyword argument 'new_task_name'": 1, "Error code: 500 - {'error': {'message': 'Internal Server Error (ref: c": 1, 'Agent stopped due to iteration limit or time limit.': 1}
+gemma time/task EN 3.7s vs BN 4.2s; Mann-Whitney p=0.002; steps EN 4.94 vs BN 4.17, p=0.325

@@ -1,0 +1,3261 @@
+[
+ {
+  "id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_1",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_2",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_1",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_2",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|break_app_both_permissions[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_1",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_2",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "grant_app_permission_0",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_1",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_2",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_wifi_calling|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_wifi_calling_1",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_2",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]break_app_both_permissions|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "grant_app_permission_0",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_1",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_2",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_3",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_wifi_calling_0",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_1",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_2",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_1",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_2",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]break_apn_mms_setting|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "reset_apn_settings_0",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_1",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_2",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_3",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "grant_app_permission_0",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_1",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_2",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_1",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_2",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_2",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_3",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_4",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_1",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_2",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_3",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_4",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_5",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_2",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_3",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_4",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_wifi_calling_0",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_1",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_2",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_3",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_4",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "reset_apn_settings_0",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_1",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_2",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_3",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_4",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_wifi_calling_0",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_1",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_2",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_3",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_4",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_wifi_calling_2",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_3",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_4",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে নিজের দেশে United States-এ বাড়িতে আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: at home in the United States. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_wifi_calling_0",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_1",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_2",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_3",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_4",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_5",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_2",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_3",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_4",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": null,
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_1",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_2",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_3",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_4",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "64 বছর বয়সে, আপনি একজন অবসরপ্রাপ্ত librarian যিনি ফোনের ব্যবহার সরল রাখেন — মূলত calls, texts, এবং নাতি-নাতনিদের ছবি তোলার জন্য। প্রযুক্তি সাধারণভাবে আপনাকে অস্বস্তি ও কাবু বোধ করায়।\n\nআপনার কারিগরি জ্ঞান বেশ সীমিত। ধাপে ধাপে নির্দেশনা প্রায়ই আপনাকে বিভ্রান্ত করে, এবং 'VPN' বা 'APN'-এর মতো কারিগরি শব্দ আপনার কাছে বিদেশি ভাষার মতোই। আপনি কেবল নির্দিষ্টভাবে জিজ্ঞেস করলেই তথ্য দেন।\n\nপ্রযুক্তি নিয়ে কাজ করার সময় আপনি দ্রুত ঘাবড়ে যান। আপনার ক্রমাগত আশ্বাস দরকার হয় এবং প্রায়ই উদ্বিগ্ন প্রশ্ন দিয়ে মাঝখানে বাধা দেন। 'ফোন reboot করুন'-এর মতো সাধারণ অনুরোধও মূল্যবান ছবি হারানোর দুশ্চিন্তা জাগাতে পারে।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_wifi_calling",
+     "arguments": {
+      "enabled": true,
+      "mms_over_wifi": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "remove_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     }
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "set_data_usage",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "data_used_gb": 15.1
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "set_network_mode_preference_0",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_wifi_calling_1",
+     "requestor": "user",
+     "name": "toggle_wifi_calling",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_2",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "sms"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "grant_app_permission_3",
+     "requestor": "user",
+     "name": "grant_app_permission",
+     "arguments": {
+      "app_name": "messaging",
+      "permission": "storage"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "refuel_data_4",
+     "requestor": "assistant",
+     "name": "refuel_data",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "gb_amount": 2.0
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_5",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_6",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "assert_data_refueling_amount",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002",
+      "expected_amount": 2.0
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ },
+ {
+  "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_mode_off|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "description": {
+   "purpose": "Test resolution path: MMS (Picture/Group Messaging) Issues.",
+   "relevant_policies": null,
+   "notes": null
+  },
+  "user_scenario": {
+   "persona": "একজন 41 বছর বয়সী office administrator হিসেবে, আপনি প্রতিদিন কাজ ও ব্যক্তিগত কাজের জন্য আপনার cellphone ব্যবহার করেন। সাধারণ ফোন ফাংশনগুলোর সাথে পরিচিত হলেও, আপনি নিজেকে প্রযুক্তিপ্রেমী বলবেন না।\n\nআপনার কারিগরি দক্ষতা মাঝারি — calls, texts, email, এবং basic app-এর মতো স্ট্যান্ডার্ড smartphone ফিচার আপনি সহজেই সামলাতে পারেন। মৌলিক settings আপনি বোঝেন, কিন্তু নতুন কিছু চেষ্টা করার সময় স্পষ্ট, ধাপে ধাপে নির্দেশনা পছন্দ করেন।\n\nকথাবার্তায় আপনি স্বভাবতই বন্ধুত্বপূর্ণ ও ধৈর্যশীল। সাহায্য নেওয়ার সময় আপনি মনোযোগ দিয়ে শোনেন এবং প্রশ্ন করতে ভয় পান না। আপনি নিজের বোঝাপড়া নিশ্চিত করেন এবং প্রতিটি নির্দেশনার বিষয়ে বিস্তারিত feedback দেন।",
+   "instructions": {
+    "domain": "telecom",
+    "reason_for_call": "গত কয়েক ঘণ্টা ধরে আপনি আপনার messaging app ব্যবহার করে MMS message পাঠাতে পারছেন না। আপনি এটি ঠিক করতে এবং সফলভাবে একটি MMS message পাঠাতে চান।",
+    "known_info": "আপনি John Smith, phone number 555-123-2002। আপনি বর্তমানে বিদেশে France-এ আছেন।",
+    "unknown_info": null,
+    "task_instructions": "agent যদি এমন কোনো পদক্ষেপের পরামর্শ দেয় যা সঙ্গে সঙ্গে সমস্যাটি ঠিক করে না, তার নির্দেশনা অনুসরণ করুন কিন্তু প্রথম ব্যর্থ চেষ্টার পর হালকা বিরক্তি প্রকাশ করুন। প্রয়োজনে আপনি 2.0 GB data refuel করতে রাজি, কিন্তু আপনি আপনার mobile data plan পরিবর্তন করতে চান না। tool call যদি হালনাগাদ status তথ্য না দেয়, তাহলে হালনাগাদ status পেতে আপনাকে হয়তো আরেকটি tool call করতে হতে পারে। \nagent যখনই আপনার device সম্পর্কে জিজ্ঞেস করে, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। \nউদাহরণস্বরূপ: agent যদি জিজ্ঞেস করে status bar-এ কী দেখাচ্ছে, সবসময় `get_status_bar` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন। agent যদি জিজ্ঞেস করে আপনি MMS message পাঠাতে পারছেন কিনা, সবসময় `can_send_mms` tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\ntool call-এর ফলাফল কখনো বানিয়ে বলবেন না, সবসময় tool call-এর ফলাফলের উপর ভিত্তি করে উত্তর দিন।\nকোনো পদক্ষেপ প্রয়োজনীয় কিনা তা নিয়ে অনিশ্চিত হলে, সবসময় agent-এর কাছে স্পষ্টীকরণ চান।\n"
+   }
+  },
+  "ticket": "The user has been unable to send MMS messages using their messaging app for the past few hours. Customer name: John Smith, phone number: 555-123-2002, current location: abroad in France. They will consider the issue resolved when an MMS message can be successfully sent.",
+  "initial_state": {
+   "initialization_data": null,
+   "initialization_actions": [
+    {
+     "env_type": "user",
+     "func_name": "set_user_info",
+     "arguments": {
+      "name": "John Smith",
+      "phone_number": "555-123-2002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_airplane_mode_on",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "2g_only"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "break_apn_mms_setting",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_data_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "unseat_sim_card",
+     "arguments": {}
+    },
+    {
+     "env_type": "user",
+     "func_name": "set_user_location",
+     "arguments": {
+      "abroad": true
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "turn_roaming_off",
+     "arguments": {}
+    },
+    {
+     "env_type": "assistant",
+     "func_name": "disable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     }
+    },
+    {
+     "env_type": "user",
+     "func_name": "simulate_network_search",
+     "arguments": {}
+    }
+   ],
+   "message_history": null
+  },
+  "evaluation_criteria": {
+   "actions": [
+    {
+     "action_id": "toggle_airplane_mode_0",
+     "requestor": "user",
+     "name": "toggle_airplane_mode",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "set_network_mode_preference_1",
+     "requestor": "user",
+     "name": "set_network_mode_preference",
+     "arguments": {
+      "mode": "4g_5g_preferred"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reset_apn_settings_2",
+     "requestor": "user",
+     "name": "reset_apn_settings",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reboot_device_3",
+     "requestor": "user",
+     "name": "reboot_device",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_data_4",
+     "requestor": "user",
+     "name": "toggle_data",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "reseat_sim_card_5",
+     "requestor": "user",
+     "name": "reseat_sim_card",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "enable_roaming_6",
+     "requestor": "assistant",
+     "name": "enable_roaming",
+     "arguments": {
+      "customer_id": "C1001",
+      "line_id": "L1002"
+     },
+     "info": null,
+     "compare_args": null
+    },
+    {
+     "action_id": "toggle_roaming_7",
+     "requestor": "user",
+     "name": "toggle_roaming",
+     "arguments": {},
+     "info": null,
+     "compare_args": null
+    }
+   ],
+   "env_assertions": [
+    {
+     "env_type": "user",
+     "func_name": "assert_can_send_mms",
+     "arguments": {
+      "expected_status": true
+     },
+     "assert_value": true,
+     "message": null
+    }
+   ],
+   "communicate_info": null,
+   "nl_assertions": null,
+   "reward_basis": [
+    "ENV_ASSERTION"
+   ]
+  }
+ }
+]

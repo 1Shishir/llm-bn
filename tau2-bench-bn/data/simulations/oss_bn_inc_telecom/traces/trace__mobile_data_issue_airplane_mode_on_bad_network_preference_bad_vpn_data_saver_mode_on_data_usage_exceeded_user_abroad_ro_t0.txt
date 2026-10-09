@@ -1,0 +1,308 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]  (trial 0)   REWARD=0.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 0.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 1092.9945120999982
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ (ফোন নম্বর ৫৫৫‑১২৩‑২০০২)। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায় অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, আর অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi‑তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #7] (tok p=7280 c=561) হ্যালো জন! আপনার ফোনে ডেটা সীমা অতিক্রম করার কারণে গতি কমে যেতে পারে। আপনি কি ২ GB পর্যন্ত ডেটা রিফুয়েল করতে চান, নাকি কেবলমাত্র ০.১ GB যোগ করে সীমা পূরণ করতে চান? আপনার পছন্দ জানালে আমি রিফুয়েল প্রক্রিয়া শুরু করতে পারি।
+
+[USER] ধন্যবাদ! আমি ২ GB ডেটা রিফুয়েল করতে চাই। অনুগ্রহ করে রিফুয়েল প্রক্রিয়া শুরু করুন।
+
+[ACT #8] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[THINK/SAY #9] (tok p=7498 c=95) আপনার ২ GB ডেটা রিফুয়েল সফলভাবে সম্পন্ন হয়েছে! আপনার লাইন (555‑123‑2002) এখন ২ GB অতিরিক্ত ডেটা পেয়েছে এবং চার্জ $4.00 আপনার অ্যাকাউন্টে যোগ হয়েছে। এখন আপনার ইন্টারনেট গতি উন্নত হওয়া উচিত। যদি এখনও কোনো সমস্যা থাকে বা অন্য কোনো সহায়তা প্রয়োজন হয়, আমাকে জানান!
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] দুঃখিত, কিন্তু স্পিড টেস্টে “No Connection” দেখাচ্ছে। আপনি কি দয়া করে আমার নেটওয়ার্ক সংযোগের অবস্থা যাচাই করতে পারেন? ধন্যবাদ।
+
+[ACT #10] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #11] (tok p=7696 c=796) দুঃখিত, আমি সরাসরি আপনার ফোনের নেটওয়ার্ক স্ট্যাটাস পরীক্ষা করতে পারি না কারণ আমাদের সিস্টেমে সেই টুলটি নেই। তবে আমি আপনাকে কিছু ধাপ দেখাতে পারি যেগুলো অনুসরণ করে আপনি নিজে নেটওয়ার্ক সংযোগ যাচাই করতে পারেন এবং সমস্যাটি সমাধান করতে পারেন:
+
+1. **এয়ারপ্লেন মোড**  
+   - নিশ্চিত করুন যে এয়ারপ্লেন মোড বন্ধ আছে।  
+   - যদি চালু থাকে, `toggle_airplane_mode()` (অথবা আপনার ফোনের সেটিংসে গিয়ে) বন্ধ করুন।
+
+2. **মোবাইল ডেটা**  
+   - চেক করুন মোবাইল ডেটা চালু আছে কিনা।  
+   - `toggle_data()` (অথবা সেটিংসে গিয়ে) চালু করুন।
+
+3. **রোমিং**  
+   - আপনি ফ্রান্সে আছেন, তাই ডেটা রোমিং চালু থাকা দরকার।  
+   - আপনার লাইন (555‑123‑2002) ইতিমধ্যে রোমিং সক্রিয় আছে, তবে ফোনে রোমিং চালু আছে কিনা নিশ্চিত করুন: `toggle_roaming()` চালু করুন।
+
+4. **নেটওয়ার্ক মোড**  
+   - পুরনো নেটওয়ার্ক (2G/3G) এ থাকলে ডেটা ধীর হতে পারে।  
+   - `set_network_mode_preference("4g_5g_preferred")` ব্যবহার করে 4G/5G‑এ সুইচ করুন।
+
+5. **ডিভাইস রিবুট**  
+   - উপরের সব সেটিং ঠিক থাকলেও যদি এখনও “No Connection” দেখায়, আপনার ফোনটি রিবুট করুন: `reboot_device()`।
+
+6. **সিম কার্ড**  
+   - সিম কার্ড সঠিকভাবে বসানো আছে কিনা চেক করুন।  
+   - `reseat_sim_card()` চালিয়ে সিমটি পুনরায় বসান।
+
+7. **APN সেটিংস**  
+   - ভুল APN সেটিংসও সংযোগে বাধা দিতে পারে।  
+   - `reset_apn_settings()` চালিয়ে ডিফল্ট APN সেটিংস রিসেট করুন, তারপর ফোন রিবুট করুন।
+
+এই ধাপগুলো অনুসরণ করার পর আবার `run_speed_test()` চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা। যদি এখনও সমস্যা থাকে, আমাকে জানান – আমরা আরও বিস্তারিতভাবে দেখব বা আপনাকে মানব এজেন্টের কাছে রেফার করব।
+
+[USER] ধন্যবাদ! আমি প্রথমে এয়ারপ্লেন মোড বন্ধ করে নেব। আপনি কি নিশ্চিত করতে পারেন যে এয়ারপ্লেন মোড বর্তমানে চালু আছে, নাকি আমি সরাসরি বন্ধ করে দিতে পারি?
+
+[ACT #12] check_status_bar({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #13] (tok p=8350 c=389) দুঃখিত, আমাদের সিস্টেমে সরাসরি এয়ারপ্লেন মোডের অবস্থা চেক করার টুল নেই। অনুগ্রহ করে আপনার ফোনের স্ট্যাটাস বার বা সেটিংস‑এ গিয়ে দেখুন এয়ারপ্লেন মোড চালু আছে কিনা। যদি চালু থাকে, তাহলে সেটি বন্ধ করে দিন। এরপর আবার ডেটা সংযোগ পরীক্ষা করে দেখুন। যদি এখনও “No Connection” দেখায়, আমাকে জানান—আমরা আরও পদক্ষেপ নেব।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] It looks like the speed test still reports “No Connection” even after turning off Airplane Mode.  
+Would you like me to try the next step—such as checking that mobile data is enabled, turning on roaming, or switching to a higher‑speed network mode? Let me know what you’d prefer to do next.
+
+[THINK/SAY #14] (tok p=8534 c=535) দারুণ! যেহেতু এয়ারপ্লেন মোড বন্ধ করেছেন, পরবর্তী ধাপগুলো হলো:
+
+1. **মোবাইল ডেটা চালু আছে কিনা চেক করুন**  
+   - আপনার ফোনের “Mobile Data” বা “Cellular Data” সুইচটি চালু আছে কিনা নিশ্চিত করুন।  
+   - যদি বন্ধ থাকে, `toggle_data()` (অথবা সেটিংসে গিয়ে) চালু করুন।
+
+2. **নেটওয়ার্ক মোড**  
+   - আপনার লাইন ইতিমধ্যে রোমিং সক্রিয়, তাই ডেটা রোমিং নিয়ে সমস্যা নেই।  
+   - তবে আপনি যদি 4G/5G‑এ না থাকেন, তাহলে `set_network_mode_preference("4g_5g_preferred")` ব্যবহার করে দ্রুত নেটওয়ার্কে সুইচ করতে পারেন।
+
+3. **APN সেটিংস রিসেট**  
+   - কখনও কখনও ভুল APN সেটিংস সংযোগে বাধা দেয়।  
+   - `reset_apn_settings()` চালিয়ে ডিফল্ট APN‑এ ফিরিয়ে নিন, তারপর ফোন রিবুট করুন (`reboot_device()`).
+
+আপনি প্রথমে **মোবাইল ডেটা চালু আছে কিনা** চেক করে দেখুন। যদি সেটি চালু থাকে এবং তবুও “No Connection” দেখায়, তাহলে **নেটওয়ার্ক মোড** 4G/5G‑এ সুইচ করার চেষ্টা করুন। এরপর আবার স্পিড টেস্ট চালিয়ে দেখুন।  
+
+আপনি কোন ধাপটি প্রথমে চেষ্টা করতে চান? অথবা আপনি যদি চান আমি সরাসরি টুল কল করে সেটিং পরিবর্তন করি, আমাকে জানান!
+
+[USER] মোবাইল ডেটা চালু আছে কিনা চেক করতে হলে আমি `toggle_data()` টুলটি ব্যবহার করে সেটি চালু করতে পারি (যদি ইতিমধ্যে চালু থাকে তবে এটি বন্ধ‑ও করতে পারে)। আপনি কি চান আমি তা করে দেখি, নাকি আপনি নিজে সেটিংস চেক করে আমাকে জানাতে চান?
+
+[ACT #15] toggle_data({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[THINK/SAY #16] (tok p=9028 c=148) দুঃখিত, আমাদের সিস্টেমে সরাসরি `toggle_data()` টুলটি নেই। অনুগ্রহ করে আপনার ফোনের সেটিংসে গিয়ে “Mobile Data” বা “Cellular Data” সুইচটি চালু আছে কিনা নিশ্চিত করুন। যদি এটি বন্ধ থাকে, তাহলে চালু করুন। এরপর আবার স্পিড টেস্ট চালিয়ে দেখুন। যদি এখনও “No Connection” দেখায়, আমাকে জানান—আমরা পরবর্তী ধাপে নেটওয়ার্ক মোড বা APN সেটিংস পরীক্ষা করব।
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] মোবাইল ডেটা চালু আছে কিনা নিশ্চিত করার পর, পরবর্তী ধাপ হলো নেটওয়ার্ক মোডকে 4G/5G‑এ সুইচ করা। আপনি কি চান আমি আপনার ডিভাইসে নেটওয়ার্ক মোড “4g_5g_preferred”‑এ সেট করি? যদি হ্যাঁ, তাহলে আমি `set_network_mode_preference` টুলটি ব্যবহার করব।
+
+[ACT #17] set_network_mode_preference({"mode": "4g_5g_preferred"})
+
+[RESULT] Error: Tool 'set_network_mode_preference' not found.
+
+[THINK/SAY #18] (tok p=9297 c=297) দারুণ! নেটওয়ার্ক মোডকে 4G/5G‑এ সুইচ করলে আপনার ডেটা গতি উল্লেখযোগ্যভাবে বাড়বে। অনুগ্রহ করে আপনার ফোনে নিম্নলিখিত ধাপগুলো অনুসরণ করুন:
+
+1. **সেটিংস খুলুন**  
+   - “Settings” → “Mobile Network” বা “Cellular Network” → “Network Mode” (অথবা “Preferred network type”)।
+
+2. **মোড নির্বাচন করুন**  
+   - “4G/5G Preferred” বা “5G/4G Preferred” অপশনটি নির্বাচন করুন।  
+   - যদি ইতিমধ্যে 4G/5G‑এ থাকে, তাহলে সেটি নিশ্চিত করুন।
+
+3. **সেটিং সংরক্ষণ করুন**  
+   - পরিবর্তনটি নিশ্চিত করুন এবং ফোনটি স্বয়ংক্রিয়ভাবে নেটওয়ার্কে পুনরায় সংযোগ করবে।
+
+এরপর আবার `run_speed_test()` চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা। যদি এখনও “No Connection” দেখায়, আমাকে জানান—আমরা আরও পদক্ষেপ নেব।
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] It looks like the network mode is now set to 4G/5G and the status bar even shows “Excellent” 5G connectivity, but the speed test still reports “No Connection.”  
+Could you please advise what the next step should be? I’m ready to try whatever you recommend.
+
+[ACT #19] reset_apn_settings({})
+
+[RESULT] Error: Tool 'reset_apn_settings' not found.
+
+[THINK/SAY #20] (tok p=9647 c=541) দারুণ! 4G/5G‑এ সুইচ করার পরও “No Connection” দেখালে, সাধারণত **APN সেটিংস** বা **ডিভাইস রিবুট**‑এর সমস্যা থাকে। নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **APN সেটিংস রিসেট করুন**  
+   - **Android**:  
+     1. “Settings” → “Mobile Network” → “Access Point Names” (APN)  
+     2. আপনার ক্যারিয়ারের APN‑এ ট্যাপ করুন (সাধারণত “YourCarrier” বা “YourCarrier‑Data”)  
+     3. “Reset to default” বা “Delete”‑এর পরে “Save” ট্যাপ করুন।  
+     4. আবার “Settings” → “Mobile Network” → “Access Point Names” এ গিয়ে ডিফল্ট APN‑টি নির্বাচন করুন।  
+   - **iPhone**:  
+     1. “Settings” → “Cellular” → “Cellular Data Options” → “Cellular Network”  
+     2. “APN” ফিল্ডে ডিফল্ট মান লিখুন (আপনার ক্যারিয়ারের সাপোর্ট পেজে পাবেন)।  
+     3. সেভ করুন।  
+
+2. **ডিভাইস রিবুট করুন**  
+   - APN রিসেটের পরে ফোনটি রিবুট করুন যাতে সেটিংস কার্যকর হয়।  
+   - রিবুটের পর “Excellent” 5G‑এর আইকন দেখা যাবে এবং ডেটা সংযোগ স্বাভাবিক হওয়া উচিত।  
+
+3. **স্পিড টেস্ট পুনরায় চালান**  
+   - `run_speed_test()` (অথবা আপনার ফোনের স্পিড টেস্ট অ্যাপ) চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা।  
+
+যদি এই ধাপগুলো অনুসরণ করার পরও “No Connection” দেখায়, তাহলে সম্ভবত **রোমিং সেটিং** বা **SIM‑এর সমস্যা** থাকতে পারে। সেই ক্ষেত্রে, অনুগ্রহ করে আমাকে জানান—আমরা আরও পদক্ষেপ নেব বা আপনাকে মানব এজেন্টের কাছে রেফার করব।
+
+[USER] ধন্যবাদ! আমি এখন APN সেটিংস রিসেট করে ফোনটি রিবুট করতে চাই। আপনি কি চান আমি প্রথমে APN রিসেট করি, নাকি সরাসরি রিবুট করে দেখি? আপনার পরামর্শ অনুযায়ী এগোতে প্রস্তুত আছি।
+
+[ACT #21] reboot_device({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'reboot_device' not found.
+
+[THINK/SAY #22] (tok p=10234 c=286) দারুণ! প্রথমে **APN সেটিংস রিসেট** করা ভালো, কারণ রিবুটের পরে সেটিংস কার্যকর হবে। অনুগ্রহ করে নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **APN রিসেট করুন**  
+   - আপনার ফোনের সেটিংসে গিয়ে “Mobile Network” → “Access Point Names” (APN) এ যান।  
+   - আপনার ক্যারিয়ারের APN‑এ ট্যাপ করে “Reset to default” বা “Delete”‑এর পরে “Save” ট্যাপ করুন।  
+   - এরপর ডিফল্ট APN‑টি নির্বাচন করুন।  
+
+2. **ফোন রিবুট করুন**  
+   - APN রিসেটের পরে ফোনটি রিবুট করুন যাতে পরিবর্তনগুলো কার্যকর হয়।  
+
+3. **স্পিড টেস্ট চালান**  
+   - রিবুটের পর “Excellent” 5G‑এর আইকন দেখা যাবে।  
+   - এরপর `run_speed_test()` (অথবা আপনার স্পিড টেস্ট অ্যাপ) চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা।  
+
+যদি রিবুটের পরও “No Connection” দেখায়, আমাকে জানান—আমরা আরও পদক্ষেপ নেব বা আপনাকে মানব এজেন্টের কাছে রেফার করব। শুভকামনা!
+
+[USER] 
+
+[RESULT] APN settings will reset at reboot.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Resetting APN settings...
+Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] It looks like the APN reset and reboot didn’t resolve the issue—speed test still shows “No Connection.”  
+Could you please check if data roaming is enabled on the device? If it’s off, I can toggle it on. Let me know what you find.
+
+[ACT #23] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming was already enabled
+
+[THINK/SAY #24] (tok p=10627 c=625) রোমিং ইতিমধ্যেই সক্রিয় আছে (আপনার লাইন L1002‑এর `roaming_enabled` = true)।  
+তবুও “No Connection” দেখাচ্ছে, তাই সম্ভবত অন্য কোনো সেটিং বাধা দিচ্ছে। নিচের বিষয়গুলো যাচাই করে দেখুন:
+
+1. **SIM কার্ডের অবস্থা**  
+   - আপনার ফোনে “SIM status” চেক করুন (সাধারণত Settings → Mobile Network → SIM status)।  
+   - যদি “Missing” বা “Locked” দেখায়, তাহলে SIM‑টি বের করে পুনরায় বসান (`reseat_sim_card()`‑এর সমতুল্য)।
+
+2. **ডেটা রেস্ট্রিকশন / ডেটা সেভার**  
+   - “Data Saver” চালু থাকলে ডেটা সংযোগ সীমিত হতে পারে।  
+   - Settings → Mobile Network → Data Saver বন্ধ করুন (`toggle_data_saver_mode()`‑এর সমতুল্য)।
+
+3. **VPN**  
+   - VPN চালু থাকলে ডেটা গতি কমে যেতে পারে বা সংযোগ ব্লক হতে পারে।  
+   - Settings → VPN → “Disconnect” করুন (`disconnect_vpn()`‑এর সমতুল্য)।
+
+4. **APN পুনরায় চেক করুন**  
+   - নিশ্চিত করুন APN‑এর সব ফিল্ড (APN, MMSC, MMS proxy, etc.) সঠিক আছে।  
+   - যদি সন্দেহ থাকে, আবার “Reset to default” করুন এবং ফোন রিবুট করুন।
+
+5. **স্পিড টেস্ট পুনরায় চালান**  
+   - উপরের সব সেটিং ঠিক করার পরে `run_speed_test()` (অথবা আপনার স্পিড টেস্ট অ্যাপ) চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা।
+
+যদি এই ধাপগুলো অনুসরণ করার পরও “No Connection” দেখায়, তাহলে আমাকে জানান—আমরা আরও গভীরভাবে তদন্ত করব বা আপনাকে মানব এজেন্টের কাছে রেফার করব।
+
+[USER] 
+
+[RESULT] Your SIM card is active and working.
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] VPN disconnected successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] Despite disabling Data Saver and disconnecting the VPN, the speed test still reports “No Connection.”  
+It seems the SIM is active and roaming is enabled, so the issue might be deeper.  
+
+Could you please check if the mobile data toggle is truly on (i.e., “Mobile Data” is enabled in Settings)? If it’s already on, we may need to contact the carrier or consider a more advanced troubleshooting step. Let me know what you find.
+
+[THINK/SAY #25] (tok p=11166 c=246) দুঃখিত, আমাদের সিস্টেমে সরাসরি “Mobile Data” সুইচের অবস্থা চেক করার টুল নেই। অনুগ্রহ করে আপনার ফোনের সেটিংসে গিয়ে নিশ্চিত করুন:
+
+1. **Settings** → **Mobile Network** (বা **Cellular Network**)  
+2. “Mobile Data” বা “Cellular Data” সুইচটি **ON** আছে কিনা দেখুন।  
+   - যদি বন্ধ থাকে, তাহলে চালু করুন।  
+
+এই ধাপটি সম্পন্ন করার পর আবার স্পিড টেস্ট চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা। যদি এখনও “No Connection” দেখায়, তাহলে সম্ভবত ক্যারিয়ারের নেটওয়ার্ক বা SIM‑এর গভীরতর সমস্যা আছে। সেই ক্ষেত্রে আমরা আপনাকে ক্যারিয়ার সাপোর্টের সাথে যোগাযোগ করতে বা মানব এজেন্টের কাছে রেফার করতে পারি। আমাকে জানান কীভাবে এগোতে চান!
+
+[USER] I’m still seeing “No Connection” after all the steps we’ve tried. It looks like the issue might be deeper than we can resolve here—perhaps a carrier‑side problem or a more advanced setting that isn’t exposed through the tools we have.  
+
+Would you like me to transfer you to a human agent who can reach out to the carrier on your behalf, or would you prefer to contact the carrier support team directly?
+
+[ACT #26] transfer_to_human_agents({"summary": "User is experiencing persistent 'No Connection' issue after troubleshooting steps. Unable to resolve via available tools. User offered to transfer to human agent."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #27] (tok p=11524 c=21) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=228571 completion=5844 total=234415

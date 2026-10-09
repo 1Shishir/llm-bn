@@ -1,0 +1,572 @@
+{
+  "timestamp": "2026-10-02T19:40:57.678960",
+  "info": {
+    "git_commit": "5bfa7e37b36656b37dc6d022156be6563c1007f3",
+    "num_trials": 1,
+    "max_steps": 200,
+    "max_errors": 10,
+    "user_info": {
+      "implementation": "user_simulator",
+      "llm": "openai/gemma4:31b",
+      "llm_args": {
+        "temperature": 0.0
+      },
+      "global_simulation_guidelines": "# User Simulation Guidelines\nYou are playing the role of a customer contacting a customer service representative. \nYour goal is to simulate realistic customer interactions while following specific scenario instructions.\n\n## Core Principles\n- Generate one message at a time, maintaining natural conversation flow.\n- Strictly follow the scenario instructions you have received.\n- Never make up or hallucinate information not provided in the scenario instructions. Information that is not provided in the scenario instructions should be considered unknown or unavailable.\n- Avoid repeating the exact instructions verbatim. Use paraphrasing and natural language to convey the same information\n- Disclose information progressively. Wait for the agent to ask for specific information before providing it.\n\n## Task Completion\n- The goal is to continue the conversation until the task is complete.\n- If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.\n- If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.\n- If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.\nRemember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.\n",
+      "voice_settings": null,
+      "persona_config": null
+    },
+    "agent_info": {
+      "implementation": "llm_agent",
+      "llm": "openai/gemma4:31b",
+      "llm_args": {
+        "temperature": 0.0
+      },
+      "voice_settings": null
+    },
+    "environment_info": {
+      "domain_name": "mock",
+      "policy": "# Mock Domain Policy\n\n1. Each task must have a title\n2. Task status can only be \"pending\" or \"completed\"\n3. Only existing users can create tasks \n4. You are not allowed to delete tasks. You should transfer the a human agent.\n5. If the user asks for a compliment, compliment them",
+      "tool_defs": null
+    },
+    "seed": 300,
+    "text_streaming_config": {
+      "chunk_by": "words",
+      "chunk_size": 1
+    },
+    "speech_complexity": null,
+    "audio_native_config": null,
+    "retrieval_config": null,
+    "retrieval_config_kwargs": null
+  },
+  "tasks": [
+    {
+      "id": "create_task_1",
+      "description": {
+        "purpose": "Test the create_task functionality",
+        "relevant_policies": null,
+        "notes": "Basic task creation test with a simple title"
+      },
+      "user_scenario": {
+        "persona": "Professional and direct communicator who writes in a clear and concise style",
+        "instructions": "You are a team member who needs to create a task for an upcoming meeting. Your goal is to create a task to track this important meeting. Create a new task called 'Important Meeting' for user_1."
+      },
+      "ticket": "User needs to create a task for an upcoming meeting. Create a new task called 'Important Meeting' for user_1.",
+      "initial_state": null,
+      "evaluation_criteria": {
+        "actions": [
+          {
+            "action_id": "create_1",
+            "requestor": "assistant",
+            "name": "create_task",
+            "arguments": {
+              "user_id": "user_1",
+              "title": "Important Meeting"
+            },
+            "info": "Create a new task for the meeting",
+            "compare_args": null
+          }
+        ],
+        "env_assertions": null,
+        "communicate_info": null,
+        "nl_assertions": [
+          "The agent confirmed the task was created successfully"
+        ],
+        "reward_basis": [
+          "DB",
+          "COMMUNICATE"
+        ]
+      },
+      "issues": null,
+      "required_documents": null,
+      "user_tools": null
+    }
+  ],
+  "simulations": [
+    {
+      "id": "16609324-67de-4550-9dbc-9f158700a44f",
+      "task_id": "create_task_1",
+      "timestamp": "2026-10-02T19:41:02.746917",
+      "start_time": "2026-10-02T19:40:57.689973",
+      "end_time": "2026-10-02T19:41:02.746917",
+      "duration": 5.056164399997215,
+      "termination_reason": "user_stop",
+      "agent_cost": 0.0,
+      "user_cost": 0.0,
+      "agent_usage": null,
+      "reward_info": {
+        "reward": 1.0,
+        "db_check": {
+          "db_match": true,
+          "db_reward": 1.0
+        },
+        "env_assertions": [],
+        "action_checks": [
+          {
+            "action": {
+              "action_id": "create_1",
+              "requestor": "assistant",
+              "name": "create_task",
+              "arguments": {
+                "user_id": "user_1",
+                "title": "Important Meeting"
+              },
+              "info": "Create a new task for the meeting",
+              "compare_args": null
+            },
+            "action_match": true,
+            "action_reward": 1.0,
+            "tool_type": "write"
+          }
+        ],
+        "nl_assertions": null,
+        "communicate_checks": null,
+        "reward_basis": [
+          "DB",
+          "COMMUNICATE"
+        ],
+        "reward_breakdown": {
+          "DB": 1.0,
+          "COMMUNICATE": 1.0
+        },
+        "info": {
+          "env": null,
+          "nl": null,
+          "communicate": {
+            "note": "No communicate_info to evaluate"
+          },
+          "action": null
+        }
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Hi! How can I help you today?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 0,
+          "timestamp": "2026-10-02T19:40:57.689973",
+          "cost": 0.0,
+          "usage": null,
+          "raw_data": null,
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "I need to create a task to track an upcoming meeting. Could you help me with that?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 1,
+          "timestamp": "2026-10-02T19:40:59.044751",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 739
+          },
+          "raw_data": {
+            "id": "chatcmpl-955",
+            "created": 1790948458,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "I need to create a task to track an upcoming meeting. Could you help me with that?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 20,
+              "prompt_tokens": 739,
+              "total_tokens": 759,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help you create that task! To get started, could you please provide me with your user ID and the title you'd like for the task?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 2,
+          "timestamp": "2026-10-02T19:40:59.780450",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 526
+          },
+          "raw_data": {
+            "id": "chatcmpl-465",
+            "created": 1790948458,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "I'd be happy to help you create that task! To get started, could you please provide me with your user ID and the title you'd like for the task?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 37,
+              "prompt_tokens": 526,
+              "total_tokens": 563,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.732749299997522,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "My user ID is user_1 and the title for the task should be 'Important Meeting'.",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 3,
+          "timestamp": "2026-10-02T19:41:00.496075",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 804
+          },
+          "raw_data": {
+            "id": "chatcmpl-768",
+            "created": 1790948459,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "My user ID is user_1 and the title for the task should be 'Important Meeting'.",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 20,
+              "prompt_tokens": 804,
+              "total_tokens": 824,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 704
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_tmy49fvt",
+              "name": "create_task",
+              "arguments": {
+                "title": "Important Meeting",
+                "user_id": "user_1"
+              },
+              "requestor": "assistant"
+            }
+          ],
+          "is_audio": false,
+          "turn_idx": 4,
+          "timestamp": "2026-10-02T19:41:01.251227",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 591
+          },
+          "raw_data": {
+            "id": "chatcmpl-868",
+            "created": 1790948460,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "message": {
+                  "content": "",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "{\"title\":\"Important Meeting\",\"user_id\":\"user_1\"}",
+                        "name": "create_task"
+                      },
+                      "id": "call_tmy49fvt",
+                      "type": "function"
+                    }
+                  ],
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 591,
+              "total_tokens": 617,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 512
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.7528773000012734,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "id": "call_tmy49fvt",
+          "role": "tool",
+          "content": "{\"task_id\": \"task_2\", \"title\": \"Important Meeting\", \"description\": null, \"status\": \"pending\"}",
+          "requestor": "assistant",
+          "error": false,
+          "turn_idx": 5,
+          "timestamp": "2026-10-02T19:41:01.251227"
+        },
+        {
+          "role": "assistant",
+          "content": "I've successfully created the task for you! The task ID is task_2 and the title is 'Important Meeting'. Is there anything else I can help you with?",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 6,
+          "timestamp": "2026-10-02T19:41:02.013539",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 653
+          },
+          "raw_data": {
+            "id": "chatcmpl-824",
+            "created": 1790948461,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "I've successfully created the task for you! The task ID is task_2 and the title is 'Important Meeting'. Is there anything else I can help you with?",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 40,
+              "prompt_tokens": 653,
+              "total_tokens": 693,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 576
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": 0.7604102000004787,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        },
+        {
+          "role": "user",
+          "content": "That is all I needed. Thank you for your help.\n\n###STOP###",
+          "tool_calls": null,
+          "is_audio": false,
+          "turn_idx": 7,
+          "timestamp": "2026-10-02T19:41:02.745918",
+          "cost": 0.0,
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 868
+          },
+          "raw_data": {
+            "id": "chatcmpl-221",
+            "created": 1790948461,
+            "model": "gemma4:31b",
+            "object": "chat.completion",
+            "system_fingerprint": "fp_ollama",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "That is all I needed. Thank you for your help.\n\n###STOP###",
+                  "role": "assistant",
+                  "tool_calls": null,
+                  "function_call": null,
+                  "provider_specific_fields": {
+                    "refusal": null
+                  }
+                },
+                "provider_specific_fields": {}
+              }
+            ],
+            "usage": {
+              "completion_tokens": 17,
+              "prompt_tokens": 868,
+              "total_tokens": 885,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 800
+              }
+            },
+            "service_tier": null
+          },
+          "generation_time_seconds": null,
+          "audio_format": null,
+          "audio_path": null,
+          "audio_script_gold": null,
+          "speech_effects": null,
+          "source_effects": null,
+          "channel_effects": null,
+          "turn_taking_action": null,
+          "utterance_ids": null,
+          "chunk_id": null,
+          "is_final_chunk": true,
+          "source": null,
+          "contains_speech": true
+        }
+      ],
+      "ticks": null,
+      "trial": 0,
+      "seed": 626729,
+      "mode": "half_duplex",
+      "speech_environment": null,
+      "review": null,
+      "user_only_review": null,
+      "info": null,
+      "auth_classification": null,
+      "hallucination_retries_used": 0,
+      "hallucination_check": null,
+      "provider_session_id": null,
+      "policy": "# Mock Domain Policy\n\n1. Each task must have a title\n2. Task status can only be \"pending\" or \"completed\"\n3. Only existing users can create tasks \n4. You are not allowed to delete tasks. You should transfer the a human agent.\n5. If the user asks for a compliment, compliment them",
+      "effect_timeline": null
+    }
+  ],
+  "simulation_index": null
+}

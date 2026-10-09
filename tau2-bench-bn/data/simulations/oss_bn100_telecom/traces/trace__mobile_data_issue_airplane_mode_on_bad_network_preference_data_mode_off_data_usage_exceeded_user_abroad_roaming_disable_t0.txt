@@ -1,0 +1,216 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 261.3545028000008
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ (ফোন নম্বর ৫৫৫‑১২৩‑২০০২)। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায় অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi‑তে অ্যাক্সেস নেই। আপনি কি আমাকে সাহায্য করতে পারবেন?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[THINK/SAY #7] (tok p=7279 c=407) আপনার লাইন (555‑123‑2002) বর্তমানে **Premium Plan**‑এ আছে, যার ডেটা সীমা ১৫ GB। আপনার ব্যবহার ১৫.১ GB, তাই আপনি সামান্য সীমা অতিক্রম করেছেন।  
+ফ্রান্সে থাকাকালীন ডেটা রোমিং সক্রিয় না থাকলে ডেটা গতি কমে যায়।  
+
+দুটি পদক্ষেপে আমরা আপনার সমস্যার সমাধান করতে পারি:
+
+1. **ডেটা রোমিং সক্রিয় করা** – এতে আপনি ফ্রান্সে ডেটা ব্যবহার করতে পারবেন।  
+2. **ডেটা রিফুয়েল করা** – সীমা অতিক্রমের কারণে গতি কমে যায়; ০.১ GB বা তার বেশি যোগ করলে আপনি “excellent” গতি পেতে পারবেন।  
+
+আপনি কত গিগাবাইট রিফুয়েল করতে চান? (সর্বোচ্চ ২ GB পর্যন্ত)
+
+[USER] ঠিক আছে, আমি ২ GB রিফুয়েল করতে চাই। এরপর দয়া করে ডেটা রোমিং সক্রিয় করুন।
+
+[ACT #8] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[ACT #9] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[THINK/SAY #10] (tok p=7660 c=65) ✅ আপনার ২ GB ডেটা রিফুয়েল করা হয়েছে এবং ফ্রান্সে ডেটা রোমিং সক্রিয় করা হয়েছে। এখন আপনার ফোনে “excellent” ইন্টারনেট গতি পাওয়া উচিত।  
+
+যদি এখনও কোনো সমস্যা থাকে, আমাকে জানান!
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] It looks like the speed test couldn’t connect—no connection was detected. Could you please check my current network status and let me know if everything is set up correctly?
+
+[ACT #11] check_network_status({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #12] (tok p=7817 c=452) দুঃখিত, আমাদের সিস্টেমে সরাসরি আপনার ফোনের নেটওয়ার্ক স্ট্যাটাস চেক করার টুল নেই। তবে আপনি আপনার ডিভাইসে **“check_network_status”** (অথবা “Check Network Status”) ফিচারটি চালিয়ে দেখতে পারেন।  
+
+**কীভাবে করবেন:**
+
+1. **সেটিংস** → **মোবাইল নেটওয়ার্ক** → **নেটওয়ার্ক স্ট্যাটাস চেক করুন** (অথবা আপনার ফোনের মেনুতে “Network Status” খুঁজুন)।  
+2. স্ক্রিনে দেখানো তথ্যগুলো আমাকে জানান:  
+   - এয়ারপ্লেন মোড (ON/OFF)  
+   - সিগন্যাল শক্তি (none, poor, fair, good, excellent)  
+   - নেটওয়ার্ক টাইপ (5G, 4G, 3G, 2G)  
+   - মোবাইল ডেটা (ON/OFF)  
+   - রোমিং (ON/OFF)  
+
+এই তথ্যগুলো পেলে আমি নিশ্চিত করতে পারব যে সবকিছু সঠিকভাবে সেট‑আপ হয়েছে কিনা। যদি কোনো সেটিংস ভুল থাকে, আমি আপনাকে ধাপে ধাপে ঠিক করতে সাহায্য করব।
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶¹ Poor | 2G | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] Here’s what I see after turning off airplane mode:
+
+- **Airplane Mode:** OFF  
+- **SIM Card Status:** active  
+- **Cellular Connection:** connected  
+- **Signal Strength:** poor  
+- **Network Type:** 2G  
+- **Mobile Data:** disabled  
+- **Data Roaming:** enabled  
+- **Wi‑Fi Radio:** OFF  
+- **Wi‑Fi Connected:** No  
+
+It looks like my mobile data is still turned off. Could you help me enable it so I can test the speed again?
+
+[ACT #13] toggle_data({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[ACT #14] toggle_data({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[ACT #15] toggle_data({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[ACT #16] toggle_data({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data' not found.
+
+[THINK/SAY #17] (tok p=8403 c=415) মোবাইল ডেটা চালু করতে আপনাকে আপনার ফোনের সেটিংস‑এ যেতে হবে। নিচের ধাপগুলো অনুসরণ করুন:
+
+1. **সেটিংস** → **মোবাইল নেটওয়ার্ক** (বা **সেলুলার ডেটা**)  
+2. **মোবাইল ডেটা** সুইচটি **ON** করুন।  
+   - যদি সুইচটি ধূসর (disabled) থাকে, তাহলে প্রথমে “Data Roaming” চালু আছে কিনা নিশ্চিত করুন (আপনি ইতিমধ্যে চালু করেছেন)।  
+3. সুইচটি চালু করার পর, স্ক্রিনে “Data Enabled” বা “📱 Data Enabled” আইকন দেখা যাবে।  
+
+এরপর আবার **Speed Test** চালিয়ে দেখুন। যদি এখনও “no connection” দেখায়, তাহলে নেটওয়ার্ক টাইপ ২G থাকার কারণে ডেটা কাজ নাও করতে পারে। সেই ক্ষেত্রে নেটওয়ার্ক মোডকে 4G/5G‑এ পরিবর্তন করতে হবে:
+
+- **সেটিংস** → **মোবাইল নেটওয়ার্ক** → **নেটওয়ার্ক মোড** → “4G/5G Preferred” নির্বাচন করুন।  
+
+এই পরিবর্তনগুলো করার পর ফোনটি রিবুট (বন্ধ‑চালু) করলে সেটিংস কার্যকর হবে।  
+
+আপনি যদি এগুলো করে থাকেন এবং এখনও সমস্যা থাকে, আমাকে জানান—আমরা আরও সমাধান দেখব!
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 0.05 Mbps (Very Poor). Connection is very slow. Basic web browsing might be difficult.
+
+[USER] I’ve turned the mobile data on, but the speed test still shows a very poor 0.05 Mbps. I’m a bit frustrated—this isn’t the “excellent” speed I need. Could you please check if the network mode is set to 4G/5G or suggest the next step to get a proper connection?
+
+[THINK/SAY #18] (tok p=8797 c=484) দারুণ, মোবাইল ডেটা চালু করেছেন! এখন যেহেতু নেটওয়ার্ক টাইপ ২G, তাই গতি খুবই কম।  
+**পরবর্তী পদক্ষেপ** হলো নেটওয়ার্ক মোডকে 4G/5G‑এ পরিবর্তন করা এবং ডিভাইসটি রিবুট করা।  
+
+**কীভাবে করবেন:**
+
+1. **সেটিংস** → **মোবাইল নেটওয়ার্ক** (বা **সেলুলার ডেটা**)  
+2. **নেটওয়ার্ক মোড** বা **নেটওয়ার্ক টাইপ**‑এ ট্যাপ করুন।  
+3. তালিকা থেকে **“4G/5G Preferred”** (অথবা “4G Only” যদি 5G না থাকে) নির্বাচন করুন।  
+4. পরিবর্তনটি নিশ্চিত হলে, ফোনটি **রিবুট** করুন (বন্ধ‑চালু)।  
+
+রিবুটের পর আবার **Speed Test** চালিয়ে দেখুন। 4G/5G‑এ গেলে গতি “excellent” (সাধারণত 10 Mbps‑এর বেশি) হওয়া উচিত।  
+
+যদি এখনও গতি কম থাকে, আমাকে জানান—আমরা আরও বিকল্প দেখব (যেমন ডেটা রিফুয়েল, নেটওয়ার্ক ক্যারিয়ার সাপোর্ট ইত্যাদি)।
+
+[USER] 
+
+[RESULT] Failed to set network mode: '4G/5G Preferred' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] Great news! After switching to 4G/5G Preferred and rebooting, the speed test now shows **275 Mbps**—that’s definitely “excellent” speed.  
+
+Everything looks good on my end. Thank you for your help!
+
+[THINK/SAY #19] (tok p=9151 c=61) দারুণ! 275 Mbps সত্যিই “excellent” গতি। আপনার যদি আর কোনো প্রশ্ন বা সহায়তার প্রয়োজন হয়, আমাকে জানাতে দ্বিধা করবেন না। শুভ দিন কাটুক!
+
+[USER] ধন্যবাদ! আপনার দিনটিও শুভ হোক!
+
+[THINK/SAY #20] (tok p=9215 c=35) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! শুভ দিন!
+
+[THINK/SAY #21] (tok p=9247 c=34) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! শুভ দিন!###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=157880 completion=4015 total=161895

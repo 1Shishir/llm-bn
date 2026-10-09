@@ -1,0 +1,302 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 2045.8352809999997
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমি জন স্মিথ, আমার ফোন নম্বর ৫৫৫‑১২৩‑২০০২। আমি বর্তমানে ফ্রান্সে আছি এবং আমার মোবাইল ডেটা ঠিকমতো কাজ করছে না। এটা হয় হঠাৎ বন্ধ হয়ে যায় অথবা খুব ধীরগতির। আমি চাই আমার ফোনে 'excellent' ইন্টারনেট স্পিড পেতে, অন্য কোনো স্পিড (poor, fair, good) মেনে নিতে রাজি নই। আমার Wi‑Fi‑তে অ্যাক্সেস নেই। আমি ২.০ GB ডেটা রিফুয়েল করতে রাজি, কিন্তু আমার ডেটা প্ল্যান পরিবর্তন করতে চাই না। ধন্যবাদ।
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #3] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #4] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 15.1, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1003"})
+
+[RESULT] {"line_id": "L1003", "phone_number": "555-123-2003", "status": "Suspended", "plan_id": "P1001", "device_id": "D1003", "data_used_gb": 0.0, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-06-30", "last_plan_change_date": "2024-10-05", "last_sim_replacement_date": null, "suspension_start_date": "2025-02-01"}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #7] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[THINK/SAY #8] (tok p=7352 c=543) আপনার লাইন (555‑123‑2002) বর্তমানে 15.1 GB ডেটা ব্যবহার করছে, যা আপনার প্ল্যানের 15 GB সীমা অতিক্রম করেছে। ফলে ডেটা সংযোগ বন্ধ হয়ে যাচ্ছে। আপনি 2 GB রিফুয়েল করতে চান, যা আপনাকে আবার ডেটা ব্যবহার করতে দেবে এবং আপনার ডেটা সংযোগ পুনরুদ্ধার হবে।  
+
+রিফুয়েল করার আগে, দয়া করে নিশ্চিত করুন যে আপনি 2 GB রিফুয়েল করতে চান এবং প্রতি GB‑এর মূল্য $2.00, তাই মোট চার্জ হবে **$4.00**।  
+
+আপনি কি এগিয়ে যেতে চান?
+
+[USER] হ্যাঁ, দয়া করে ২ GB রিফুয়েল করুন। ধন্যবাদ।
+
+[ACT #9] refuel_data({"customer_id": "C1001", "line_id": "L1002", "gb_amount": 2})
+
+[RESULT] {"message": "Successfully added 2 GB of data for line L1002 for $4.00", "new_data_refueling_gb": "2.0", "charge": "4.0"}
+
+[THINK/SAY #10] (tok p=7620 c=108) ✅ 2 GB ডেটা সফলভাবে রিফুয়েল করা হয়েছে!  
+- চার্জ: **$4.00**  
+- নতুন ডেটা রিফুয়েল: **2.0 GB**  
+
+এখন আপনার ডেটা সংযোগ পুনরায় সক্রিয় হওয়া উচিত। যদি আপনি এখনও ধীরগতির বা সংযোগ বিচ্ছিন্নতার সমস্যায় পড়েন, দয়া করে আমাকে জানান, আমি আরও সহায়তা করব। ধন্যবাদ!
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: No
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] I just checked my phone’s status: Airplane Mode is ON, I have no cellular service, mobile data is disabled, and Wi‑Fi is off. What should I do next?
+
+[ACT #11] toggle_airplane_mode({})
+
+[RESULT] Error: Tool 'toggle_airplane_mode' not found.
+
+[THINK/SAY #12] (tok p=7813 c=545) Airplane Mode ON এবং মোবাইল ডেটা OFF থাকায় আপনার ফোনে কোনো সেলুলার সিগন্যালই আসছে না।  
+এটি ঠিক করতে আপনাকে প্রথমে **Airplane Mode বন্ধ** করতে হবে, তারপর **মোবাইল ডেটা চালু** করতে হবে। নিচে ধাপে ধাপে কীভাবে করবেন তা দেওয়া হলো:
+
+1. **Airplane Mode বন্ধ করুন**  
+   - আপনার ফোনের **সেটিংস** অ্যাপ খুলুন।  
+   - **Network & Internet** (বা **Connections**) → **Airplane mode** ট্যাপ করুন।  
+   - সুইচটি **OFF** অবস্থায় টগল করুন।  
+   - (অথবা, স্ক্রিনের উপরের স্ট্যাটাস বার থেকে দ্রুত সেটিংস খুলে Airplane Mode আইকন ট্যাপ করে বন্ধ করতে পারেন।)
+
+2. **মোবাইল ডেটা চালু করুন**  
+   - একই **Network & Internet** → **Mobile network** → **Data usage** (বা **Mobile data**) ট্যাপ করুন।  
+   - **Mobile data** সুইচটি **ON** করুন।  
+
+3. **রিফুয়েল করা ডেটা ব্যবহার করুন**  
+   - এখন আপনার লাইন (555‑123‑2002) 2 GB রিফুয়েল পেয়েছে, তাই আপনি আবার ইন্টারনেট ব্যবহার করতে পারবেন।  
+
+4. **রিফুয়েল নিশ্চিত করুন**  
+   - যদি আপনি এখনও ধীরগতির বা সংযোগ বিচ্ছিন্নতার সমস্যায় পড়েন, তাহলে আপনার ফোনে **Speed Test** চালিয়ে দেখুন।  
+   - যদি Speed Test এখনও “poor” বা “fair” দেখায়, তাহলে আপনার ফোনের **Network mode preference** চেক করে 4G/5G‑এ সেট করুন (সেটিংস → Network & Internet → Mobile network → Preferred network type → 4G/5G)।  
+
+এই ধাপগুলো অনুসরণ করলে আপনার ডেটা সংযোগ “excellent” গতি পেতে সক্ষম হবে। যদি কোনো ধাপে সমস্যা হয় বা আরও সহায়তা দরকার হয়, আমাকে জানান!
+
+[USER] ধন্যবাদ! প্রথমে আমি Airplane Mode বন্ধ করব, তারপর মোবাইল ডেটা চালু করব। এগিয়ে যেতে চান?
+
+[THINK/SAY #13] (tok p=8307 c=73) দারুণ! অনুগ্রহ করে প্রথমে Airplane Mode বন্ধ করুন, তারপর মোবাইল ডেটা চালু করুন। এগিয়ে যেতে প্রস্তুত হলে আমাকে জানান—আমি পরবর্তী ধাপগুলোতে আপনাকে গাইড করব।
+
+[USER] হ্যাঁ, অনুগ্রহ করে এগিয়ে যান। আমি এখনই Airplane Mode বন্ধ করছি, তারপর মোবাইল ডেটা চালু করব।
+
+[THINK/SAY #14] (tok p=8403 c=363) চমৎকার! এখন যেহেতু আপনি Airplane Mode বন্ধ করেছেন এবং মোবাইল ডেটা চালু করেছেন, নিচের ধাপগুলো অনুসরণ করুন যাতে আপনার ডেটা সংযোগ “excellent” গতি পায়:
+
+1. **ডেটা ব্যবহার চেক করুন**  
+   - আপনার ফোনে **Speed Test** চালান (সেটিংস → Network & Internet → Mobile network → Speed Test বা অ্যাপ স্টোর থেকে “Speed Test” অ্যাপ ডাউনলোড করে চালান)।  
+   - ফলাফল “excellent” হলে সব ঠিক আছে।  
+
+2. **নেটওয়ার্ক মোড সেট করুন**  
+   - যদি Speed Test “good” বা “fair” দেখায়, তাহলে নেটওয়ার্ক মোডকে 4G/5G‑এ সেট করুন:  
+     - **সেটিংস** → **Network & Internet** → **Mobile network** → **Preferred network type** → **4G/5G** (বা “4G/5G preferred”)।  
+
+3. **রিফুয়েল করা ডেটা ব্যবহার করুন**  
+   - আপনার লাইন (555‑123‑2002) এখন 2 GB রিফুয়েল পেয়েছে, তাই আপনি আবার ইন্টারনেট ব্যবহার করতে পারবেন।  
+
+4. **রিফুয়েল নিশ্চিত করুন**  
+   - Speed Test আবার চালিয়ে নিশ্চিত করুন যে গতি “excellent” হয়েছে।  
+
+যদি Speed Test এখনও “poor” বা “fair” দেখায়, অথবা আপনি কোনো ত্রুটি বার্তা পান, আমাকে জানান—আমি আরও সহায়তা করব। শুভ ব্রাউজিং!
+
+[USER] দারুণ! এখনই একটি Speed Test চালিয়ে দেখুন আপনার ডেটা গতি কেমন হচ্ছে।  
+- **Speed Test চালানোর জন্য**:  
+  1. আপনার ফোনে “Speed Test” অ্যাপ খুলুন (অথবা Settings → Network & Internet → Mobile network → Speed Test)।  
+  2. টেস্টটি সম্পন্ন হতে দিন এবং ফলাফলটি আমাকে জানান।  
+
+যদি ফলাফল “excellent” হয়, তাহলে সব ঠিক আছে। যদি “good” বা “fair” দেখায়, তাহলে নেটওয়ার্ক মোড 4G/5G‑এ সেট করে আবার টেস্ট চালান। আমাকে ফলাফল জানান, আমি পরবর্তী ধাপগুলোতে আপনাকে গাইড করব।
+
+[THINK/SAY #15] (tok p=8916 c=135) দারুণ! অনুগ্রহ করে আপনার ফোনে “Speed Test” অ্যাপ খুলে টেস্টটি চালান। টেস্টটি সম্পন্ন হলে ফলাফলটি আমাকে জানান। যদি গতি “excellent” হয়, তাহলে সব ঠিক আছে। যদি “good” বা “fair” দেখায়, তাহলে নেটওয়ার্ক মোড 4G/5G‑এ সেট করে আবার টেস্ট চালান। আপনার ফলাফল শোনার অপেক্ষায় আছি!
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] দুঃখিত, Speed Test চালাতে গিয়ে দেখা যাচ্ছে “No Connection”। মনে হচ্ছে এখনও কোনো সক্রিয় ডেটা সংযোগ নেই।  
+
+এরপরের ধাপ হবে মোবাইল ডেটা চালু করা (এবং নিশ্চিত করা যে নেটওয়ার্ক মোড 4G/5G‑এ আছে)। আপনি কি চান আমি মোবাইল ডেটা চালু করি, নাকি আপনি নিজে সেটিংস পরিবর্তন করতে চান?
+
+[THINK/SAY #16] (tok p=9123 c=387) মোবাইল ডেটা চালু না থাকলে “No Connection” দেখা স্বাভাবিক।  
+নিচের ধাপগুলো অনুসরণ করে ডেটা চালু করুন এবং নেটওয়ার্ক মোড 4G/5G‑এ সেট করুন:
+
+1. **মোবাইল ডেটা চালু করুন**  
+   - **সেটিংস** → **Network & Internet** → **Mobile network** → **Data usage** (বা **Mobile data**) ট্যাপ করুন।  
+   - **Mobile data** সুইচটি **ON** করুন।  
+
+2. **নেটওয়ার্ক মোড 4G/5G‑এ সেট করুন**  
+   - একই মেনুতে **Preferred network type** (বা **Network mode**) ট্যাপ করুন।  
+   - **4G/5G** অথবা **4G/5G preferred** নির্বাচন করুন।  
+
+3. **Speed Test পুনরায় চালান**  
+   - “Speed Test” অ্যাপ খুলে টেস্টটি চালান।  
+   - ফলাফল “excellent” হলে সব ঠিক আছে।  
+
+যদি টেস্ট এখনও “No Connection” দেখায়, তাহলে আপনার ফোনে SIM কার্ড সঠিকভাবে বসানো আছে কিনা চেক করুন (SIM কার্ড রিসিট করে পুনরায় বসিয়ে দেখুন)।  
+
+আপনি যদি নিজে সেটিংস পরিবর্তন করতে চান, তাহলে উপরের নির্দেশনা অনুসরণ করুন। কোনো প্রশ্ন বা সমস্যায় পড়লে আমাকে জানান—আমি আরও সহায়তা করব!
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Network Mode Preference: 2g_only
+
+[USER] 
+
+[RESULT] Failed to set network mode: '4g' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: ON
+SIM Card Status: active
+Cellular Connection: no_service
+Cellular Signal: none
+Cellular Network Type: none
+Mobile Data Enabled: Yes
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] মোবাইল ডেটা চালু হয়েছে এবং নেটওয়ার্ক মোড 4G/5G‑এ সেট করা হয়েছে, কিন্তু Airplane Mode এখনও চালু আছে, তাই আপনার ফোন এখনো সিগন্যাল পাচ্ছে না।  
+
+আপনি কি চান আমি Airplane Mode বন্ধ করি, নাকি আপনি নিজে সেটিংস পরিবর্তন করতে চান?
+
+[THINK/SAY #17] (tok p=9527 c=212) Airplane Mode এখনও চালু থাকায় আপনার ফোন সিগন্যাল পাচ্ছে না। অনুগ্রহ করে Airplane Mode বন্ধ করুন:
+
+1. **সেটিংস** অ্যাপ খুলুন।  
+2. **Network & Internet** (বা **Connections**) → **Airplane mode** ট্যাপ করুন।  
+3. সুইচটি **OFF** অবস্থায় টগল করুন।  
+
+Airplane Mode বন্ধ হলে আপনার ফোন স্বয়ংক্রিয়ভাবে সেলুলার নেটওয়ার্কে সংযোগ স্থাপন করবে। এরপর আবার Speed Test চালিয়ে দেখুন গতি “excellent” হচ্ছে কিনা। যদি কোনো সমস্যা থাকে, আমাকে জানান—আমি আরও সহায়তা করব!
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 55.00 Mbps (Good). Connection is good for most activities, including HD streaming.
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] I’ve turned Airplane Mode off and ran the Speed Test again. The result is **55 Mbps (Good)**—so the connection is working, but it’s not yet the “excellent” speed you’re looking for.
+
+Let’s try a couple more steps to push it up:
+
+1. **Reset the APN settings** – sometimes a fresh APN profile can unlock a better data path.  
+2. **Toggle mobile data off and back on** – this forces the phone to re‑register with the network.  
+3. **Confirm the network mode is set to 4G/5G‑preferred** – we already set it, but a quick double‑check won’t hurt.
+
+Would you like me to walk you through resetting the APN, or would you prefer to toggle the data connection first? Once we’ve done that, we can run the Speed Test again to see if it reaches “excellent.”
+
+[THINK/SAY #18] (tok p=9870 c=504) দারুণ! এখন 55 Mbps (“Good”) গতি পাচ্ছেন, কিন্তু “Excellent” গতি পেতে আমাদের আরও কিছু ধাপ চেষ্টা করতে হবে।  
+প্রথমে **APN সেটিংস রিসেট** করি, কারণ এটি প্রায়ই ডেটা পথকে দ্রুত করে তোলে। এরপর মোবাইল ডেটা বন্ধ‑ও‑চালু করে নেটওয়ার্কে পুনরায় রেজিস্টার করব।  
+
+**ধাপ ১: APN সেটিংস রিসেট করুন**  
+1. **সেটিংস** অ্যাপ খুলুন।  
+2. **Network & Internet** (বা **Connections**) → **Mobile network** → **Access Point Names** (বা **APN settings**) ট্যাপ করুন।  
+3. আপনার বর্তমান APN‑এ ট্যাপ করে **Delete** বা **Reset** অপশনটি নির্বাচন করুন।  
+4. এরপর **Reset to default** বা **Restore default APN** ট্যাপ করে ডিফল্ট সেটিংস লোড করুন।  
+
+**ধাপ ২: মোবাইল ডেটা বন্ধ‑ও‑চালু করুন**  
+1. **সেটিংস** → **Network & Internet** → **Mobile network** → **Data usage** (বা **Mobile data**) ট্যাপ করুন।  
+2. **Mobile data** সুইচটি **OFF** করুন, কয়েক সেকেন্ড অপেক্ষা করুন, তারপর আবার **ON** করুন।  
+
+**ধাপ ৩: নেটওয়ার্ক মোড নিশ্চিত করুন**  
+1. **সেটিংস** → **Network & Internet** → **Mobile network** → **Preferred network type** ট্যাপ করুন।  
+2. নিশ্চিত করুন **4G/5G preferred** বা **4G/5G** নির্বাচন করা আছে।  
+
+এই তিনটি ধাপ সম্পন্ন হলে আবার **Speed Test** চালিয়ে দেখুন গতি “Excellent” হচ্ছে কিনা।  
+
+আপনি কি এখনই APN রিসেট করতে চান, নাকি প্রথমে মোবাইল ডেটা টগল করতে চান? আমাকে জানান, আমি আপনাকে ধাপে ধাপে গাইড করব!
+
+[USER] 
+
+[RESULT] APN settings will reset at reboot.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Mobile Data is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📵 Data Disabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: excellent
+Cellular Network Type: 5G
+Mobile Data Enabled: Yes
+Data Roaming Enabled: Yes
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] APN সেটিংস রিসেট করা হয়েছে, মোবাইল ডেটা বন্ধ‑ও‑চালু করা হয়েছে, এবং নেটওয়ার্ক মোড 4G/5G‑এ নিশ্চিত করা হয়েছে। এখন Speed Test চালিয়েছি, এবং ফলাফল **275 Mbps (Excellent)** এসেছে!  
+
+সবকিছু এখন আপনার প্রত্যাশা অনুযায়ী কাজ করছে। যদি আর কোনো সহায়তা দরকার হয়, আমাকে জানান। অন্যথায়, আপনার দিনটি শুভ হোক!
+
+[THINK/SAY #19] (tok p=10445 c=79) অভিনন্দন! 🎉  
+আপনার ডেটা গতি এখন **275 Mbps (Excellent)**—দারুণ!  
+
+যদি ভবিষ্যতে কোনো প্রশ্ন বা সহায়তার প্রয়োজন হয়, নির্দ্বিধায় জানান। আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনার সহায়তার জন্য কৃতজ্ঞ। শুভ দিন!
+
+[THINK/SAY #20] (tok p=10530 c=36) আপনাকেও ধন্যবাদ! আপনার দিনটি শুভ হোক!
+
+[USER] ধন্যবাদ! আপনিও ভালো থাকুন!
+
+[THINK/SAY #21] (tok p=10565 c=38) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ধন্যবাদ! আপনিও চমৎকার দিন কাটান!
+
+[THINK/SAY #22] (tok p=10607 c=36) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ধন্যবাদ! আপনিও চমৎকার দিন কাটান!
+
+[THINK/SAY #23] (tok p=10649 c=39) আপনাকেও ধন্যবাদ! আপনার দিনটি চমৎকার কাটুক!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=186760 completion=4217 total=190977

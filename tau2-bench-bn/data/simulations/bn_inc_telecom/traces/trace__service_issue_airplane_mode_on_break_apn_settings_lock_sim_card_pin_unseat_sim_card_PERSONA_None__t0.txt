@@ -1,0 +1,160 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|unseat_sim_card[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 54.08910149999974
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) হ্যালো! আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+
+[USER] হ্যালো, আমার ফোনটি গত কয়েক ঘণ্টা ধরে 'No Service' দেখাচ্ছে। আমি কোনো কল করতে পারছি না বা মেসেজ পাচ্ছি না। দয়া করে আমাকে সাহায্য করুন।
+
+[THINK/SAY #2] (tok p=7147 c=48) আমি অবশ্যই আপনাকে সাহায্য করার চেষ্টা করব। আপনার সমস্যাটি সমাধান করার জন্য প্রথমে আমাকে আপনার অ্যাকাউন্টটি শনাক্ত করতে হবে। অনুগ্রহ করে আপনার ফোন নম্বর, কাস্টমার আইডি (Customer ID), অথবা আপনার পুরো নাম এবং জন্ম তারিখ প্রদান করুন।
+
+[USER] আমার নাম জন স্মিথ (John Smith) এবং আমার ফোন নম্বর হলো 555-123-2002।
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=7543 c=123) ধন্যবাদ জনাব স্মিথ। আমি আপনার অ্যাকাউন্টটি খুঁজে পেয়েছি। আপনার ফোনের 'No Service' সমস্যাটি সমাধান করার জন্য আমি কিছু পরীক্ষা করতে চাই।
+
+প্রথমে, আমি আপনার ফোনের স্ট্যাটাস বারটি পরীক্ষা করে দেখব যে সেখানে কী আইকন দেখা যাচ্ছে। এর জন্য আমি একটি ডায়াগনস্টিক টুল ব্যবহার করব। অনুগ্রহ করে অপেক্ষা করুন।
+
+(দ্রষ্টব্য: আমি এখন আপনার ফোনের স্ট্যাটাস বার পরীক্ষা করছি।)
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] check_status_bar({})
+
+[RESULT] Error: Tool 'check_status_bar' not found.
+
+[THINK/SAY #6] (tok p=7866 c=115) আমি দুঃখিত, আমি আপনার ফোনের স্ট্যাটাস বারটি সরাসরি পরীক্ষা করতে পারছি না। তবে আমরা অন্যভাবে এটি সমাধান করার চেষ্টা করতে পারি।
+
+অনুগ্রহ করে আপনার ফোনের স্ক্রিনের উপরের দিকে (স্ট্যাটাস বার) দেখুন তো সেখানে **'✈️ Airplane Mode'** আইকনটি দেখা যাচ্ছে কি না? যদি এটি চালু থাকে, তবে অনুগ্রহ করে এটি বন্ধ করুন এবং দেখুন সার্ভিস ফিরে আসে কি না।
+
+যদি এয়ারপ্লেন মোড বন্ধ থাকে, তবে আমাকে জানান, আমি আপনার সিম কার্ডের স্ট্যাটাস পরীক্ষা করে দেখব।
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] আমার স্ট্যাটাস বারে '✈️ Airplane Mode' আইকনটি দেখা যাচ্ছে। আমি এটি বন্ধ করার চেষ্টা করছি।
+
+[THINK/SAY #7] (tok p=8015 c=54) ঠিক আছে, অনুগ্রহ করে এয়ারপ্লেন মোডটি বন্ধ করুন এবং কিছুক্ষণ অপেক্ষা করে দেখুন আপনার ফোনে সার্ভিস ফিরে এসেছে কি না। যদি সার্ভিস ফিরে আসে, তবে আমাকে জানান। আর যদি সমস্যাটি থেকে যায়, তবে আমাকে জানান যাতে আমি পরবর্তী পদক্ষেপগুলো নিতে পারি।
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি এয়ারপ্লেন মোড বন্ধ করেছি, কিন্তু এখনও সার্ভিস ফিরে আসেনি। স্ট্যাটাস বারে এখনও 'No Signal' দেখাচ্ছে।
+
+[THINK/SAY #8] (tok p=8106 c=70) এয়ারপ্লেন মোড বন্ধ করার পরেও সার্ভিস না আসায় আমি দুঃখিত। এখন আমি আপনার সিম কার্ডের স্ট্যাটাস পরীক্ষা করে দেখব যে সিমটি সঠিকভাবে কাজ করছে কি না। অনুগ্রহ করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার সিম কার্ডের স্ট্যাটাস পরীক্ষা করছি।)
+[ACT #8] check_sim_status({})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[ACT #9] check_sim_status({})
+
+[RESULT] Error: Tool 'check_sim_status' not found.
+
+[THINK/SAY #10] (tok p=8237 c=81) আমি অত্যন্ত দুঃখিত, কারিগরি সমস্যার কারণে আমি আপনার সিম কার্ডের স্ট্যাটাস সরাসরি পরীক্ষা করতে পারছি না। তবে আমরা অন্য কিছু চেষ্টা করতে পারি।
+
+অনুগ্রহ করে আপনার ফোনের সিম কার্ডটি একবার খুলে পুনরায় সঠিকভাবে প্রবেশ করান (Reseat SIM card)। অনেক সময় সিম কার্ডটি সামান্য সরে গেলে এমন সমস্যা হতে পারে। এটি করার পর দেখুন সার্ভিস ফিরে আসে কি না এবং আমাকে জানান।
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি সিম কার্ডটি খুলে পুনরায় প্রবেশ করিয়েছি, কিন্তু দুর্ভাগ্যবশত এখনও কোনো কাজ হয়নি। স্ট্যাটাস বারে এখনও 'No Signal' দেখাচ্ছে। এটা বেশ বিরক্তিকর হয়ে যাচ্ছে।
+
+[THINK/SAY #11] (tok p=8370 c=81) আমি বুঝতে পারছি এটি আপনার জন্য খুব বিরক্তিকর। আমরা আরও কিছু পরীক্ষা করে দেখতে পারি।
+
+আমি এখন আপনার ফোনের APN (Access Point Name) সেটিংস পরীক্ষা করে দেখব, কারণ ভুল সেটিংসের কারণেও অনেক সময় সার্ভিস পেতে সমস্যা হয়। অনুগ্রহ করে একটু অপেক্ষা করুন।
+
+(আমি এখন আপনার APN সেটিংস পরীক্ষা করছি।)
+[ACT #11] check_apn_settings({})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[ACT #12] check_apn_settings({})
+
+[RESULT] Error: Tool 'check_apn_settings' not found.
+
+[THINK/SAY #13] (tok p=8517 c=113) আমি আন্তরিকভাবে দুঃখিত যে আমি আপনার ফোনের সেটিংসগুলো সরাসরি পরীক্ষা করতে পারছি না। যেহেতু আমরা এয়ারপ্লেন মোড, সিম কার্ড রিসেট এবং অন্যান্য প্রাথমিক ধাপগুলো চেষ্টা করেছি এবং কোনোটিই কাজ করেনি, তাই আমি আপনার লাইনের স্ট্যাটাসটি পুনরায় যাচাই করে দেখব যে কোনো বিল বকেয়া থাকার কারণে লাইনটি সাময়িকভাবে বন্ধ করা হয়েছে কি না।
+
+অনুগ্রহ করে আমাকে এক মুহূর্ত সময় দিন।
+[ACT #13] get_bills_for_customer({"customer_id": "C1001"})
+
+[RESULT] [{"bill_id": "B1003", "customer_id": "C1001", "period_start": "2025-03-01", "period_end": "2025-03-31", "issue_date": "2025-03-01", "total_due": 0.0, "due_date": "2025-03-15", "line_items": [], "status": "Draft"}, {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Issued"}, {"bill_id": "B1001", "customer_id": "C1001", "period_start": "2025-01-01", "period_end": "2025-01-31", "issue_date": "2025-01-05", "total_due": 160.5, "due_date": "2025-01-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-01-05", "item_type": "Plan Charge"} ...[truncated]
+
+[THINK/SAY #14] (tok p=9436 c=123) আমি আপনার বিলের তথ্যগুলো পরীক্ষা করে দেখেছি এবং লক্ষ্য করেছি যে আপনার একটি বিল (Bill ID: B1002) বকেয়া আছে, যার পরিমাণ ১৫০.০০ ডলার এবং এর শেষ তারিখ ছিল ১৯শে ফেব্রুয়ারি, ২০২৫। বকেয়া বিলের কারণে আপনার সার্ভিসটি প্রভাবিত হয়ে থাকতে পারে।
+
+আপনি কি এই বকেয়া বিলটি এখন পরিশোধ করতে চান? আমি আপনাকে একটি পেমেন্ট রিকোয়েস্ট পাঠাতে পারি, যা গ্রহণ করার পর আপনি পেমেন্ট সম্পন্ন করতে পারবেন। পেমেন্ট হয়ে গেলে আমি আপনার সার্ভিসটি পুনরায় চালু করার চেষ্টা করব।
+
+[USER] হ্যাঁ, আমি বিলটি পরিশোধ করতে রাজি আছি। অনুগ্রহ করে আমাকে পেমেন্ট রিকোয়েস্টটি পাঠান।
+
+[ACT #15] send_payment_request({"bill_id": "B1002", "customer_id": "C1001"})
+
+[RESULT] Payment request sent to the customer for bill B1002
+
+[THINK/SAY #16] (tok p=9648 c=71) আমি আপনার বকেয়া বিল (B1002)-এর জন্য পেমেন্ট রিকোয়েস্টটি পাঠিয়েছি। অনুগ্রহ করে আপনার পেমেন্ট রিকোয়েস্টগুলো পরীক্ষা করুন এবং পেমেন্টটি সম্পন্ন করুন।
+
+পেমেন্ট সম্পন্ন করার পর আমাকে জানাবেন, যাতে আমি আপনার লাইনের সার্ভিসটি পুনরায় চালু করতে পারি।
+
+[USER] 
+
+[RESULT] You have a payment request for bill B1002 of 150.0 USD.
+
+[RESULT] Payment of 150.0 USD has been made for bill B1002.
+
+[USER] আমি পেমেন্ট রিকোয়েস্টটি পেয়েছি এবং ১৫০ ডলারের বকেয়া বিলটি পরিশোধ করে দিয়েছি। এখন দয়া করে আমার সার্ভিসটি পুনরায় চালু করুন।
+
+[ACT #17] get_details_by_id({"id": "B1002"})
+
+[RESULT] {"bill_id": "B1002", "customer_id": "C1001", "period_start": "2025-02-01", "period_end": "2025-02-28", "issue_date": "2025-02-05", "total_due": 150.0, "due_date": "2025-02-19", "line_items": [{"description": "Basic Plan - Line 555-123-2001", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Premium Plan - Line 555-123-2002", "amount": 65.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Basic Plan - Line 555-123-2003", "amount": 40.0, "date": "2025-02-05", "item_type": "Plan Charge"}, {"description": "Suspension Fee - Line 555-123-2003", "amount": 5.0, "date": "2025-02-05", "item_type": "Fee"}], "status": "Paid"}
+
+[ACT #18] resume_line({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] Error: Line must be suspended to resume
+
+[ACT #19] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[THINK/SAY #20] (tok p=10395 c=143) আপনার পেমেন্টটি সফলভাবে সম্পন্ন হয়েছে, ধন্যবাদ।
+
+আমি আপনার লাইনের স্ট্যাটাস পরীক্ষা করে দেখেছি যে আপনার ফোন নম্বর 555-123-2002 (Line ID: L1002) বর্তমানে 'Active' হিসেবে দেখাচ্ছে। যেহেতু লাইনটি ইতিমধ্যে সক্রিয়, তাই আমার পক্ষ থেকে আর কোনো অ্যাক্টিভেশন করার প্রয়োজন নেই।
+
+অনুগ্রহ করে আপনার ফোনটি একবার **রিবুট (Reboot)** বা বন্ধ করে পুনরায় চালু করুন। এতে নেটওয়ার্কটি রিফ্রেশ হবে এবং আশা করি আপনার সার্ভিসটি ফিরে আসবে।
+
+রিবুট করার পর আপনার ফোনে সার্ভিস ফিরে এসেছে কি না অনুগ্রহ করে আমাকে জানাবেন।
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] আমি ফোনটি রিবুট করেছি, কিন্তু এখনও সার্ভিস ফিরে আসেনি। স্ট্যাটাস বারে এখনও 'No Signal' দেখাচ্ছে। এখন আমি কী করব?
+
+[THINK/SAY #21] (tok p=10579 c=212) আমি অত্যন্ত দুঃখিত যে পেমেন্ট সম্পন্ন করে ফোন রিবুট করার পরেও আপনার সমস্যাটি সমাধান হয়নি। আমরা সম্ভাব্য সব প্রাথমিক পদক্ষেপগুলো চেষ্টা করেছি, কিন্তু যেহেতু এখনও 'No Signal' দেখাচ্ছে, তাই এটি কোনো গভীর কারিগরি সমস্যা হতে পারে যা আমার বর্তমান টুলস দিয়ে সমাধান করা সম্ভব নয়।
+
+আমি এখন আপনাকে একজন বিশেষজ্ঞ টেকনিক্যাল সাপোর্ট এজেন্টের কাছে ট্রান্সফার করছি, যিনি আপনার এই সমস্যাটি বিস্তারিতভাবে তদন্ত করে সমাধান করতে পারবেন।
+
+(আমি আপনাকে একজন হিউম্যান এজেন্টের কাছে ট্রান্সফার করছি।)
+[ACT #21] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service' on line 555-123-2002. Airplane mode was toggled, SIM card was reseated, and an overdue bill (B1002) was paid. The line status is 'Active', and the device was rebooted, but the issue persists with 'No Signal' in the status bar."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #22] (tok p=10806 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=186094 completion=1454 total=187548

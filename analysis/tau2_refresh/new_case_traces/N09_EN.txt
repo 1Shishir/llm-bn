@@ -1,0 +1,190 @@
+======================================================================
+TASK [mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": true, "db_reward": 1.0}
+TERMINATION: user_stop
+DURATION_S: 104.07588909999868
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, I’m John Smith. My mobile data keeps cutting out or is extremely slow. I’m at home in the U.S. and I need a reliable, fast connection—nothing less than excellent speed. I don’t have Wi‑Fi available. Can you help me get this sorted?
+
+[THINK/SAY #2] (tok p=6327 c=188) Sure thing, John! To help you get your data back to “excellent” speed, I’ll need a couple of quick details:
+
+1. The phone number you’re having trouble with  
+2. Your date of birth (YYYY‑MM‑DD) – this helps me confirm your account
+
+Once I have those, I can look up your line and see what’s going on.
+
+[USER] Thanks for the quick response! My phone number is 555‑123‑2002. I’m not sure of my exact date of birth—could you let me know what details you need?
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #4] (tok p=6694 c=142) Thanks for the info, John! I see you have a few lines on your account. Could you let me know which line number (or phone number) you’re experiencing the data issue on? That way I can check its status and usage.
+
+[USER] It’s the 555‑123‑2002 line. That’s the one with the data issue.
+
+[ACT #5] get_data_usage({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "data_used_gb": "3.2", "data_limit_gb": "5.0", "data_refueling_gb": "0.0", "cycle_end_date": "2025-02-28"}
+
+[ACT #6] check_network_status({"customer_id": "C1001", "line_id": "L1001"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #7] (tok p=6923 c=490) Got it—thanks for confirming the line.  
+Let’s run through a quick checklist to see what might be slowing things down:
+
+1. **Airplane Mode** – Is it turned on?  
+2. **Mobile Data Switch** – Is the data toggle on?  
+3. **Data Saver** – Is Data‑Saver mode enabled?  
+4. **Network Mode** – Are you on 5G/4G? (If you’re on 2G or 3G, that can slow things.)  
+5. **VPN** – Is a VPN active?  
+6. **APN Settings** – Are they set to the carrier’s defaults?  
+7. **Roaming** – Even at home, sometimes the phone thinks it’s roaming and limits data.
+
+Could you please check your phone’s status bar or settings for those items and let me know what you see? Once I have that, I can guide you through the next steps.
+
+[USER] 
+
+[RESULT] Status Bar: 📶¹ Poor | 2G | 📵 Data Disabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] Here’s what I see on my phone right now:
+
+- Signal strength: **Poor** (2G)
+- Mobile data: **Disabled**
+- VPN: **Connected**
+- Battery: 80 %
+
+I haven’t checked the other settings yet. Let me look at the rest of the items.
+
+[RESULT] Airplane Mode: OFF
+SIM Card Status: active
+Cellular Connection: connected
+Cellular Signal: poor
+Cellular Network Type: 2G
+Mobile Data Enabled: No
+Data Roaming Enabled: No
+Wi-Fi Radio: OFF
+Wi-Fi Connected: No
+
+[USER] It looks like my phone is on 2G, mobile data is turned off, and a VPN is connected. I’m not sure about the data‑saver setting or the APN, but I can check those next. Could you tell me what I should do first?
+
+[ACT #8] set_network_mode_preference({"customer_id": "C1001", "line_id": "L1001", "mode": "4g_5g_preferred"})
+
+[RESULT] Error: Tool 'set_network_mode_preference' not found.
+
+[THINK/SAY #9] (tok p=7251 c=444) Great, thanks for checking! Let’s tackle the issues one by one:
+
+1. **Switch to a faster network**  
+   - Go to **Settings → Mobile network → Network mode** (or similar).  
+   - Choose **“4G/5G preferred”** (or “4G only” if 5G isn’t available).  
+   - This will let your phone connect to a faster network instead of 2G.
+
+2. **Turn on mobile data**  
+   - In the same Mobile network settings, make sure the **Mobile data** toggle is ON.  
+   - If you’re in the quick‑settings panel, you’ll see a “Data” icon—tap it until it’s green/active.
+
+3. **Disable the VPN**  
+   - Swipe down to open the quick‑settings panel.  
+   - Tap the VPN icon (it usually looks like a lock or a shield).  
+   - Turn it OFF or disconnect the current VPN profile.  
+   - If you need a VPN later, you can re‑enable it after we get your data working.
+
+4. **Check Data‑Saver**  
+   - In Settings → Mobile network, look for a **Data Saver** or **Background data** option.  
+   - Make sure it’s turned OFF so your apps can use data freely.
+
+5. **Verify APN Settings**  
+   - Settings → Mobile network → Access Point Names (APN).  
+   - If you see a custom APN, delete it and use the default one that your carrier provides.  
+   - If you’re unsure, you can usually find the correct APN in your carrier’s support site or by calling customer service.
+
+Once you’ve made those changes, reboot your phone to ensure everything takes effect. After the reboot, try opening a web page or a streaming app to see if the speed improves. Let me know how it goes!
+
+[USER] Thanks for the detailed steps. I’m ready to start, but I want to make sure I’m following your instructions one at a time. Which action would you like me to tackle first?
+
+[THINK/SAY #10] (tok p=7688 c=211) Let’s start with the network mode—switch it to a faster connection.
+
+**Step 1: Change to 4G/5G**  
+1. Open **Settings** on your phone.  
+2. Go to **Mobile network** (or **Cellular network**).  
+3. Tap **Network mode** (or **Preferred network type**).  
+4. Select **“4G/5G preferred”** (or “4G only” if 5G isn’t listed).  
+
+Once you’ve done that, let me know and we’ll move on to the next step.
+
+[USER] 
+
+[RESULT] Network Mode Preference: 2g_only
+
+[USER] 
+
+[RESULT] Preferred Network Mode set to: 4g_5g_preferred
+Status Bar: 📶⁴ Excellent | 5G | 📵 Data Disabled | 🔒 VPN Connected | 🔋 80%
+
+[USER] 
+
+[RESULT] Mobile Data is now ON.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%
+
+[USER] Great, I’ve switched the network mode to 4G/5G and turned mobile data on. The status bar now shows an excellent 5G signal and data is enabled, but I still see the VPN icon and Data Saver is active. What should I do next?
+
+[ACT #11] toggle_data_saver_mode({"customer_id": "C1001", "line_id": "L1001", "mode": "off"})
+
+[RESULT] Error: Tool 'toggle_data_saver_mode' not found.
+
+[ACT #12] toggle_data_saver_mode({"customer_id": "C1001", "line_id": "L1001", "mode": "off"})
+
+[RESULT] Error: Tool 'toggle_data_saver_mode' not found.
+
+[THINK/SAY #13] (tok p=8000 c=276) Great progress! Now let’s turn off the two remaining items:
+
+**Step 2: Disable the VPN**  
+1. Swipe down from the top of the screen to open the quick‑settings panel.  
+2. Look for the VPN icon (it looks like a lock or a shield).  
+3. Tap it until it’s greyed out or the connection is shown as “Disconnected.”  
+   - If you’re using a specific VPN app, you can also open that app and tap “Disconnect” or “Turn off VPN.”  
+
+**Step 3: Turn off Data Saver**  
+1. Open **Settings**.  
+2. Go to **Mobile network** (or **Cellular data**).  
+3. Find the **Data Saver** toggle.  
+4. Switch it **OFF** (the toggle should turn from green to grey).  
+
+Once you’ve disabled both the VPN and Data Saver, reboot your phone to make sure all settings take effect. After the reboot, try opening a web page or a streaming app to see if the speed is now “excellent.” Let me know how it goes!
+
+[USER] 
+
+[RESULT] VPN disconnected successfully.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔋 80%
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Restarting network services...
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] I’ve turned off the VPN, disabled Data Saver, and rebooted the phone. The status bar now shows an excellent 5G signal and data is enabled. I’ll run a speed test now to see how fast the connection is.
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] The speed test shows **275 Mbps**—that’s excellent! My data is working fast now. Thanks for your help.
+
+[THINK/SAY #14] (tok p=8262 c=44) You’re welcome, John! Glad to hear the speed is back to excellent. If you run into any more issues or have questions about your plan, just let me know. Have a great day!
+
+[USER] Thanks! Have a great day too.
+
+[THINK/SAY #15] (tok p=8320 c=12) You're welcome! Have a fantastic day!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=102560 completion=2472 total=105032

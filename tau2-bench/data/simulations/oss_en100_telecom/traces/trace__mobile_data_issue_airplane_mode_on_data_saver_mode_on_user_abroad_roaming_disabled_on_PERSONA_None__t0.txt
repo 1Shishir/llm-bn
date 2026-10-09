@@ -1,0 +1,171 @@
+======================================================================
+TASK [mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 202.07030080000004
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hi, I’m John Smith (555‑123‑2002). I’m currently in France and my mobile data keeps cutting out or is extremely slow. I need a reliable, excellent internet speed—nothing less than “excellent.” I don’t want to change my plan, but I’m willing to top up 2 GB if that helps. Can you help me get this sorted?
+
+[ACT #2] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[THINK/SAY #3] (tok p=6587 c=190) Could you let me know which phone number (or line ID) you’re using right now? That way I can check its data usage and roaming status.
+
+[USER] Sure, it’s the number 555‑123‑2002.
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[ACT #6] get_details_by_id({"id": "P1002"})
+
+[RESULT] {"plan_id": "P1002", "name": "Premium Plan", "data_limit_gb": 15.0, "price_per_month": 65.0, "data_refueling_price_per_gb": 2.0}
+
+[ACT #7] enable_roaming({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Roaming enabled successfully
+
+[ACT #8] get_data_usage({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "data_used_gb": "8.7", "data_limit_gb": "15.0", "data_refueling_gb": "0.0", "cycle_end_date": "2025-02-28"}
+
+[THINK/SAY #9] (tok p=7186 c=420) It looks like your line (555‑123‑2002) is still under its 15 GB monthly limit, so the slowdown isn’t due to hitting the data cap.  
+Here are a few things that can affect speed while you’re abroad:
+
+1. **Roaming** – We’ve just enabled roaming on your line, so you should be able to use data outside the U.S.  
+2. **Network mode** – If your phone is set to a low‑speed mode (e.g., 2G/3G), data will be slow.  
+3. **Data‑saver or VPN** – These can throttle or route traffic in ways that reduce speed.  
+
+Would you like me to:
+
+- **Refuel 2 GB** of data for you (at $2 / GB, total $4)?  
+- Or help you check your phone’s network mode / data‑saver settings so we can make sure it’s set to the fastest option?  
+
+Let me know which step you’d like to take next.
+
+[USER] I’d like to check my phone’s network mode first. Could you help me with that?
+
+[THINK/SAY #10] (tok p=7430 c=154) Sure! Let’s start by checking what network mode your phone is currently set to.  
+Could you run the **`check_network_mode_preference()`** tool on your phone and share the result with me? That will tell us whether it’s set to 2G, 3G, 4G, 5G, or a mixed mode. Once I see that, I can guide you on how to switch it to the fastest option if needed.
+
+[USER] 
+
+[RESULT] Network Mode Preference: 4g_5g_preferred
+
+[USER] Your phone is currently set to “4G / 5G preferred.” That means it should automatically use the fastest available network (5G if available, otherwise 4G). If you’re still experiencing slow or intermittent data, we can try a few other steps. What would you like to do next?
+
+[ACT #11] check_data_restriction_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_data_restriction_status' not found.
+
+[ACT #12] check_network_status({"device_id": "D1002"})
+
+[RESULT] Error: Tool 'check_network_status' not found.
+
+[THINK/SAY #13] (tok p=7695 c=359) Great, thanks for confirming the network mode.  
+Let’s double‑check a few other settings that can affect speed while you’re abroad:
+
+1. **Data‑Saver mode** – If it’s on, it can throttle background traffic.  
+2. **VPN** – A VPN can slow down your connection, especially if it’s routing through a distant server.  
+3. **APN settings** – Incorrect APN or MMSC values can cause slow or dropped data.
+
+Could you run the following checks on your phone and share the results with me?
+
+- `check_data_restriction_status()`  
+- `check_vpn_status()`  
+- `check_apn_settings()`
+
+Once I see those, we can decide the next step (e.g., turning off data‑saver, disconnecting the VPN, or resetting APN).
+
+[USER] 
+
+[RESULT] Data Saver mode is ON (limits data usage).
+
+[USER] 
+
+[RESULT] VPN is turned OFF.
+
+[USER] 
+
+[RESULT] Current APN Name: internet
+MMSC URL (for picture messages): http://mms.carrier.com/mms/wapenc
+(These are technical settings, usually best left unchanged.)
+
+[USER] Here’s what I found:
+
+- **Data‑Saver mode**: ON – this can throttle your data usage.
+- **VPN**: OFF – so that’s not affecting speed.
+- **APN settings**: “internet” with the standard MMSC URL – looks fine.
+
+Since the Data‑Saver is on, that’s likely the main culprit. Would you like me to turn it off for you? Once it’s off, we can run a speed test to see if the connection improves.
+
+[ACT #14] toggle_data_saver_mode({"device_id": "D1002", "mode": "off"})
+
+[RESULT] Error: Tool 'toggle_data_saver_mode' not found.
+
+[ACT #15] toggle_data_saver_mode({"customer_id": "C1001", "line_id": "L1002"})
+
+[RESULT] Error: Tool 'toggle_data_saver_mode' not found.
+
+[THINK/SAY #16] (tok p=8089 c=422) I’m glad you found the cause! Unfortunately, the system tools we have available don’t include a command to toggle Data‑Saver mode directly. You’ll need to turn it off manually on your phone:
+
+1. Open **Settings** → **Mobile Data** (or **Cellular Data**).  
+2. Find the **Data‑Saver** toggle and switch it **OFF**.  
+3. Wait a few seconds for the change to take effect.
+
+Once you’ve done that, try using a web page or an app that requires data and see if the speed improves. If you still notice slow or intermittent data, let me know and we can explore other options—such as refueling 2 GB of data or checking for any other network issues.
+
+[USER] Got it. I’ll switch Data‑Saver off in Settings → Mobile Data. Once that’s done, I’ll try loading a webpage to see if the speed improves. If it’s still not “excellent,” I’ll let you know and we can move on to the next step.
+
+[THINK/SAY #17] (tok p=8309 c=54) Sounds good! Let me know how it goes after you turn Data‑Saver off. If the speed is still not “excellent,” we can proceed with refueling 2 GB of data or any other step you’d like. Happy to help!
+
+[USER] Could you please confirm that you’ve switched Data‑Saver OFF in Settings → Mobile Data? Once you’ve done that, I’ll run a quick speed test to see how it’s performing.
+
+[THINK/SAY #18] (tok p=8407 c=152) I don’t have the ability to change the setting on your phone directly, so I can’t confirm that it’s already off.  
+Please go ahead and toggle Data‑Saver OFF in **Settings → Mobile Data**. Once you’ve done that, run a quick speed test and let me know the results. I’ll be ready to help you next if the speed still isn’t “excellent.”
+
+[USER] 
+
+[RESULT] Data Saver Mode is now OFF.
+Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed test failed: No Connection.
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%
+
+[USER] 
+
+[RESULT] Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.
+
+[USER] I’ve turned Data‑Saver OFF and ran a speed test. The result is **275 Mbps – Excellent**. It looks like the issue is resolved. Is there anything else I can help you with?
+
+[THINK/SAY #19] (tok p=8538 c=73) Great to hear the speed is back to **Excellent**! 🎉
+
+If you have any other questions—whether about your plan, billing, or anything else—just let me know. Otherwise, enjoy your fast connection!
+
+[USER] Thanks! That’s exactly what I needed. I appreciate your help. Have a great day!
+
+[THINK/SAY #20] (tok p=8612 c=50) You’re very welcome! I’m glad everything’s working smoothly now. If you need anything else in the future, feel free to reach out. Have a fantastic day!
+
+[USER] Thank you! Have a great day!
+
+[THINK/SAY #21] (tok p=8664 c=29) You’re welcome! Have a great day!
+
+[USER] ###STOP###
+
+----------------------------------------------------------------------
+TOKENS: prompt=151646 completion=3127 total=154773

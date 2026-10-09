@@ -1,0 +1,99 @@
+======================================================================
+TASK [service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]  (trial 0)   REWARD=1.0
+REWARD BREAKDOWN: {"ENV_ASSERTION": 1.0, "ACTION": 1.0}
+DB_CHECK: {"db_match": false, "db_reward": 0.0}
+TERMINATION: user_stop
+DURATION_S: 27.012502499994298
+======================================================================
+
+[THINK/SAY #1] (tok p=0 c=0) Hi! How can I help you today?
+
+[USER] Hello. I'm having some trouble with my phone. It's been saying 'No Service' for a few hours now, and I'm worried I can't receive any calls.
+
+[THINK/SAY #2] (tok p=7086 c=58) I'm sorry to hear that you're experiencing service issues. I can certainly help you troubleshoot this.
+
+To get started, I'll need to identify your account. Could you please provide your phone number, your customer ID, or your full name and date of birth?
+
+[USER] My name is John Smith and my phone number is 555-123-2002.
+
+[ACT #3] get_customer_by_phone({"phone_number": "555-123-2002"})
+
+[RESULT] {"customer_id": "C1001", "full_name": "John Smith", "date_of_birth": "1985-06-15", "email": "john.smith@example.com", "phone_number": "555-123-2002", "address": {"street": "123 Main St", "city": "Anytown", "state": "CA", "zip_code": "90210"}, "account_status": "Active", "payment_methods": [{"method_type": "Credit Card", "account_number_last_4": "1235", "expiration_date": "12/2026"}], "line_ids": ["L1001", "L1002", "L1003"], "bill_ids": ["B1001", "B1002", "B1003"], "created_at": "2025-01-15 10:30:00", "last_extension_date": null, "goodwill_credit_used_this_year": 25.0}
+
+[ACT #4] get_details_by_id({"id": "L1001"})
+
+[RESULT] {"line_id": "L1001", "phone_number": "555-123-2001", "status": "Active", "plan_id": "P1001", "device_id": "D1001", "data_used_gb": 3.2, "data_refueling_gb": 0.0, "roaming_enabled": false, "contract_end_date": "2026-12-31", "last_plan_change_date": "2025-01-10", "last_sim_replacement_date": null, "suspension_start_date": null}
+
+[ACT #5] get_details_by_id({"id": "L1002"})
+
+[RESULT] {"line_id": "L1002", "phone_number": "555-123-2002", "status": "Active", "plan_id": "P1002", "device_id": "D1002", "data_used_gb": 8.7, "data_refueling_gb": 0.0, "roaming_enabled": true, "contract_end_date": "2026-12-31", "last_plan_change_date": "2024-12-15", "last_sim_replacement_date": "2025-01-20", "suspension_start_date": null}
+
+[THINK/SAY #6] (tok p=7885 c=75) Thank you, Mr. Smith. I've located your account.
+
+To help me diagnose why your phone is showing 'No Service', could you please check the status bar at the top of your screen and tell me what icons you see? Specifically, I'm looking for things like Airplane Mode, signal strength, or any specific network icons.
+
+[USER] 
+
+[RESULT] Status Bar: ✈️ Airplane Mode | 🔋 80%
+
+[USER] Oh dear, I'm not very good with these things... let me see. It shows a little airplane icon and the battery is at 80%. Is that what you need?
+
+[THINK/SAY #7] (tok p=8007 c=65) Yes, that is exactly what I needed! The airplane icon means that Airplane Mode is currently enabled, which disables all wireless communications, including your cellular service. This is why you are seeing 'No Service'.
+
+Please try turning Airplane Mode OFF. Once you've done that, let me know if your signal returns.
+
+[USER] 
+
+[RESULT] Airplane Mode is now OFF.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] I've turned it off like you asked. But it still says 'No Service'... oh, now it says 'No Signal' and 'Data Disabled'. Did I do something wrong? I'm getting a bit nervous.
+
+[THINK/SAY #8] (tok p=8127 c=102) Please don't be nervous, you're doing everything correctly! It's common for the phone to take a moment to reconnect after Airplane Mode is turned off.
+
+Since you're still seeing 'No Signal', let's try a few more things. First, I'd like to check the status of your SIM card to make sure it's being recognized properly. Could you please run the `check_sim_status` action on your phone and tell me what it says?
+
+[USER] 
+
+[RESULT] No SIM card detected in the phone.
+
+[USER] It says... "No SIM card detected in the phone." Oh goodness, does that mean it's gone? I haven't dropped the phone or anything! What does that even mean?
+
+[THINK/SAY #9] (tok p=8277 c=112) Please don't worry! "No SIM card detected" doesn't necessarily mean the card is gone; it often just means the phone is having trouble reading it. This can happen if the card has shifted slightly in its slot.
+
+To fix this, please try to "reseat" your SIM card. This means removing the SIM card from its tray and then carefully inserting it back in again. 
+
+Once you've done that, please let me know, and we'll check the status again to see if the phone recognizes it.
+
+[USER] 
+
+[RESULT] SIM card re-seated successfully.
+Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%
+
+[USER] Okay, I think I did it... I was very careful not to drop the tiny card. I've put it back in. But the top of the screen still says 'No Signal' and 'Data Disabled'. This is getting very frustrating. Is it ever going to work?
+
+[THINK/SAY #10] (tok p=8455 c=68) I completely understand your frustration, and I appreciate you being so careful with the SIM card. Let's check if that did the trick.
+
+Could you please run the `check_sim_status` action on your phone again and tell me what the result is? This will tell us if the phone is now recognizing the card.
+
+[USER] 
+
+[RESULT] The SIM card is locked with a PIN code.
+
+[USER] It says the SIM card is "locked with a PIN code." I don't remember any PIN code... what is a PIN? Do I need to find a piece of paper with a number on it? I'm feeling a bit overwhelmed now.
+
+[THINK/SAY #11] (tok p=8583 c=143) I understand this is feeling overwhelming, but we are making progress. A SIM PIN is a security code used to protect your SIM card. 
+
+Because your SIM card is now showing as "Locked," I need to escalate this to our specialized technical support team. They have the necessary tools to help you with SIM security and unlock your card.
+
+Please hold on while I transfer you.
+[ACT #11] transfer_to_human_agents({"summary": "Customer John Smith (C1001) is experiencing 'No Service'. After disabling Airplane Mode and reseating the SIM card, the SIM status is now 'Locked with a PIN code'. The customer does not know the PIN."})
+
+[RESULT] Transfer successful
+
+[THINK/SAY #12] (tok p=8741 c=20) YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+
+[USER] ###TRANSFER###
+
+----------------------------------------------------------------------
+TOKENS: prompt=87506 completion=729 total=88235
