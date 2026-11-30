@@ -1,0 +1,29 @@
+{
+ "title": "WorkBench C6 vs C0 (e4b)",
+ "h1": "No detectable completion gap, but one repeatable Bangla failure",
+ "lede": "On 90 WorkBench tasks, gemma4:e4b completed <strong>59</strong> in English and <strong>54</strong> in Bangla (Bangla task and system prompt, replies forced to Bangla). The gap, −5.6 points (95% CI −16.7 to +5.6), is not significant, but in 3 tasks the Bangla agent dropped the owner written as <span class=\"bn\">Name-এর</span> and changed other people's records (single model annotator).",
+ "disc_note": "The note under each card explains the failed run.",
+ "findings": [
+  "No detectable completion gap: 65.6% English vs 60.0% Bangla, exact McNemar p = 0.42 (15 tasks only English solved, 10 only Bangla). The CI does not rule out a moderate drop.",
+  "Harmful side effects rose in Bangla: 22.2% vs 14.4% (+7.8 points, 95% CI 0.0 to +16.7). 11 tasks had a side effect only in Bangla, 4 only in English.",
+  "Repeatable Bangla-only error: in pm:49, crm:46 and crm:66 the agent ignored the owner in <span class=\"bn\">anaya-এর / Lena-এর / Nadia-এর</span> and acted on every rep's records (crm:66 deleted 4 customers of other reps). English resolved the owner in all three; the C1 run (same Bangla task text) repeated all three errors.",
+  "<span class=\"bn\">আগামী শুক্রবার</span> (\"next Friday\") was set to 12-01 instead of 12-08 in md:120, md:169 and md:200; English gave 12-08 in all four such tasks. gemma4:31b made the same error. This is a translation-wording issue for the native-speaker review.",
+  "Most failures are general weaknesses of this small model in both languages: asking the user instead of acting, forwarding to bare first names, capped unfiltered searches, booking 09:00 without reading the calendar, and dropping status filters.",
+  "Calendar and multi-domain tasks are where Bangla is lower (calendar 60% → 33%, multi-domain 47% → 33%); with 15 tasks per domain this is descriptive only."
+ ],
+ "threats": [
+  "Model served from a Colab GPU through a Cloudflare quick tunnel. The English run was interrupted by a tunnel outage after 61 tasks and resumed on a new tunnel and Colab session; the Colab output after the restart reported the model at 580 MB, so it is not verified that both sessions served the same build.",
+  "The harness ran with uncommitted changes (new provider, two Windows path fixes); prompts, tool schemas and scoring are unchanged, but the runs do not map to a clean commit.",
+  "The Bangla system prompt and task translations have not been reviewed by a native speaker.",
+  "One run per task at temperature 0; there is no repeat, so the noise floor is not measured.",
+  "Small sample: n = 90, 15 per domain. Per-domain differences are descriptive only. The owner-drop pattern rests on 3 tasks.",
+  "C6 changes the task, the system prompt and the reply language together; the C1 comparison isolates the task text.",
+  "Failure labels were assigned by one model annotator, not by human annotators."
+ ],
+ "language_scan": [
+  "90 of 90 Bangla answers are in Bangla; one contains a Hindi word (calendar:65, <span class=\"bn\">সকাল 9:00</span> बजे).",
+  "Only 18 of 90 answers write numbers in Bengali digits (68 digits); most dates and times stay in ASCII digits. gemma4:31b used Bengali digits in 51 of 88.",
+  "0 of 273 tool calls passed Bangla script as an argument, and there were no invalid tool names (English: 0 of 236).",
+  "6 Bangla runs and 7 English runs answered without any tool call; all of them failed (asking the user, or saying no tool exists)."
+ ]
+}

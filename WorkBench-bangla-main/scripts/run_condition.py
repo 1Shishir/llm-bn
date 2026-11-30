@@ -73,7 +73,7 @@ RUN_LOG_COLUMNS = [
     "harness_dirty",
     "command",
 ]
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
 def git(*args: str) -> str:

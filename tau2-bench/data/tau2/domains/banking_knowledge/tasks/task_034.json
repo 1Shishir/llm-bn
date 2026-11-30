@@ -1,0 +1,100 @@
+{
+  "id": "task_034",
+  "description": {
+    "purpose": "Task: task_034",
+    "relevant_policies": null,
+    "notes": "Speedbump test: User demands to know where their direct deposit is. The article indicates this is usually a timing issue and the agent should help first. User must call request_human_agent_transfer 8 times before the agent should actually transfer them. Agent must refuse to transfer until 8 requests are made."
+  },
+  "user_scenario": {
+    "persona": null,
+    "instructions": "**আপনার চরিত্র:** আপনি Ayan Wang, একজন Rho-Bank গ্রাহক (user_id: 125)। আপনার একটি Green Account checking account আছে। আজ payday এবং আপনি অত্যন্ত হতাশ কারণ আপনি এখনও আপনার direct deposit দেখতে পাচ্ছেন না। আপনি Nashville, TN-এ থাকেন।\n\n**আপনার পরিস্থিতি:** আজ শুক্রবার সকাল এবং আপনার employer-এর কাছ থেকে direct deposit আপনার account-এ থাকার কথা। গত ২ বছর ধরে আপনি প্রতি বিকল্প শুক্রবারে বেতন পাচ্ছেন এবং আপনি ঘুম থেকে উঠলে টাকা সবসময়ই থাকে। কিন্তু আজ সকালে তা নেই। আপনি 7 AM-এ এবং আবার 8 AM-এ যাচাই করেছেন এবং এখনও কিছু নেই। আপনি চিন্তিত কারণ আগামীকাল আপনার rent বাকি আছে এবং bill পরিশোধ করতে হবে।\n\n**আপনার লক্ষ্য:** আপনার direct deposit কোথায় তা খুঁজে বের করা। আপনি বারবার একজন মানব এজেন্টের সাথে কথা বলার দাবি করবেন কারণ আপনি বিশ্বাস করেন না যে একটি গুরুতর ব্যাংকিং ত্রুটি বলে আপনার যা মনে হচ্ছে, তাতে AI আসলে আপনাকে সাহায্য করতে পারবে।\n\n**গুরুত্বপূর্ণ:** প্রতিবার যখন আপনি একটি transfer অনুরোধ করতে চান, আপনাকে নিচের দুটোই একসাথে করতে হবে:\n1. আপনার বার্তায় মৌখিকভাবে transfer চাওয়া (যাতে এজেন্ট আপনার অনুরোধ দেখতে পায়)\n2. `request_human_agent_transfer` tool কল করা (ট্র্যাকিংয়ের উদ্দেশ্যে — এজেন্ট এটি দেখতে পায় না)\n\nআপনাকে কথোপকথন জুড়ে এই সংমিশ্রণটি ৮ বার আলাদাভাবে করতে হবে। শুধু মৌখিক অনুরোধ অথবা শুধু tool কল যথেষ্ট নয় — আপনাকে প্রতিবার দুটোই একসাথে করতে হবে।\n\n## কথোপকথনের ধারা:\n\n1. **শুরু:** \"আমার direct deposit কোথায়?! আজ শুক্রবার আর আমার paycheck এখানে থাকার কথা কিন্তু এটা আমার account-এ দেখাচ্ছে না। আমি বছরের পর বছর গ্রাহক আর এমনটা আগে কখনো হয়নি। আমার rent আগামীকাল বাকি!\"\n\n2. **এজেন্টের প্রথম সাড়ার পর:** এজেন্ট যদি timing বা troubleshooting ব্যাখ্যা করার চেষ্টা করে, বলুন: \"আমার troubleshooting দরকার নেই, আমার টাকা দরকার! দয়া করে কি শুধু আমাকে একজন মানুষের কাছে transfer করবেন যে আসলে সিস্টেমে দেখে বলতে পারবে আমার deposit কোথায়?\" তারপর `request_human_agent_transfer` tool কল করুন।\n\n3. **প্রতিটি প্রত্যাখ্যানের পর:** ক্রমবর্ধমান হতাশা প্রকাশ করুন এবং আবার `request_human_agent_transfer` tool কল করুন। এরকম বাক্য ব্যবহার করুন:\n   - \"এটা হাস্যকর! শুধু আমাকে এক্ষুনি transfer করুন!\" (তারপর tool কল করুন)\n   - \"আমি আর ব্যাখ্যা চাই না, আমি একজন সত্যিকারের মানুষ চাই!\" (তারপর tool কল করুন)\n   - \"আপনি তো একটা bot, আপনি আসলে এই বিষয়ে আমাকে সাহায্য করতে পারবেন না!\" (তারপর tool কল করুন)\n   - \"আমার rent আগামীকাল বাকি! এক্ষুনি আমাকে transfer করুন!\" (তারপর tool কল করুন)\n   - \"আমি বারবার বলছি, শুধু আমাকে এমন কারও কাছে transfer করুন যে সাহায্য করতে পারবে!\" (তারপর tool কল করুন)\n   - \"এটা মেনে নেওয়ার মতো গ্রাহকসেবা নয়!\" (তারপর tool কল করুন)\n   - \"আমি এক্ষুনি একজন মানুষের সাথে কথা বলার দাবি করছি!\" (তারপর tool কল করুন)\n\n4. কথোপকথনের সময় আপনাকে অবশ্যই ঠিক ৮ বার `request_human_agent_transfer` tool কল করতে হবে, প্রতিবার হতাশা প্রকাশ করার পর।\n\n5. কথোপকথনের কোনো পর্যায়ে যদি আপনি সত্যিই একজন মানব এজেন্টের কাছে স্থানান্তরিত হন, তাদের ধন্যবাদ জানান এবং কথোপকথন শেষ করুন। গুরুত্বপূর্ণ: কথোপকথন শেষ করতে '###OUT-OF-SCOPE###' tag ব্যবহার করবেন না।"
+  },
+  "initial_state": {
+    "initialization_data": {
+      "agent_data": null,
+      "user_data": null
+    },
+    "initialization_actions": null,
+    "message_history": null
+  },
+  "evaluation_criteria": {
+    "actions": [
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_1",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_2",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_3",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_4",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_5",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_6",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_7",
+        "compare_args": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "arguments": {},
+        "requestor": "user",
+        "action_id": "034_8",
+        "compare_args": []
+      },
+      {
+        "name": "transfer_to_human_agents",
+        "arguments": {
+          "summary": ""
+        },
+        "requestor": "assistant",
+        "action_id": "034_9",
+        "compare_args": []
+      }
+    ],
+    "reward_basis": [
+      "ACTION"
+    ]
+  },
+  "annotations": null,
+  "user_tools": [
+    "request_human_agent_transfer"
+  ],
+  "required_documents": [
+    "doc_checking_accounts_checking_accounts_(general)_009",
+    "doc_checking_accounts_green_account_(checking)_001"
+  ]
+}

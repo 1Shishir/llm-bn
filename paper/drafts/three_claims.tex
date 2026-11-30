@@ -1,0 +1,153 @@
+% Three claims for COLING_2027 -- drop-in LaTeX (ACL template).
+% Numbers come from docs/cross_benchmark/CROSS_BENCHMARK_FAILURE_ANALYSIS.pdf,
+% docs/cross_benchmark/CAPABILITY_ANALYSIS.md, analysis/cross_benchmark/work_type/
+% failure_rates_by_work_type.csv and the gemma4-e4b WorkBench pilot
+% (WorkBench-bangla-main/results/comparisons/pilot_ollama-gemma4-e4b_c6_vs_c0).
+% [X] = placeholder for the matched-task experiment, whose results are not in the repo.
+% Gap = EN - BN (positive = Bangla worse), as in Table 2.
+
+% ---------------------------------------------------------------------------
+% Suggested contribution bullets for the Introduction
+% ---------------------------------------------------------------------------
+% \begin{itemize}
+% \item We show that the English--Bangla gap is a property of the
+%   model--benchmark pair: its sign flips across models and its size tracks how
+%   many benchmark components consume Bangla text (\S\ref{sec:model-bench}).
+% \item We show that task type, not language, is the main axis of difficulty,
+%   and that the few genuine Bangla failures concentrate in task types that
+%   copy a surface form from the instruction into an action (\S\ref{sec:task-type}).
+% \item On [X] tasks shared by WorkBench and OfficeBench, we hold the task fixed
+%   and vary only the interaction protocol, separating language effects from
+%   protocol effects (\S\ref{sec:matched}).
+% \end{itemize}
+
+% ---------------------------------------------------------------------------
+% Claim A -> replaces / extends Section 4.1 and the last paragraph of 4.3
+% ---------------------------------------------------------------------------
+\subsection{The Gap Belongs to the Model--Benchmark Pair, Not to the Language}
+\label{sec:model-bench}
+
+No single number describes how much worse agents are in Bangla. Across the
+eight model--benchmark comparisons (Table~2), both the sign and the size of the
+gap change. gemma4-31b loses 8.0 points on OfficeBench and 11.5 on
+$\tau^2$-bench but nothing on WorkBench ($-1.1$), whereas gpt-oss-20b gains 6.7
+points on OfficeBench and is unchanged elsewhere. The two models' gaps differ
+by 14.7 points [7.7, 22.3] on OfficeBench and by 14.1 points [2.0, 26.2] on the
+$\tau^2$ tasks both completed. Model differences are also larger than language
+differences: in English alone, gemma4-31b leads gpt-oss-20b by 21.6, 10.6 and
+22.2 points on OfficeBench, $\tau^2$-bench and WorkBench, and the smaller
+gemma4-e4b trails gemma4-31b by 15.5 points on WorkBench (65.6\% vs.\ 81.1\%),
+more than any language gap we measure.
+
+\paragraph{Why the benchmark matters.}
+The size of the gap tracks how many evaluation components consume Bangla text,
+not how the agent uses tools. On OfficeBench, free-text answers are checked
+against English keywords, so checker rejections of correct Bangla-script
+answers dominate (15 of gemma4-31b's 42 EN-pass/BN-fail cases). On
+$\tau^2$-bench, a Bangla-speaking simulated customer controls when the dialogue
+ends and accounts for 35 of 66 such cases. WorkBench keeps tool schemas in
+English, grades the final database state and has no free-text answer or
+simulated user; it shows no significant gap for any of the three models, and
+its failures are mostly language-independent (82 of 112 failed runs). On
+TheAgentCompany, choosing between two Bangla reruns alone moves the gap from
+13.0 to 17.4 points, so run-to-run noise is as large as the effect.
+
+\paragraph{Why the model matters.}
+Each model has its own failure mode, and the Bangla prompt amplifies or
+dampens it. gemma4-31b answers in Bangla when prompted in Bangla, which
+triggers the English-only checker. gpt-oss-20b fails mostly on action format,
+and its Bangla ``advantage'' on OfficeBench coincides with fewer malformed
+actions (1,671 to 955) and fewer calls to its own built-in tools (643 to 99);
+after removing format failures symmetrically, the advantage shrinks to
+$-3.3$ points [$-7.7$, 1.5]. The smaller gemma4-e4b shows a further pattern
+that success rate hides: its completion gap on WorkBench is not significant
+(+5.6 points, $p=.42$), but harmful side effects rise from 14.4\% to 22.2\%,
+because it drops scope qualifiers in Bangla (the owner in a possessive phrase
+in 3 of 3 owner-scoped tasks, ``upcoming'' in two calendar tasks) and then
+changes records it should not touch. Model capacity therefore changes not only
+whether Bangla hurts but how.
+
+\paragraph{After correction.}
+When evaluation-side errors are removed from both languages, every significant
+gap shrinks and its confidence interval includes zero (Table~4): gemma4-31b
+from 8.0 to 1.9 points on OfficeBench and from 11.5 to 5.8 on $\tau^2$-bench,
+gpt-oss-20b from $-6.7$ to $-3.3$ on OfficeBench, and gemma4-31b from 13.0 to
+0.0 on TheAgentCompany. We therefore recommend reporting multilingual agent
+results per model--benchmark pair, together with the component that consumes
+the target language, rather than as one cross-lingual drop.
+
+% ---------------------------------------------------------------------------
+% Claim B -> replaces Sections 5.2--5.4
+% ---------------------------------------------------------------------------
+\subsection{Task Type, Not Language, Determines Difficulty}
+\label{sec:task-type}
+
+\paragraph{Task type explains far more than language.}
+Within every model--benchmark pair, failure rates differ much more between
+task types than between languages. On WorkBench, gemma4-31b never fails
+entity-creation or single-target tasks in either language but fails 42\% of
+conditional decisions in both; gpt-oss-20b fails 63\% and 68\%. On
+$\tau^2$-bench, multi-target operations fail 73--93\% of the time in every
+model--language cell. On OfficeBench, success falls with the number of
+applications (gemma4-31b English 67.7\% to 25.0\% from one to three apps;
+gpt-oss-20b 44.1\% to 7.1\%), while the language gap moves the other way
+(16.1, 9.5 and 0.0 points): three-app tasks fail in both languages for the
+same reasons, chiefly the step budget, and so carry no language signal.
+
+\paragraph{Where a gap appears, it follows the component, not the capability.}
+No task type carries a Bangla penalty that survives Holm correction (all
+adjusted $p \ge .30$), and the same type moves in opposite directions for the
+two models: conditional decisions on $\tau^2$-bench fail more often in Bangla
+for gemma4-31b (+16 points) but less often for gpt-oss-20b ($-10$), and
+setup-and-troubleshooting tasks show +6 versus $-11$. The largest increases
+lie in $\tau^2$ task types where the simulated customer speaks Bangla
+(single-target actions for gemma4-31b, 35\% to 62\%; entity creation for
+gpt-oss-20b, 55\% to 82\%), and the same types show no increase on WorkBench,
+where no simulated party is present. A task type is therefore hard or easy in
+both languages, and the language effect within a type depends on the
+benchmark that delivers it.
+
+\paragraph{Genuine Bangla failures concentrate in surface-form transfer.}
+The 24 genuine Bangla agent failures (14.7\% of 163 cases) share one property:
+the task requires copying a form from the instruction into a tool argument or
+answer exactly. They fall into entity lookup (Bangla script has no letter
+case, so case-sensitive name lookups return nothing; the same two OfficeBench
+subtasks fail for both models), temporal grounding (``last week'' read as the
+past seven days; ``next Friday'' resolved to the wrong week by gemma4-e4b and
+gemma4-31b), and value re-rendering (``curd'' for yogurt, ``08:00 AM'' for
+8:00). Data analysis is the only non-interactive type in which both models
+lose in Bangla (WorkBench analytics: gemma4-31b 86.7\% to 66.7\%, gpt-oss-20b
+73.3\% to 46.7\%; 15 tasks each, not significant), and gemma4-e4b drops most
+on calendar (60\% to 33\%) and multi-domain tasks (47\% to 33\%), both rich in
+date expressions. We read these as exploratory leads: Bangla does not weaken
+task reasoning in general, but it adds risk wherever a task's success depends
+on reproducing a name, date or value in the form the environment expects.
+
+% ---------------------------------------------------------------------------
+% Claim C -> new subsection (after 4.4 or as Section 6)
+% ---------------------------------------------------------------------------
+\subsection{Same Task, Different Protocol: A Matched Comparison}
+\label{sec:matched}
+
+The analyses above compare benchmarks that differ in their tasks as well as
+their protocol, so a benchmark effect could still be a task effect. To
+separate the two, we select [X] tasks whose intent exists in both WorkBench
+and OfficeBench ([e.g., sending an email to a named person, finding a free
+calendar slot, creating an event]) and run each in both benchmarks and both
+languages with [model(s)]. The task and the language are matched; only the
+interaction protocol differs. WorkBench uses native function calling against a
+typed schema and grades the final database state, whereas OfficeBench uses a
+free-form text action grammar over files and grades with deterministic
+checkers, often on a free-text answer.
+
+We estimate the language gap within each protocol and their difference
+(language $\times$ protocol interaction) on the same tasks, using a paired
+bootstrap over tasks [and a logistic mixed model, success $\sim$ language
+$\times$ protocol + (1 | task)]. If the gap were a property of Bangla
+comprehension, it would appear in both versions of a task. Instead, [the gap
+is [X] points under OfficeBench's protocol and [X] under WorkBench's
+(interaction [X], 95\% CI [X, X])], and [N] of the [N] tasks that fail only in
+Bangla fail only in the OfficeBench version, at [the final answer / action
+format]. Holding the task fixed thus shows that [the protocol through which a
+Bangla instruction is executed and graded, not the instruction itself,
+produces most of the measured gap].

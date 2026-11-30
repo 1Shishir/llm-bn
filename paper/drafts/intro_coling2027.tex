@@ -1,0 +1,30 @@
+% Final Introduction for the COLING 2027 submission.
+% RQ order follows the current draft: RQ1 = size of gap (Sec. 4.1, 5),
+% RQ2 = where failures occur (Sec. 4.2, 4.5), RQ3 = evaluation vs. agent (Sec. 4.3, 4.4, 4.6).
+% All citation keys exist in custom.bib. Update the Sec. numbers if the section order changes.
+
+\section{Introduction}
+
+LLM agents are now used to carry out multi-step workplace tasks, such as editing files, updating records and serving customers, and they are evaluated on agent benchmarks that are almost all in English \citep{liu2024agentbench,zhou2024webarena,wang2024officebench,styles2024workbench,barres2025tau2,xu2025tac}. Many of their users do not work in English. If an agent fails more often in another language, those users receive less reliable automation, so measuring multilingual agent performance correctly matters both for model development and for deployment.
+
+Recent multilingual agent benchmarks report consistent drops outside English for web, assistant, workplace, conversational and function-calling agents \citep{hofman2026maps,wang2025xwebagentbench,caciolai2026omnilingualgaia2,li2026polyworkbench,nguyen2026seatau,kulkarni2025massive}. These studies measure \emph{how large} the drop is, but they usually attribute it to the agent without checking \emph{where} it comes from. Translating a benchmark changes more than the agent's input. It also changes the text that a string checker must match, the language of the simulated user who decides when a dialogue ends, and any literal that the translation alters. Agent benchmarks are known to contain setup and grading flaws \citep{zhu2025abc,shao2026protocol}, simulated users are imperfect proxies for people \citep{seshadri2026lostsim}, and part of a multilingual gap can be measurement error \citep{kim2026gaiav2lilt}. A reported gap is therefore a property of the whole evaluation pipeline. It can be read as a property of the agent only after the other components are ruled out.
+
+Consider three Bangla runs that are all scored as agent failures. An office agent computes the right score difference but writes it in Bangla digits (\bn{৪০}), while the checker searches for the string \texttt{40}. A shopping agent asked to add \bn{দই} (\textit{doi}) writes \textit{curd}, while the checker expects \textit{yogurt}. A Bangla-speaking simulated customer confirms a requested change and ends the dialogue before the agent has made it. Only the second failure involves the agent, and even there the agent understood the task.
+
+We study this problem for Bangla, a language with about 270 million speakers that is nearly absent from agent evaluation. Bangla has its own digits and no letter case, and Bangla users routinely mix Bangla text with English names and software terms, so it exposes the boundary between a Bangla instruction and an English interface. We translate four agent benchmarks that route the outcome through different components: file checkers (OfficeBench), database-state grading with no simulated user (WorkBench), an LLM-simulated customer (\taub) and LLM-played coworkers (TheAgentCompany). We run every task in English and in Bangla with two open-weight models, so each comparison is paired at the task level, and we ask three research questions:
+
+\begin{itemize}[leftmargin=2.6em,labelsep=0.4em]
+\item[\textbf{RQ1}] How large is the English--Bangla gap for LLM agents, and does it depend on the model and the benchmark?
+\item[\textbf{RQ2}] Where in the agent's trajectory do Bangla-only failures first occur, and which agent capabilities are most affected?
+\item[\textbf{RQ3}] How much of the measured gap comes from the evaluation setup rather than from the LLM agent itself?
+\end{itemize}
+
+\noindent For RQ1, the gap is model- and benchmark-specific. It is significant only for \gemma{} on OfficeBench ($+8.0$ points) and \taub{} ($+11.5$), it reverses direction for \gpt{} on OfficeBench, it is absent on WorkBench, and task difficulty affects success more than language does. For RQ2, Bangla-only failures begin at a different step in each benchmark: at the final answer on OfficeBench, in the dialogue on \taub{}, in tool arguments on WorkBench, and in verification and stopping on TheAgentCompany. For RQ3, 45\% of the 163 Bangla-only failures come from the evaluation pipeline, and only 15--27\% are genuine Bangla agent failures. After a symmetric correction, no significant gap remains. The genuine failures share one property: the agent keeps the meaning of the task but produces a surface form that the environment rejects.
+
+\noindent Our contributions are:
+\begin{itemize}
+\item Paired English--Bangla versions of four agent benchmarks (1{,}170 graded task pairs across two models), in which identifiers and grader-matched strings are protected (\S3.2).
+\item An attribution protocol that rules out the checker, translation, simulated user and environment before a failure is attributed to the agent, applied to all 163 Bangla-only failures (\S3.4).
+\item Evidence that almost half of the Bangla-only failures are evaluation artifacts, that no significant gap survives a symmetric correction, and that a one-sided correction can reverse a conclusion (\S4.3--4.4, \S4.6).
+\item A trajectory-level account of where Bangla failures begin and which mechanisms cause the genuine ones, entity grounding and re-rendering (\S4.2, \S4.5), with practical recommendations for multilingual agent evaluation.
+\end{itemize}

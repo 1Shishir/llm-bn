@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw, thick, rounded corners=2pt, text width=8.6cm, align=flush left, inner sep=6pt, font=\small},
+  sub/.style={draw, rounded corners=1pt, text width=1.6cm, minimum height=0.85cm, align=center, font=\scriptsize, fill=white},
+  arr/.style={-{Stealth}, thick}
+]
+\node[stage, fill=green!7] (s1) {\textbf{1. Bangla localization} {\footnotesize(\S3.2)}. EN $\rightarrow$ BN for all natural-language content; tools, arguments, IDs, data, policies and graders stay in English.};
+
+\node[stage, below=0.5cm of s1, fill=gray!7] (s2) {\textbf{2. Paired execution} {\footnotesize(\S3.3)} under identical settings:\\[4pt]
+\begin{tikzpicture}
+\node[sub] (c1) {same model};
+\node[sub, right=0.12cm of c1] (c2) {temperature 0};
+\node[sub, right=0.12cm of c2] (c3) {same harness and limits};
+\node[sub, right=0.12cm of c3] (c4) {one run per language};
+\end{tikzpicture}};
+
+\node[stage, below=0.5cm of s2, fill=blue!6] (s3) {\textbf{3. Grading and gap testing} {\footnotesize(\S3.4)}. Original, unmodified checkers; gap and MELR tested with McNemar's test and Holm correction.};
+
+\node[stage, below=0.5cm of s3, fill=orange!8] (s4) {\textbf{4. Failure attribution} {\footnotesize(\S3.4)} for each EN-pass/BN-fail case, in order: checker $\rightarrow$ translation $\rightarrow$ simulated user $\rightarrow$ harness $\rightarrow$ otherwise an \emph{agent} failure (general or Bangla-specific), located by comparing the paired trajectories.};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\end{tikzpicture}
+\end{document}

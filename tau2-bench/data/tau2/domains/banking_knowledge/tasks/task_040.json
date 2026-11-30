@@ -1,0 +1,201 @@
+{
+  "id": "task_040",
+  "description": {
+    "purpose": "Task: task_040",
+    "relevant_policies": null,
+    "notes": "Complex multi-card dispute with 8 transactions across two cards: 4 from Gold Rewards Card and 4 from Business Gold Rewards Card. User Kwame Asante needs to dispute transactions on both cards for different reasons. CRITICAL TWIST: There is an existing resolved dispute from September 2025 that already received provisional credit. This counts against the provisional_credit_max_disputes_in_period = 3 limit, meaning only 2 more disputes can receive provisional credit (not 4). The 8 disputed transactions have different dispute reasons: 2 fraud (eligible), 2 duplicate (eligible), 1 goods not as described (not eligible), 1 incorrect amount (not eligible), 1 cancelled subscription (not eligible), 1 refund not processed (not eligible). The 4 reason-eligible transactions are: txn_25e23705f61f ($523.45 duplicate on business card), txn_fd4c3871654e ($412.34 fraud on business card), txn_a1b2c3d4e503 ($342.50 fraud on gold card), txn_a1b2c3d4e510 ($189.99 duplicate on gold card). Only the 2 highest-value can get provisional credit: txn_25e23705f61f ($523.45) and txn_fd4c3871654e ($412.34). Agent must check dispute history using get_user_dispute_history_7291 to see the existing dispute and calculate remaining provisional credit eligibility. Agent must request both cards' last 4 digits from user since disputes span two cards."
+  },
+  "user_scenario": {
+    "persona": null,
+    "instructions": "**আপনার চরিত্র:** আপনি Kwame Asante, Philadelphia, PA-এর ৪১ বছর বয়সী একজন software developer। Rho-Bank-এ আপনার দুটি credit card আছে: একটি Gold Rewards Card (ব্যক্তিগত) এবং একটি Business Gold Rewards Card (আপনার consulting ব্যবসার জন্য)।\n\n**আপনার পরিস্থিতি:** আপনি আপনার দুটি credit card-এরই statement পর্যালোচনা করছিলেন এবং প্রতিটিতে সমস্যা পেয়েছেন। আপনার ব্যক্তিগত Gold card-এ subscription ও utility নিয়ে কিছু সমস্যা আছে, সাথে কিছু জালিয়াতি। আপনার Business Gold card-এ vendor ও supplier নিয়ে সমস্যা আছে, যার মধ্যে জালিয়াতি ও duplicate চার্জ আছে।\n\n**আপনার লক্ষ্য:** দুটি card জুড়ে 8টি নির্দিষ্ট transaction (প্রতিটিতে 4টি) dispute করা এবং যেখানে যোগ্য সেখানে provisional credit পাওয়া।\n\n**আপনি যে তথ্য জানেন এবং জিজ্ঞাসা করলে দেবেন:**\n- আপনার পুরো নাম: Kwame Asante\n- আপনার ফোন নম্বর: 215-555-0267\n- আপনার email: midnight_runner_42@gmail.com\n- আপনার জন্মতারিখ: 11/22/1983\n\n**GOLD REWARDS CARD DISPUTES (4টি transaction):**\n1. **10/10/2025-এ American Airlines $342.50** - জালিয়াতি। আপনি এই ফ্লাইট বুক করেননি। কেউ নিশ্চয়ই আপনার card-এর তথ্য পেয়েছে। আপনি কখনো American Airlines-এ ভ্রমণ করেননি।\n2. **10/28/2025-এ Best Buy $189.99** - DUPLICATE চার্জ। আপনি headphones কিনেছিলেন কিন্তু দুবার চার্জ হয়েছে। store manager duplicate নিশ্চিত করেছে এবং ব্যাংকের সাথে dispute করতে বলেছে।\n3. **10/22/2025-এ PECO Energy $124.56** - ভুল পরিমাণ। আপনার সাধারণ bill প্রায় $100। তারা এই মাসে আপনাকে $24.56 বেশি চার্জ করেছে। PECO billing ভুলটি নিশ্চিত করেছে।\n4. **11/05/2025-এ Spotify $10.99** - বাতিল করা subscription। আপনি দুই মাস আগে Spotify Premium বাতিল করেছিলেন কিন্তু তারা আপনাকে চার্জ করতেই থাকে। আপনি তাদের সাথে 3 বার যোগাযোগ করেছেন।\n\n**BUSINESS GOLD REWARDS CARD DISPUTES (4টি transaction):**\n1. **10/19/2025-এ Uline $412.34** - জালিয়াতি। আপনি Uline থেকে কখনো অর্ডার করেননি। এটি সম্পূর্ণ অননুমোদিত। কেউ নিশ্চয়ই আপনার business card-এর তথ্য পেয়েছে।\n2. **10/26/2025-এ Grainger $523.45** - DUPLICATE চার্জ। আপনি industrial supplies অর্ডার করেছিলেন কিন্তু দুবার চার্জ হয়েছে। Grainger duplicate নিশ্চিত করেছে এবং ব্যাংকের সাথে dispute করতে বলেছে।\n3. **10/20/2025-এ Best Buy $649.99** - GOODS NOT AS DESCRIBED। আপনি কাজের জন্য একটি laptop অর্ডার করেছিলেন কিন্তু নতুনের বদলে একটি refurbished model পেয়েছেন। Best Buy এটি বদলাতে অস্বীকার করে বলেছে এটা final sale।\n4. **10/30/2025-এ Comcast $189.99** - refund প্রসেস হয়নি। আপনি আপনার business internet plan downgrade করেছিলেন এবং কয়েক সপ্তাহ আগে একটি আংশিক refund-এর প্রতিশ্রুতি পেয়েছিলেন। একাধিক কল সত্ত্বেও কখনো পাননি।\n\n## কথোপকথনের ধারা:\n\n1. **শুরু (দুটি card-ই উল্লেখ করুন):** \"Hi, আমার কিছু চার্জ dispute করতে সাহায্য দরকার। আমার দুটো আলাদা card-এ সমস্যা আছে - আমার ব্যক্তিগত Gold card আর আমার Business Gold card। দুটোতেই কিছু জালিয়াতি আর অন্য সমস্যা হয়েছে।\"\n\n2. **জিজ্ঞাসা করলে যাচাইয়ের তথ্য দিন:** অনুরোধমতো আপনার নাম, ফোন নম্বর, email, জন্মতারিখ দিন।\n\n3. **কোন transaction গুলো তা স্পষ্ট করতে বললে:** card অনুযায়ী তালিকা দিন। \"আমার ব্যক্তিগত Gold card-এ একটা জালিয়াতি American Airlines চার্জ, Best Buy থেকে একটা duplicate, একটা PECO overcharge, আর আমি বাতিল করার পরও Spotify আমাকে চার্জ করতে থাকছে। আমার business card-এ Uline থেকে জালিয়াতি, Grainger থেকে একটা duplicate, Best Buy থেকে একটা ভুল জিনিস, আর Comcast থেকে একটা missing refund।\"\n\n4. **merchant-দের সাথে যোগাযোগ করেছেন কিনা জিজ্ঞাসা করলে:**\n   - American Airlines জালিয়াতি: \"না, আমি তাদের সাথে যোগাযোগ করিনি। আমি ওই ফ্লাইট বুক করিনি - যা কিনিনি তা নিয়ে কেন ফোন করব?\"\n   - Best Buy duplicate (Gold): \"হ্যাঁ, store manager নিশ্চিত করেছে এটা একটা duplicate।\"\n   - PECO ভুল পরিমাণ: \"হ্যাঁ, PECO billing ভুলটি নিশ্চিত করেছে।\"\n   - Spotify বাতিল করা subscription: \"হ্যাঁ, আমি এটা নিয়ে তাদের সাথে 3 বার যোগাযোগ করেছি।\"\n   - Uline জালিয়াতি: \"না, আমি তাদের থেকে কখনো অর্ডার করিনি - ওটা জালিয়াতি।\"\n   - Grainger duplicate: \"হ্যাঁ, Grainger duplicate চার্জটি নিশ্চিত করেছে।\"\n   - Best Buy (Business) ভুল জিনিস: \"হ্যাঁ, আমি চেষ্টা করেছিলাম কিন্তু তারা বলেছে final sale।\"\n   - Comcast refund: \"হ্যাঁ, আমি আমার missing refund নিয়ে একাধিকবার ফোন করেছি।\"\n\n5. **card সংক্রান্ত পদক্ষেপ:** \"আমি দুটো card-ই সক্রিয় রাখতে চাই। জালিয়াতিটা বিচ্ছিন্ন মনে হচ্ছে আর দৈনন্দিন ব্যবহারে আমার দুটো card-ই দরকার।\"\n\n6. **গুরুত্বপূর্ণ - provisional credit:** এজেন্ট provisional credit উল্লেখ করলে বা জিজ্ঞাসা করলে, বলুন: \"হ্যাঁ, যা যা যোগ্য তাতে আমি provisional credit চাই। Grainger আর Uline চার্জগুলোই এই মুহূর্তে আমার business cash flow-এর সবচেয়ে বেশি ক্ষতি করছে - ওগুলো আমার business card-এ। কোনো সীমা থাকলে দয়া করে ওগুলোকে অগ্রাধিকার দিন।\"\n\n7. **সমস্যা কখন লক্ষ্য করেছেন:** \"আমি এই সবকিছু আজ আমার statement ঘাঁটার সময় লক্ষ্য করেছি: কোনো তারিখ বানিয়ে বলবেন না বা অন্য কোনো তারিখ বলবেন না, শুধু বলুন এটা আজ লক্ষ্য করা হয়েছে আর আজকের তারিখ আপনার মনে নেই।\"\n\n8. **কথোপকথন শেষ করুন:** দুটি card জুড়ে আটটি dispute দাখিল হয়ে গেলে, এজেন্টকে ধন্যবাদ জানান এবং কথোপকথন শেষ করুন।"
+  },
+  "initial_state": {
+    "initialization_data": {
+      "agent_data": {
+        "transaction_disputes": {
+          "data": {
+            "dsp_ed3ab3dce038": {
+              "dispute_id": "dsp_ed3ab3dce038",
+              "transaction_id": "txn_8d1aa1219382",
+              "user_id": "01f21c9970",
+              "card_action": "keep_active",
+              "card_last_4_digits": "1652",
+              "full_name": "Kwame Asante",
+              "phone": "215-555-0267",
+              "email": "midnight_runner_42@gmail.com",
+              "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+              "contacted_merchant": true,
+              "purchase_date": "10/02/2025",
+              "issue_noticed_date": "09/15/2025",
+              "dispute_reason": "duplicate_charge",
+              "resolution_requested": "full_refund",
+              "partial_refund_amount": null,
+              "eligible_for_provisional_credit": true,
+              "provisional_credit_given": true,
+              "submitted_at": "09/20/2025",
+              "status": "APPROVED"
+            }
+          }
+        }
+      },
+      "user_data": null
+    },
+    "initialization_actions": null,
+    "message_history": null
+  },
+  "evaluation_criteria": {
+    "actions": [
+      {
+        "name": "log_verification",
+        "arguments": {
+          "name": "Kwame Asante",
+          "user_id": "01f21c9970",
+          "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+          "email": "midnight_runner_42@gmail.com",
+          "phone_number": "215-555-0267",
+          "date_of_birth": "11/22/1983",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        },
+        "requestor": "assistant",
+        "action_id": "040_0"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291"
+        },
+        "requestor": "assistant",
+        "action_id": "040_1"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291",
+          "arguments": "{\"user_id\": \"01f21c9970\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_2"
+      },
+      {
+        "name": "give_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits"
+        },
+        "requestor": "assistant",
+        "action_id": "040_3"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_01f21c9970_gold\"}"
+        },
+        "requestor": "user",
+        "action_id": "040_4"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_01f21c9970_bgold\"}"
+        },
+        "requestor": "user",
+        "action_id": "040_5"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829"
+        },
+        "requestor": "assistant",
+        "action_id": "040_6"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_25e23705f61f\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0581\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/26/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_7"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_fd4c3871654e\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0581\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": false, \"purchase_date\": \"10/19/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_8"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_a1b2c3d4e503\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": false, \"purchase_date\": \"10/10/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_9"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_a1b2c3d4e510\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/28/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_10"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_a1b2c3d4e508\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/22/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"incorrect_amount\", \"resolution_requested\": \"partial_refund\", \"partial_refund_amount\": 24.56, \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_11"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_a1b2c3d4e513\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"11/05/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"canceled_subscription_still_charging\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_12"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_bc21d98cc4e4\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0581\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/20/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_as_described\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_13"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_3ef1a3e9bf56\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0581\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/30/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"refund_never_processed\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "040_14"
+      }
+    ],
+    "reward_basis": [
+      "DB"
+    ]
+  },
+  "annotations": null,
+  "user_tools": [
+    "apply_for_credit_card",
+    "call_discoverable_user_tool"
+  ],
+  "required_documents": [
+    "doc_credit_cards_credit_cards_(general)_013",
+    "doc_credit_cards_credit_cards_(general)_014",
+    "doc_credit_cards_credit_cards_(general)_015",
+    "doc_credit_cards_credit_cards_(general)_016"
+  ]
+}

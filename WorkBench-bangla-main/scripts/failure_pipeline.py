@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 ROOT = Path(__file__).resolve().parents[1]
 WB = ROOT / "WorkBench"
@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import compare_conditions as cc  # noqa: E402  (sibling script; reuse its statistics and run loading)
 
-MODELS = ["ollama-gemma4-31b", "ollama-gpt-oss-20b"]
+MODELS = ["ollama-gemma4-31b", "ollama-gpt-oss-20b", "ollama-gemma4-e4b"]
 SUBSET = "pilot"
 REF, TREAT = "c0", "c6"  # English, Bangla
 DATASET = "WorkBench"

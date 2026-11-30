@@ -1,0 +1,722 @@
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{float}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{newunicodechar}
+\newunicodechar{−}{\textminus}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+% \newcommand{\bn}[1]{\textit{#1}}
+\newcommand{\taub}{$\tau^2$-bench}
+\newcommand{\gemma}{gemma4-31b}
+\newcommand{\gpt}{gpt-oss-20b}
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+%Including images in your LaTeX document requires adding
+%additional package(s)
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{xcolor}
+\usepackage{todonotes}
+\usepackage{booktabs}
+\usepackage{array}
+\newcommand{\TODOblue}[1]{\textcolor{blue}{[TODO: #1]}}
+\usepackage{amsmath}
+
+\usepackage{graphicx}
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+\title{Instructions for *ACL Proceedings}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\}
+
+%\author{
+%  \textbf{First Author\textsuperscript{1}},
+%  \textbf{Second Author\textsuperscript{1,2}},
+%  \textbf{Third T. Author\textsuperscript{1}},
+%  \textbf{Fourth Author\textsuperscript{1}},
+%\\
+%  \textbf{Fifth Author\textsuperscript{1,2}},
+%  \textbf{Sixth Author\textsuperscript{1}},
+%  \textbf{Seventh Author\textsuperscript{1}},
+%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
+%\\
+%  \textbf{Ninth Author\textsuperscript{1}},
+%  \textbf{Tenth Author\textsuperscript{1}},
+%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
+%  \textbf{Twelfth Author\textsuperscript{1}},
+%\\
+%  \textbf{Thirteenth Author\textsuperscript{3}},
+%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
+%  \textbf{Fifteenth Author\textsuperscript{1}},
+%  \textbf{Sixteenth Author\textsuperscript{1}},
+%\\
+%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
+%  \textbf{Eighteenth Author\textsuperscript{3,4}},
+%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
+%  \textbf{Twentieth Author\textsuperscript{1}}
+%\\
+%\\
+%  \textsuperscript{1}Affiliation 1,
+%  \textsuperscript{2}Affiliation 2,
+%  \textsuperscript{3}Affiliation 3,
+%  \textsuperscript{4}Affiliation 4,
+%  \textsuperscript{5}Affiliation 5
+%\\
+%  \small{
+%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
+%  }
+%}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+
+
+
+
+\end{abstract}
+
+\section{Introduction}
+
+
+LLM agents are increasingly being used to perform multi-step workplace tasks, yet they are evaluated on benchmarks that are almost all in English \citep{liu2024agentbench,zhou2024webarena,wang2024officebench,styles2024workbench,barres2025tau2,xu2024theagentcompany}. Recent multilingual agent benchmarks report that consistent drops outside English \citep{hofman2026maps,wang2025xwebagentbench,caciolai2026omnilingualgaia2,li2026polyworkbench,nguyen2026seatau,kulkarni2025massive}. They measure \emph{how large} the drop is, but usually attribute it to the agent without checking \emph{where} it comes from. Translating a benchmark changes more than the agent's input, because it also changes the text a checker must match and the language of the simulated user. Agent benchmarks are known to contain setup and grading flaws \citep{zhu2025abc,shao2026protocol}, and simulated users are imperfect proxies for people \citep{seshadri2026lostsim}. For example, an agent that writes the correct answer 40 in Bangla numerals is marked wrong because the checker searches for the ASCII string \texttt{40}. A reported gap can therefore be read as a property of the agent only after the evaluation components are ruled out.
+
+We study this for Bangla, a language with about 270 million speakers that has its own digits and no letter case, and is nearly absent from agent evaluation. We translate four benchmarks that grade outcomes through different components, namely file checkers (OfficeBench), database state without a simulated user (WorkBench), an LLM-simulated customer (\taub) and LLM-played coworkers (TheAgentCompany). We run every task in English and in Bangla with two open-weight models of different sizes, \gemma{} (31B) and \gpt{} (20B), so that each comparison is paired at the task level, and we ask three research questions.
+
+\begin{itemize}[leftmargin=2.6em,labelsep=0.4em]
+\item[\textbf{RQ1}] How large is the English--Bangla gap for LLM agents, and does it depend on the model and the benchmark?
+\item[\textbf{RQ2}] Where in the agent's trajectory do Bangla-only failures first occur, and which agent capabilities are most affected?
+\item[\textbf{RQ3}] How much of the measured gap comes from the evaluation setup rather than from the LLM agent itself?
+\end{itemize}
+
+\noindent The gap is significant only for \gemma{} on OfficeBench ($+8.0$ points) and \taub{} ($+11.5$), reverses for \gpt{}, and is absent on WorkBench, while task type affects success far more than language does (RQ1). Bangla-only failures begin at a different step in each benchmark, at the final answer on OfficeBench, in the dialogue on \taub{}, in tool arguments on WorkBench and in verification on TheAgentCompany (RQ2). Of 163 Bangla-only failures, 45\% come from the evaluation pipeline and only 15--27\% are genuine agent failures, and no significant gap survives a symmetric correction (RQ3). The genuine failures keep the meaning of the task but produce a surface form the environment rejects, such as \textit{curd} for \textit{yogurt}.
+
+Our contributions are (1)~paired English--Bangla versions of four agent benchmarks with protected identifiers (1{,}170 task pairs; \S3.2); (2)~an attribution protocol that rules out the checker, translation, simulated user and environment before a failure is attributed to the agent (\S3.4); (3)~evidence that almost half of the Bangla-only failures are evaluation artifacts and that a one-sided correction can reverse a conclusion (\S4.3--4.4, \S4.6); and (4)~a trajectory-level and task-type analysis showing where genuine Bangla failures begin and which kinds of work they affect (\S4.2, \S4.5, \S5).
+
+\section{Related Work}
+
+\subsection{Agent Benchmarks}
+Agent benchmarks test whether an LLM can plan and execute a sequence of actions in an environment to reach a goal \citep{liu2024agentbench,zhou2024webarena,xie2024osworld,jimenez2024swebench,mialon2024gaia}. Closest to our setting are workplace benchmarks. OfficeBench \citep{wang2024officebench} requires switching between office applications in a real file system, WorkBench \citep{styles2024workbench} grades single-turn requests by the resulting database state, \taub{} \citep{yao2025taubench,barres2025tau2} adds an LLM-simulated user, and TheAgentCompany \citep{xu2024theagentcompany} adds LLM-played coworkers. Almost all of these benchmarks are English-only. Because they grade outcomes through different components, we use them to separate effects of the agent from effects of the evaluation.
+
+\subsection{Multilingual Evaluation}
+XNLI \citep{conneau2018xnli}, MEGA \citep{ahuja2023mega}, MGSM \citep{shi2023mgsm} and Belebele \citep{bandarkar2024belebele} show that LLMs perform better in English, with larger gaps for lower-resource languages \citep{huang2023notall,zhang2023donttrust} and better results when prompts are first translated into English \citep{etxaniz2024think}. Bangla evaluations such as BenLLM-Eval \citep{kabir2024benllmeval} cover understanding and generation, not acting in an environment. For agents, MAPS \citep{hofman2026maps} finds consistent drops on translated GAIA and SWE-bench, and X-WebAgentBench \citep{wang2025xwebagentbench}, OmnilingualGAIA2 \citep{caciolai2026omnilingualgaia2}, PolyWorkBench \citep{li2026polyworkbench}, SEATauBench \citep{nguyen2026seatau} and MASSIVE-Agents \citep{kulkarni2025massive} report similar gaps for web, assistant, workplace, conversational and function-calling agents. These studies quantify the gap, but not whether it depends on how the benchmark grades the agent or where in a trajectory non-English runs fail.
+
+\subsection{Tool Use and Structured Output}
+Agents must produce well-formed tool calls that follow a fixed schema \citep{schick2023toolformer,qin2024toolllm,patil2024gorilla}. Following this format is itself a capability, and it is known to be fragile. This fragility becomes more severe in multilingual settings, where agents frequently produce semantically correct argument values in the user's language rather than in the canonical form the tool requires \citep{luo2026lost,chauhan2026api}. We find the same pattern in multi-step trajectories and show that it also affects the components that grade the agent.
+
+\subsection{Validity and Failure Attribution}
+The Agentic Benchmark Checklist \citep{zhu2025abc} and protocol-validity audits \citep{shao2026protocol} show that setup and grading issues can change the conclusions drawn from reported scores, and simulated users are imperfect proxies for people \citep{seshadri2026lostsim}. Trajectory annotation \citep{cemri2025mast,barke2026agentrx} yields failure taxonomies, and decisive-step attribution \citep{zhang2025whowhen} explains why agents fail. However, automatic attribution remains unreliable, since the best method of \citet{zhang2025whowhen} identifies the responsible agent in 53.5\% of cases and the failing step in only 14.2\%, which motivates our manual, evidence-backed labels. Closest to our work, GAIA-v2-LILT \citep{kim2026gaiav2lilt} finds that part of a multilingual agent gap on GAIA comes from benchmark adaptation errors rather than the agent. We extend these lines to four benchmarks with different grading designs, ruling out evaluation artifacts such as translation or checker errors before attributing a Bangla failure to the agent.
+
+
+%Multilingual evaluation of LLMs and agents. Translated benchmarks such as XNLI (Conneau et al., 2018) and MGSM (Shi et al., 2023) established that LLM capabilities transfer unevenly across languages, and Bangla-specific evaluations find large gaps for open models (Kabir et al., 2024). For agents, MAPS (Hofman et al., 2026), X-WebAgentBench (Wang et al., 2025a), PolyWorkBench (Li et al., 2026), Omnilingual GAIA2 (Caciolai et al., 2026) and WorldBench (Ranaldi et al., 2026) measure multilingual gaps at scale. Closer to our diagnostic aim, Luo et al. (2026) identify parameter-value language mismatch as the dominant multilingual tool-calling failure, and Pahuja et al. (2026) show that planning–grounding failures grow as language resources decline. These studies primarily report aggregate gaps; we focus on whether a measured gap survives procedural control and on the trajectory-level mechanisms behind it. Work on latent language suggests that multilingual models process non-English input through English-like representations (Wendler et al., 2024) and may reason better when self-translating into English (Etxaniz et al., 2024); we observe the behavioral counterpart of this in agent trajectories. Tokenizers can make non-Latin scripts several times more expensive (Petrov et al., 2023; Ahia et al., 2023), a potential confound we measure directly.
+
+\section{Methodology}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{assets/fig_overview.pdf}
+    \caption{Overview of the proposed method. Only the language changes between
+    paired runs; failures are attributed to the agent only after evaluation
+    artifacts are ruled out.}
+    \label{fig:overview}
+\end{figure*}
+
+\subsection{Benchmarks}
+We select four agent benchmarks that differ in how the agent interacts and
+how success is judged, so that we can tell whether a Bangla effect comes from
+the agent or from the benchmark. \textbf{OfficeBench} \citep{wang2024officebench},
+our primary benchmark, tests multi-step office workflows across one to three applications, graded by deterministic file checkers. \textbf{WorkBench} \citep{styles2024workbench} tests single-turn
+workplace requests graded by the final database state, with no simulated user
+and no free-text answer. \textbf{$\tau^2$-bench} \citep{barres2025tau2} extends the
+evaluation beyond office work to customer-service domains (airline, retail,
+telecom and banking), where the agent must follow domain policies while
+talking to an LLM-simulated customer. \textbf{TheAgentCompany}
+\citep{xu2024theagentcompany} tests long-horizon company tasks that require
+coordinating with LLM-played coworkers (Table~\ref{tab:benchmarks}).
+
+\paragraph{Sampling.} We use \textbf{OfficeBench} in full (300 tasks). For \textbf{WorkBench}, we use stratified random sampling (90 tasks, 15 per domain); for \textbf{$\tau^2$-bench}, stratified consecutive sampling (218 pairs for gemma4-31b and 149 for gpt-oss-20b); and for \textbf{TheAgentCompany}, a subset of 21 tasks covering all three applications (23 graded runs). Cross-model comparisons on $\tau^2$-bench use only the 149 tasks both models completed.
+
+\begin{table}[!ht]
+  \centering
+  \renewcommand{\arraystretch}{1.6} % row spacing (default is 1.0)
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc}
+    \hline
+                    & \textbf{OfficeBench} & \textbf{WorkBench} & \textbf{$\tau^2$-bench} & \textbf{TAC} \\
+    \hline
+    Interaction     & multi-step           & single-turn        & multi-turn             & long-horizon \\
+    Simulated users & --                   & --                 & customer               & coworkers \\
+    Grading         & file checker         & DB state           & DB state               & checkpoints \\
+    Domains         & 1--3 apps            & 6                  & 4                      & 3 apps \\
+    Sampling        & full                 & stratified random  & stratified consecutive & subset \\
+    Tasks used      & 300 of 300           & 90 of 690          & 218 / 149                    & 21 of 175 \\
+    \hline
+  \end{tabular}%
+  }
+  \caption{\label{tab:benchmarks}
+    Benchmarks used in this study. \emph{Tasks used} counts tasks run in both English and Bangla. For $\tau^2$-bench, counts are given as gemma4-31b / gpt-oss-20b.
+  }
+\end{table}
+
+\subsection{Bangla Localization}
+For our multilingual evaluation, we translate the tasks into Bangla. All
+natural-language content is in Bangla, including the task instruction, user
+and coworker messages, and the agent's responses and reasoning, while
+everything the environment executes or checks stays in English, including
+tools, arguments, identifiers, data, policies and graders
+(Figure~\ref{fig:overview}a). This keeps every action executable, so any score
+difference comes from the language alone.
+
+Translations were produced with Claude Opus 4.8 under three rules: (i) \textbf{names, URLs and
+file paths stay in Latin script}; (ii) \textbf{strings matched by a grader stay
+in English}; and (iii) \textbf{all other content}, including numbers and dates,
+\textbf{is written as a Bangla speaker would write it}. An independent review
+then checked meaning, and automatic checks confirmed that identifiers and
+protected strings were unchanged.
+
+\subsection{Experimental Setup}
+\noindent\textbf{Models.} We evaluate two open-weight models, gemma4-31b and gpt-oss-20b, both served through the same Ollama endpoint with temperature set to 0. Both models are evaluated on OfficeBench, WorkBench and $\tau^2$-bench, and gemma4-31b is additionally evaluated on TheAgentCompany.
+
+\noindent\textbf{Agent harness.} Each benchmark is run with its original harness and limits. OfficeBench allows up to 20 steps per task, WorkBench uses single-turn function calling, $\tau^2$-bench pairs the agent with an LLM-simulated customer played by the same model, and TheAgentCompany runs an OpenHands agent capped at 100 iterations.
+
+\noindent\textbf{Runs and logging.} Each task is run once in English and once in Bangla under identical settings, so every comparison is paired at the task level. For every run, we log the full trajectory, including the instruction, model outputs, tool calls and their arguments, tool results, error messages, the final response and the number of steps.
+
+% \subsection{Failure Analysis and Attribution}
+% \noindent\textbf{Measuring the gap.} Let $\mathrm{EN}$ and $\mathrm{BN}$ be the success rates in English and Bangla. We report the absolute gap $\Delta = \mathrm{EN} - \mathrm{BN}$ and the \emph{Multilingual Effectiveness Loss Rate} (MELR), the share of English successes that are lost in Bangla:
+% \begin{equation}
+% \mathrm{MELR} = \frac{\mathrm{EN} - \mathrm{BN}}{\mathrm{EN}}
+% \end{equation}
+% Since each task runs in both languages, we test the gap with McNemar's exact test \citep{mcnemar1947} with Holm correction \citep{holm1979}, and report paired bootstrap 95\% confidence intervals.
+
+% \noindent\textbf{Explaining failures.} For every EN-pass/BN-fail case, we compare both trajectories and label the \emph{first failure point} and the \emph{failure type}. We then check whether the cause lies in the checker, translation, simulated user or harness; only failures passing all checks are attributed to the agent, as \emph{general} if the error also occurs in English and \emph{Bangla-specific} otherwise.
+
+% \noindent\textbf{Reliability.} Labels were produced by LLM-assisted annotation under written guidelines, with a second blind annotation and adjudication where available. Agreement was moderate for fine-grained labels ($\kappa$ = 0.39--0.63) and high for separating evaluation artifacts from agent failures ($\kappa$ = 0.71).
+
+
+\subsection{Failure Analysis and Attribution}
+\paragraph{Measuring the gap.} For success rates $\mathrm{EN}$ and
+$\mathrm{BN}$, we report the gap $\Delta = \mathrm{EN} - \mathrm{BN}$ and the
+Multilingual Effectiveness Loss Rate (MELR), the share of English successes
+lost in Bangla:
+\begin{equation}
+  \mathrm{MELR} = \frac{\mathrm{EN} - \mathrm{BN}}{\mathrm{EN}}
+  \label{eq:melr}
+\end{equation}
+As every task runs in both languages, we test the gap with McNemar's exact
+test \citep{mcnemar1947} with Holm correction \citep{holm1979} and report
+paired bootstrap 95\% confidence intervals.
+
+\paragraph{Explaining failures.} For each EN-pass/BN-fail case, we compare the two trajectories and record the \emph{first failure point}, the earliest step that, if corrected alone, would most likely have produced a pass. We assign one cause with an ordered decision tree (Figure~\ref{fig:overview}d), checking in turn the checker (C5), translation (C3), simulated user (C2), tool or environment (C4), and the agent. A failure is attributed to the agent only after these are ruled out; it is \emph{general} (C6) if the same error occurs in an English run of the same model, \emph{genuine Bangla} (C1) otherwise, and \emph{unclear} (C7) if no mechanism is visible.
+
+\paragraph{Reliability.} Labels were produced by LLM-assisted annotation under
+written guidelines, with blind second annotation and adjudication where
+available. Agreement was moderate for fine-grained labels
+($\kappa = 0.39$--$0.63$) and high for separating evaluation artifacts from
+agent failures ($\kappa = 0.71$).
+
+\section{Result and Evaluation}
+\subsection{Bangla Effects Are Model- and Benchmark-Specific:
+How large is the English–Bangla gap and
+does it depend on the model and the benchmark?}
+The cross-lingual performance difference depends on both the model and the benchmark. After Holm correction for multiple comparisons, only gemma4-31b is comparatively worse in Bangla, with success rates 8.0 percentage points lower on OfficeBench and 11.5 percentage points lower on tau-bench. However, gpt-oss-20b is numerically higher in Bangla on OfficeBench, though the difference of score and model is not significant.
+
+Table~\ref{tab:main} reports that gemma4-31b completes 42 tasks only in English whereas only 18 tasks are taken in Bangla on OfficeBench, so the success rate fails from 50.3\% $\rightarrow$ 42.3\% to MELR 15.9\% and in $\tau^2$-bench it is 49.5\% $\rightarrow$ 38.1\% to MELR 23.1\%. Both losses remain significant after Holm correction. In contrast, gpt-oss-20b performs better in Bangla on OfficeBench (28.7\% $\rightarrow$ 35.3\%), although this gain does not survive correction. Neither model changes on WorkBench, and gemma4-31b's drop on TheAgentCompany (39.1\% $\rightarrow$ 26.1\%) is not significant.
+gemma4-31b's gap exceeds gpt-oss-20b's by 14.7 points on OfficeBench and by 14.1 points on the $\tau^2$-bench tasks both models completed. Most failures are shared between languages. On OfficeBench and TheAgentCompany, the largest group of tasks fails in both languages, and even where gemma4-31b is significantly worse in Bangla, some tasks pass only in Bangla (18 on OfficeBench and 15 on $\tau^2$-bench).
+
+On OfficeBench, gemma4-31b's gap is concentrated in short tasks: 16.1 points on single-app tasks, 9.5 points on two-app tasks and zero on three-app tasks. Long tasks fail for the same reasons in both languages, such as running out of steps.
+
+
+The Bangla gain of gpt-oss-20b’s does not indicate of better understanding. Its invalid actions decrease from 1,671 in English to 955 in Bangla over 299 runs per language (Table 6). It is countering the point that it may follow the required Bangla action format more effectively than English prompts.
+On OfficeBench, gemma4-31b’s gap is mainly occured by short tasks: 16.1 points on single-app tasks (18 vs. 3 discordant tasks, Holm-adjusted p = .004), 9.5 on two-app tasks (16 vs. 7, p = 0.186), and 0.0 on three-app tasks (8 vs. 8). Because three-app tasks fail in both languages for the same reasons, they provide little language `signal.
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{llrrrrrr}
+    \hline
+    \textbf{Bench.} & \textbf{Model} & \textbf{$n$} & \textbf{EN} & \textbf{BN} & \textbf{Gap} & \textbf{MELR} & \textbf{$p_{\text{Holm}}$} \\
+    \hline
+    OB    & gemma   & 300 & 50.3 & 42.3 & +8.0    & 15.9    & \textbf{.016} \\
+          & gpt-oss & 300 & 28.7 & 35.3 & $-$6.7  & $-$23.3 & .112 \\
+    WB    & gemma   & 90  & 81.1 & 82.2 & $-$1.1  & $-$1.4  & 1.00 \\
+          & gpt-oss & 90  & 58.9 & 53.3 & +5.6    & 9.4     & 1.00 \\
+    $\tau^2$ & gemma & 218 & 49.5 & 38.1 & +11.5  & 23.1    & \textbf{.007} \\
+          & gpt-oss & 149 & 38.9 & 39.6 & $-$0.7  & $-$1.7  & 1.00 \\
+    TAC   & gemma   & 23  & 39.1 & 26.1 & +13.0   & 33.3    & 1.00 \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:main}
+    Success rates (\%) in English and Bangla on OfficeBench (OB), WorkBench (WB), $\tau^2$-bench ($\tau^2$) and TheAgentCompany (TAC). Positive gap and MELR mean Bangla performs worse. $p_{\text{Holm}}$ is McNemar's exact test with Holm correction across the seven comparisons; significant values are in bold.}
+\end{table}
+
+\subsection{Where Do Bangla Runs Break: Where in the trajectory do Bangla-only failures first occur}
+Failure in Bangla occurs at a different point of the agent's workflow across benchmarks. On the OfficeBench, it starts at the final answer on the OfficeBench, in the dialogue on -bench, at tool arguments on WorkBench, and at verification and stopping on TheAgentCompany.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{assets/fig_stage.pdf}
+  \caption{First failing stage of EN-pass/BN-fail cases by benchmark and model (counts in bars). Each benchmark has a characteristic stage.}
+  \label{fig:stage}
+\end{figure}
+
+In table-3, we show the count. On OfficeBench, 15 of gemma4-31b's 42 Bangla-only failures break only at the final response, where correct content is written in Bangla script or digits that the checker rejects. On $\tau^2$-bench, failures concentrate in grounding, planning and premature termination, although 10 of gemma4-31b's 11 premature terminations are caused by the simulated customer rather than the agent. On WorkBench, they arise in tool arguments (11 of gpt-oss-20b's 15), and on TheAgentCompany in verification and stopping. On long OfficeBench tasks, both languages fail for the same reasons, and no capability category shows a significant Bangla penalty.
+
+The two models fail in different places. gemma4-31b fails mostly on content, whereas gpt-oss-20b fails mostly on action format, and its Bangla gain on OfficeBench coincides with fewer malformed actions (1,671 to 955), suggesting a format effect rather than better reasoning. In the traces we analyse, early errors were rarely recovered, as agents accepted empty results or repeated failed actions instead of verifying and adapting.
+
+\subsection{Causes of Bangla-Only Failures: Which pipeline component is responsible for each Bangla-only failure?}
+Table~\ref{tab:attr} attributes all 163 EN-pass/BN-fail cases. Evaluation components account for 74 cases (45.4\%), more than any other source. The simulated user causes 35, all on $\tau^2$-bench; checkers that reject correct Bangla answers cause 22, almost all on OfficeBench; translation causes 9 and tools or the environment 8. A further 45 cases (27.6\%) are general weaknesses that also occur in English runs of the same model. Only 24 cases (14.7\%) are genuine Bangla agent failures, and even if all 20 unclear cases were Bangla-related, the share would stay below 27\%. The dominant cause therefore follows the benchmark design, with English-only checkers on OfficeBench, the simulated user on $\tau^2$-bench and general model weakness on WorkBench.
+
+The genuine Bangla failures follow two mechanisms. The first is \emph{entity grounding}, where names written in Bangla script carry no letter case, so case-sensitive lookups fail (3 gemma4-31b and 6 gpt-oss-20b cases on OfficeBench). The second is \emph{re-rendering}, where the agent converts a value from the Bangla prompt into a different English form, such as ``curd'' for \textit{yogurt} or ``08:00 AM'' for \textit{8:00}. In both cases the agent keeps the meaning of the task but produces a form the environment rejects (\S4.5).
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}l l r r@{}}
+    \hline
+    \textbf{Source} & \textbf{Cause} & \textbf{Cases} & \textbf{\%} \\
+    \hline
+    Agent      & Genuine Bangla failure   & 24 & 14.7 \\
+               & General model weakness   & 45 & 27.6 \\
+    \hline
+    Evaluation & Simulated user           & 35 & 21.5 \\
+               & Checker      & 22 & 13.5 \\
+               & Translation              & 9  & 5.5 \\
+               & Tool / environment       & 8  & 4.9 \\
+    \hline
+    --         & Unclear         & 20 & 12.3 \\
+    \hline
+    \multicolumn{2}{@{}l}{\textbf{Total}} & \textbf{163} & \textbf{100} \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:attr}
+    Causes of EN-pass/BN-fail cases across all benchmarks and models. Evaluation-side causes account for 45.4\% of cases.}
+\end{table}
+
+\subsection{How Much of the Gap Survives Correction?}
+Many Bangla-only failures are caused by the evaluation rather than the agent (Section~4.3). To measure the gap without them, we remove these cases from both languages and re-score the existing runs.
+
+After this correction, every significant gap becomes small and is no longer significant, with every 95\% CI including zero (Table~\ref{tab:corr}). For gemma4-31b, the gap falls from 8.0 to 1.9 points on OfficeBench and from 11.5 to 5.8 points on $\tau^2$-bench, and it disappears on TheAgentCompany. On OfficeBench, one artifact alone explains much of the gap, as accepting correct answers written in Bangla script reduces it from 8.0 to 3.0 points.
+
+We apply the correction to both languages, because correcting Bangla alone can only lower the gap and would make the comparison unfair. If only Bangla were corrected, the OfficeBench gap would disappear completely, and gpt-oss-20b would wrongly appear 12.8 points better in Bangla on $\tau^2$-bench.
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}l l r r c@{}}
+    \hline
+    \textbf{Benchmark} & \textbf{Model} & \textbf{Before} & \textbf{After} & \textbf{95\% CI after} \\
+    \hline
+    OfficeBench    & gemma   & +8.0   & +1.9   & [$-$1.9, 5.6] \\
+    OfficeBench    & gpt-oss & $-$6.7 & $-$3.3 & [$-$7.7, 1.5] \\
+    $\tau^2$-bench & gemma   & +11.5  & +5.8   & [$-$1.9, 12.8] \\
+    TAC            & gemma   & +13.0  & 0.0    & -- \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:corr}
+    English--Bangla gap (points) before and after removing evaluation errors from both languages. Positive values mean Bangla performs worse.}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{assets/fig_gap.pdf}
+  \caption{English--Bangla gap (points, 95\% CI) as scored and after removing evaluation errors from both languages. Every gap that is significant as scored includes zero after correction. Positive values mean Bangla performs worse.}
+  \label{fig:gap}
+\end{figure}
+
+\subsection{Linguistic Mechanisms}
+The 24 genuine Bangla failures, together with the closest artifact cases, fall into a small number of linguistic mechanisms (Table 5). All of them occur where a value must cross from the Bangla instruction into an English interface.
+
+Orthography. Bangla script has no letter case. When a name appears only in Bangla, the agent must choose a Latin rendering, usually lower case, and the case-sensitive mailbox and calendar lookups return nothing. The same two OfficeBench subtasks fail this way for both models.
+
+Lexicon and format. The agent maps a Bangla word or value back into English and chooses a different surface form than the one the environment stores:  দই  covers both yogurt and curd, and a clock time can be written with or without a leading zero and an AM marker. The choice is a valid translation, but exact-match checks accept only one form.
+
+Deixis and scope. গত সপ্তােহ (“last week”) was grounded as the last seven days rather than the previous calendar week, and gemma4-e4b dropped the owner in a code-mixed genitive (“Name-এর”,
+a Bangla case clitic on a Latin-script name) in all three owner-scoped tasks, in one case deleting other representatives’ customers. Because this produces harmful side effects rather than lower completion, the headline metric does not show it.
+
+\subsection{Quantified trajectory observations}
+We analyze how failures of the agent develop along the trajectory level rather than relying on overall task accuracy and then classify the failures into agent-level, interface-level, and environment-level causes.
+%By examining all these categories, we observe several recurring characteristics/patterns in how failures develop along the trajectory (several reasoning failures) from translation, output, or execution issues when also comparing English and Bangla runs[need to add more failures list]. We assign failures to the following categories:
+\vspace{0.3cm}
+
+%\subsubsection{Instruction Interpretation failure:}
+
+
+a. \textbf{The two models fail at different layers of the same agent pipeline}:
+%Gemma English usually reaches execution and then fails on workflow length, missing details, or stopping too early. Gemma Bangla adds failures at the language/output boundary. GPT-OSS often fails even earlier, when converting intent into a valid tool action.
+%This suggests a useful hierarchy: understanding → planning → action encoding → execution → verification → completion.The models are not simply “better” or “worse”; they fail at different stages.
+
+An agent step includes understanding to planning, action encoding, execution, verification and completion. gpt-oss-20b fails 107 of its 214 English either not executing a valid action or ending with the agent giving up. 54 of these for labelled action format errors. On WorkBench, function calling focuses on the format. gpt-oss-20b’s errors due to the tool arguments happen 40 of its 79 failed runs, compared with 11 of gemma4-31b’s 33. At most times, gemma4-31b fails after execution on content. Among 149 English failures, 33 occur for wrong content and 42 for stucking or running out of steps. Of the 82 English tasks that gemma4-31b solves but gpt-oss-20b does not. 80 gpt-oss-20b runs contain rejected actions.
+
+\vspace{0.3cm}
+
+
+%b. \textbf{Long tasks exhaust the step budget through wasted retries or slow progress}
+%\textbf{The Reliability Challenge of Long-Horizon Tasks}
+%In many tasks, when it requires more apps, there is a possibility that the agent will make any step to be wrong.
+%As the required steps grow, Tasks that need more apps need longer action sequences may accumulate more errors and are more likely to affect task completion.
+%Also show limited verification of their action outcomes; most of the time it is treating the tools to be more trustworthy. A simple check such as confirming that a file exists.
+%From our analysis, GPT-OSS drops to only 8/112 three-app tasks, while Gemma also degrades sharpely on three-app workflows. For Gemma English, 25 of the 28 out-of-step failures occur in three-app tasks. The difficulty is not just focusing on whether the agent perform each individual steps but also on whether it is able to maintain the whole reliable execution, including avoiding tool mismatch, state loss, malformed actions, or missed requirements across the entire sequence until the task is completely finished. Moreover,
+%The agents rarely check what they wrote: gemma4-31b reads back its output in under 3\% of writing runs, gpt-oss-20b in 12–18\%. gpt-oss-20b’s. English runs contain 1,671 invalid actions and 60 runs with three or more identical rejected actions in a row; both fall sharply in Bangla.
+%Besides, the step budget runs out in different ways. In 44 of gpt-oss-20b's 81 out-of-step failures, at least half the steps were rejected, so the budget went on invalid actions; in 13 of gemma4-31b's 46, no step was rejected and valid progress was simply too slow. Identical retries follow only 7--17\% of failed steps, but where they occur the agent sees the failure and does not change strategy. gpt-oss-20b repeats the same rejected action three or more times in a row in 60 of its 299 English runs, and in two gemma4-31b. Bangla runs the agent resent a valid write that the reply-length cap rejected 14 and 15 times until the budget ran out. One gemma4-31b WorkBench run likewise made 24 looping read calls before abstaining.
+%They require longer action sequences, more tool calls and the available step budget. For this, the difficulty is not just focusing on whether the agent perform each individual steps but also on whether it is able to maintain the whole reliable execution, including avoiding tool mismatch, state loss, malformed actions, or missed requirements across the entire sequence until the task is completely finished.
+%\vspace{0.3cm}
+
+%c. \textbf{The agent has a verification deficit:}
+%Agents show limited verification of their action outcomes; most of the time it is treating the tools to be more trustworthy. A simple check such as confirming that a file exists, reading back modified cells, reopening a document or inspecting the calendar could help to fix up many of these errors. The failure patterns from () indicate that Gemma almost never verifies its writes, while GPT-OSS does so somewhat more often but still inconsistently. (The cross-run report found GPT-OSS reading back 17/103 writing runs versus only about 2\% for Gemma.)
+b. \textbf{The Reliability Challenge of Long-Horizon Tasks}
+As the required steps grow, Tasks that need more apps need longer action sequences may
+accumulate more errors and are more likely to affect task completion. Also show limited
+verification of their action outcomes; most of the time it is treating the tools to be
+more trustworthy. A simple check such as confirming that a file exists. From our
+analysis, GPT-OSS drops to only 8/112 three-app tasks, while Gemma also degrades sharpely
+on three-app workflows. For Gemma English, 25 of the 28 out-of-step failures occur in
+three-app tasks. The difficulty is not just focusing on whether the agent perform each
+individual steps but also on whether it is able to maintain the whole reliable execution,
+including avoiding tool mismatch, state loss, malformed actions, or missed requirements
+across the entire sequence until the task is completely finished.
+
+c. \textbf{Long tasks exhaust the step budget through wasted retries or slow progress}
+Moreover, The agents rarely check what they wrote: gemma4-31b reads back its output in
+under 3\% of writing runs, gpt-oss-20b in 12--18\%. gpt-oss-20b's English runs contain
+1,671 invalid actions and 60 runs with three or more identical rejected actions in a row;
+both fall sharply in Bangla. Besides, the step budget runs out in different ways. In 44
+of gpt-oss-20b's 81 out-of-step failures, at least half the steps were rejected, so the
+budget went on invalid actions; in 13 of gemma4-31b's 46, no step was rejected and valid
+progress was simply too slow. Identical retries follow only 7--17\% of failed steps, but
+where they occur the agent sees the failure and does not change strategy. gpt-oss-20b
+repeats the same rejected action three or more times in a row in 60 of its 299 English
+runs, and in two gemma4-31b Bangla runs the agent resent a valid write that the
+reply-length cap rejected 14 and 15 times until the budget ran out. One gemma4-31b
+WorkBench run likewise made 24 looping read calls before abstaining.
+\vspace{0.3cm}
+%d. \textbf{Strategic Failures Despite Correct Reasoning(meta-control): }
+%We next examine, after understanding the whole task how the agent actually executes it. It highlights the poor performance for making any decisions by repeatedly retrying the same wrong actions or continue querying even after receiving a usable response, failing to verify outputs or neglecting to switch strategies or tools after repeated failures. These patterns focus on a gap between knowing what the correct result should be and efficiently controlling the sequence of actions needed to achieve it, including when to retry, verify, switch tools, or conserve the remaining step budget. However, it also reflects the inefficient allocation of limited execution resources becuase due to wasting calls oon inefficient retries and actions. It leads to little budget for finishing the tasks.
+
+
+%For example, the agent may write spreadsheet cells one by one even when the task cannot be completed within the 20-step budget, repeatedly retry the same malformed action instead of changing strategy, or continue querying the internal LLM after already receiving a usable response. The same weakness appears when the agent fails to verify an output, does not switch tools after repeated failure, or terminates before all required artifacts have been produced. These cases show an important distinction between task-level reasoning and execution-level control: the model may know what the correct result should be while still failing to choose an efficient and reliable sequence of actions. The earlier analysis explicitly identifies these decisions—whether to retry, stop retrying, verify, switch tools, use a bulk method, or conserve the remaining step budget—as recurring sources of failure. Pasted text
+
+\vspace{0.3cm}
+
+%e. \textbf{The scaffold creates a state reconstruction tax: }
+
+%\textbf{Task-level reasoning, execution-level control, or their interaction?}
+
+%\TODOblue{need to rewrite}
+
+
+%The best improvement may come from the scaffold, not the model:
+%The performance is shaped less by isolated reasoning ability than by how reliably a model converts intent into valid actions, preserves state across long workflows, adapts after failures, and satisfies exact external constraints. Different models fail at different interfaces, so aggregate accuracy alone hides the real bottlenecks.
+
+%The analyses suggest simple improvements: recognize different names for the same tools, ensure actions follow the correct format, try a new approach when an action repeatedly fails, support editing many spreadsheet cells at once, check the final result before finishing, keep a short checklist of completed and remaining tasks, and preserve exact names, numbers, and identifiers across languages.
+%These could recover substantial performance without changing the underlying LLM. The GPT-OSS report itself recommends tool-name mapping, re-prompting after repeated rejected actions, and mandatory output existence checks before finishing. gpt-oss-20b-OfficeBench-Failure…
+    `
+
+
+%\TODOblue{for other dataset?}
+ %GPT-OSS loses many tasks that Gemma passes largely because it does not adapt to OfficeBench’s action grammar, not necessarily because it cannot understand the tasks. It loses 67 tasks that Gemma passes, mostly through format failures and loops, while still winning 15 that Gemma fails. gpt-oss-20b-OfficeBench-Failure…A stronger interpretation is:Agent benchmarks measure model × scaffold compatibility, not model ability alone.
+
+
+
+%f. \textbf{How early mistakes propagate}
+
+%1.\textbf{Repetition is not recovery:}
+
+%\TODOblue{need to rewrite}
+
+%Agents often detect a failed action but do not change strategy. gpt-oss repeatedly calls the same invalid tool; gemma retries long
+%malformed actions, as in the Bangla run that resent a
+%whole document fourteen times until the step budget ran
+%out. Many of gpt-oss’s step-budget failures are wasted
+%budget from invalid actions and retries; only six are pure
+%budget failures where valid progress was too slow. The
+%same pattern appears across benchmarks: 24 looping read calls before a WorkBench answer, near-identical retries after failed lookups on -bench (recovery in 4 of 18 failed Bangla lookups), and abandonment at the first access error on TAC.
+
+\subsection{User Simulator Failures}
+\label{sec:setup}
+In $\tau^2$-bench and TheAgentCompany, part of the evaluation is performed by an LLM. The $\tau^2$-bench customer is played by the same model as the agent and ends the dialogue with \texttt{\#\#\#STOP\#\#\#} or \texttt{\#\#\#TRANSFER\#\#\#}. In Bangla, it often confirms an action and stops in the same turn, before the write runs (46 vs.\ 26 English gemma4-31b runs), causing 10 of gemma4-31b's 11 premature terminations. It also drifts into English in 33 of 218 gemma4-31b and 54 of 149 gpt-oss-20b dialogues. In TheAgentCompany, LLM-played coworkers answer correctly but in Bangla, failing a checkpoint that expects the English word \textit{helpful}. Simulated users must therefore be validated in the target language before a gap is attributed to the agent \citep{seshadri2026lostsim}.
+
+
+\section{Analysis by Task Type}
+\begin{table*}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.17\textwidth} p{0.34\textwidth} p{0.43\textwidth}@{}}
+\toprule
+Task type & What the task asks & Typical failure (from trace review) \\
+\midrule
+Entity creation &
+Make one new record from details given in the request (send an email, book a flight, open an account, write a document) &
+Wrong field values; on $\tau^2$ the wrong product or a skipped eligibility check; on TheAgentCompany an incomplete document \\
+
+Single-target retrieval and action &
+Find the one record the request points to, then change it (delete, update, return, move) &
+Wrong record or argument (an ID sent as a name), or stops before the last step; on $\tau^2$ in Bangla often triggered by the simulated customer \\
+
+Multi-target and batch operations &
+Select every record that matches conditions, or make several changes in one request &
+Does part of the job, misses a matching item, or ends the conversation early \\
+
+Temporal reasoning &
+Work out free slots, relative dates or time shifts &
+Wrong slot, ``due today'' counted as overdue, or a Bangla date phrase misread \\
+
+Data analysis and QA &
+Compute numbers from data, chart them, or look something up and answer &
+Wrong metric or number, file not reachable (TheAgentCompany), result not checked \\
+
+Conditional decision-making &
+Check a condition or policy first; act only if it holds, otherwise refuse, do nothing or escalate &
+Acts before checking, gives in to a pushy customer, or does not escalate \\
+
+Cross-tool composition &
+Take a value from one tool and use it as input to another &
+Passes the wrong value from the first tool to the second \\
+
+Interpersonal coordination &
+Talk to coworkers in chat to obtain information or agreement &
+Stops after the first reply and never follows up with a coworker who did not answer \\
+
+System setup and troubleshooting &
+Install software, or walk a user through fixing a device &
+Skips the final check, uses the wrong tool, or gives up when several faults are present \\
+\bottomrule
+\end{tabular}
+\caption{The nine task types.}
+\label{tab:task-types}
+\end{table*}
+
+
+
+To significantly find out which kinds of work Bangla makes harder and which it leaves unaffected, we assign every task to one of nine types (Table 5; task counts in Table 6; examples in Appendix C). We part three patterns that hold for types with at least ten tasks.
+
+1. Failure rates differ more between types than between languages:
+On $\tau^2$-bench, multi-target operations fail 73--93\% of the time in every cell, on 44 and 27 tasks.
+
+2. The largest increases are on $\tau^2$-bench, where the simulated customer speaks Bangla. gemma4-31b's failures rise from 35\% to 62\% on 34 single-target tasks and from 27\% to 43\% on 37 conditional-decision tasks, and gpt-oss-20b's from 55\% to 82\% on 11 entity-creation tasks. On WorkBench, gemma4-31b's failure count differs by at most two tasks per type.
+
+3. The two models can move in opposite directions within a type: conditional
+decisions on $\tau^2$-bench change by $+16$ points for gemma4-31b and $-10$ for
+gpt-oss-20b, on 37 and 30 tasks, and system setup and troubleshooting by $+6$ and $-11$,
+on 87 and 46 tasks. The opposite movement of the two models in Section~4.1 therefore
+persists inside task types and is not only a product of task mix.
+
+%\textbf{Task Difficulty Outweighs Language Effects:} The task types that are hard in English remain the hard ones in Bangla. Within every model–benchmark pair, failure rates differ far more between task types than between languages. On WORKBENCH, gemma4:31b doesnot fail on entity-creation or single-target tasks in either language but fail 42\% of conditional tasks in both language. On -bench, multi-target operations fail 73–93\% of the time in every cell.
+
+%\textbf{Bangla-Induced Failures from Environment and Evaluation Constraints:}
+%On -bench,  35 of the 66 tasks that pass only in English failed for the Bangla-speaking simulated customers because they ended the conversation before the agent finished. Gemma 4 31B’s failure rate rises from 35\% in English to 62\% in Bangla. Even if the agent understands what to do, the tasks fail. In contrast, WorkBench shows minimal language-related differences, partly because English-only evaluators may incorrectly reject valid Bangla responses.
+
+%\textbf{Task-Type Effects Remain Model-Specific:} Conditional decisions on -bench fail more often in Bangla for gemma4:31b (+16) but less often for gpt-oss:20b (−10), and the same holds for system setup and troubleshooting (+6 versus −11). The opposite movement of the two models in Section 4.1 therefore persists inside task types and is not an artifact of task mix.
+
+%On WORKBENCH, gpt-oss:20b’s increases (single-target +13, data analysis +43) come from a model for which about half of all failures, in both languages, are wrong tool arguments.
+
+
+\section{Discussion}
+\textbf{Interpreting multilingual agent gaps.} A reported multilingual gap should not be read as a property of the agent by default. Almost half of the Bangla-only failures came from the checker, simulated user, translation or environment, and the dominant artifact followed the benchmark design. Any multilingual benchmark that grades with exact string matches or LLM-simulated users may be exposed to the same artifacts.
+
+
+ \textbf{Making benchmarks more reliable:} Our results suggest five practices. (1) Separate checks of artefact state from checks of answer text, and accept the task language or normalise numerals in answer checks; otherwise correct Bangla answers fail. (2) Constrain simulated users: forbid confirming and ending a dialogue in the same turn, and require device actions to be tool calls. (3) Protect names, literals and identifiers in translation, and audit the result automatically. (4) Report discordant counts, corrected-grading gaps and per-case attribution alongside raw scores. (5) Report results by benchmark and model; a pooled “Bangla penalty” hides opposite effects.
+
+Implications for agent builders. Untested scaffold changes follow from the same failures: map common tool aliases, re-prompt after a rejected action, allow bulk spreadsheet edits, require a read-back before finishing, keep a checklist of sub-goals, and copy literals verbatim.
+
+Hypotheses for future work. Seven explanations fit our data but are not demonstrated by it; each names the experiment that would test it. (H1) Missing verification causes failures: require a read-back before finishing. (H2) Long tasks fail by error accumulation: vary the step budget on three-app tasks. (H3) Scores measure model–scaffold compatibility, and interface reliability rather than reasoning limits gpt-oss-20b: rerun it with native function calling in both languages. (H4) Script and tool-format errors share one cause, a correct intent in a rejected form: use a probe set with protected names and literals. (H5) Early errors are rarely recovered: prompt a retry after an empty result and measure recovery. (H6) Control can fail when the plan is right (querying after a usable answer, retrying instead of switching): label whether the reasoning at the decisive step names the correct action. (H7) The scaffold forces plan reconstruction, since the OfficeBench harness passes earlier actions but not earlier reasoning: carry the reasoning forward and measure repeated actions and missed constraints.
+
+\section{Conclusion}
+We evaluate LLM agents in English and Bangla across four benchmarks and attribute each failure to a component of the evaluation pipeline. The English--Bangla gap depends on the model and the benchmark (RQ1). Bangla-only failures begin at a different step in each benchmark, from the final answer on OfficeBench to tool arguments on WorkBench (RQ2). The largest group of the 163 Bangla-only failures, 74 cases, comes from the
+evaluation pipeline, and no significant gap remains once these artifacts are removed from
+both languages (RQ3). The genuine Bangla failures are few and occur at the boundary between a Bangla instruction and an English interface, where the agent keeps the meaning but produces the wrong form. Multilingual agent evaluation should therefore validate the evaluation pipeline in the target language before attributing a gap to the agent. Extending this protocol to more languages, larger models and repeated runs is a natural next step.
+
+
+\section*{Limitations}
+
+Case-level attribution. We attribute cases, not gaps. On OfficeBench and $\tau^2$-bench, EN-fail/BN-pass cases were screened with rule-based checks rather than the full codebook (WorkBench is the exception), so English-side artifacts may be undercounted and the corrected gaps there are approximate.
+
+Single runs. Each task ran once per language at temperature 0. Served inference is not bit-deterministic: rerunning 13 Bangla TheAgentCompany tasks changed full completion for one and the checkpoint score for three. The general-weakness label assumes that one English analogue reflects a stable weakness.
+
+Trajectory measures. Step-level measures (rejected actions, repetition, read-back, use of the step budget) come from OfficeBench only. The other benchmarks are described by run-level signals, so the two kinds of evidence are not directly comparable, and our step-level findings may not generalize to dialogue or function-calling harnesses.
+
+Annotation. Causes were assigned by one annotator per benchmark, with second review on WorkBench (all cases), τ2-bench (46 of 66) and a 16-case check on OfficeBench. Agreement on the fine cause is fair to substantial. Some annotators were LLMs, which may share biases with the evaluated agents.
+
+Translation. Bangla tasks were machine-translated with LLM assistance. On OfficeBench, the translation rules were applied unevenly (§3.2), so some failures we attribute to the agent may partly reflect translation. Native-speaker review of the translations is incomplete.
+
+Scope. We study one language, two models and pilot-sized samples of WorkBench (90 tasks) and TheAgentCompany (23 task pairs). On τ2-bench the two models have different task sets after infrastructure exclusions, and the simulated user is played by the same model as the agent.
+
+\section{Ethical Considerations}
+
+We evaluate public open-weight models on public benchmarks in sandboxed environments; no human subjects or private data are involved. English-only graders can penalise an agent for answering in the user’s language, which understates agent quality for non-English users. We release task IDs, trajectories, attribution labels and analysis scripts so that this bias can be measured. The Bangla tasks were machine-translated and are not a curated Bangla language resource.
+.
+
+
+
+\section{References}
+
+\nocite{Ando2005,andrew2007scalable,rasooli-tetrault-2015}
+
+The \LaTeX{} and Bib\TeX{} style files provided roughly follow the American Psychological Association format.
+If your own bib file is named \texttt{custom.bib}, then placing the following before any appendices in your \LaTeX{} file will generate the references section for you:
+\begin{quote}
+\begin{verbatim}
+\bibliography{custom}
+\end{verbatim}
+\end{quote}
+
+You can obtain the complete ACL Anthology as a Bib\TeX{} file from \url{https://aclweb.org/anthology/anthology.bib.gz}.
+To include both the Anthology and your own .bib file, use the following instead of the above.
+\begin{quote}
+\begin{verbatim}
+\bibliography{anthology,custom}
+\end{verbatim}
+\end{quote}
+
+Please see Section~\ref{sec:bibtex} for information on preparing Bib\TeX{} files.
+
+\subsection{Equations}
+
+An example equation is shown below:
+\begin{equation}
+  \label{eq:example}
+  A = \pi r^2
+\end{equation}
+
+Labels for equation numbers, sections, subsections, figures and tables
+are all defined with the \verb|\label{label}| command and cross references
+to them are made with the \verb|\ref{label}| command.
+
+This an example cross-reference to Equation~\ref{eq:example}.
+
+\subsection{Appendices}
+
+1. Agent failure is dominated by interface reliability, not just reasoning accuracy.
+
+2. Different models fail at different layers of the same agent pipeline.
+3. Benchmark score conflates model capability with scaffold compatibility.
+4. Long-horizon difficulty is largely an error-accumulation problem.
+As tasks require more apps, performance collapses. GPT-OSS drops to only 6/112 three-app tasks, while Gemma also degrades heavily on three-app workflows. gpt-oss-20b-OfficeBench-Failure… The deeper issue is not merely that each individual step is harder; there are simply more opportunities for tool mismatch, state loss, malformed actions, or missed requirements.So task difficulty behaves more like:many small failure probabilities multiplied togetherrather than one hard reasoning problem.5. “Running out of steps” hides two very different failure modes.
+For Gemma, the step limit is often a true efficiency problem: one-cell-at-a-time spreadsheet writing or long multi-app workflows genuinely consume the budget. For GPT-OSS, many 20-step failures are actually wasted-budget failures, where invalid actions and retries consume the interaction limit. The GPT-OSS report identifies only 6 pure budget failures where valid progress itself was too slow. gpt-oss-20b-OfficeBench-Failure…That distinction should matter in any failure taxonomy.6. The most important agent weakness may be poor termination control.
+
+Many failures would be caught by one final check: confirm the file exists, read back the written cells, re-open the document, or inspect the calendar. Yet Gemma almost never verifies its writes, while GPT-OSS does so somewhat more often but still inconsistently. The cross-run report found GPT-OSS reading back 17/103 writing runs versus only about 2\% for Gemma. gemma4-31b-OfficeBench-English-…A simple verifier could therefore improve performance without changing core reasoning.8. Multilingual degradation is often a representation problem rather than a reasoning problem.
+The Bangla run loses tasks because correct concepts are written in Bangla script, exact English keywords change under translation, or identifiers lose case information. The English–Bangla report identifies 44 language-induced failures, dominated by encoding/output issues rather than major reasoning collapse. gemma4-31b-OfficeBench-English-…So the stronger finding is:Meaning is often preserved across languages better than benchmark-compatible representation.9. GPT-OSS and Bangla Gemma expose the same deeper phenomenon at different boundaries.
+For Bangla Gemma:correct meaning → wrong linguistic representationFor GPT-OSS:correct intention → wrong action representationExample:Bangla: yogurt →  {\banglafont  {\banglafont দই} }  → curdGPT-OSS: run shell command → container.execIn both cases, semantic intent survives, but the external form required by the environment is wrong.That suggests a general class of failure:representation-boundary failureThis could unify multilingual and tool-use errors in one framework.10. Repetition is not recovery.
+Both models often detect failure but do not adapt properly. GPT-OSS may repeatedly call the same invalid tool; Gemma may repeatedly retry long malformed actions. This shows a gap between:error detection and error recovery.A strong agent should not merely retry; it should infer why the previous attempt failed and change strategy.11. Models compress tasks too aggressively and lose secondary constraints.
+Across the analyses, agents often preserve the “main idea” while dropping exact requirements: correct value but missing label, correct artifact but wrong filename, correct computation but not written to the required file. This suggests a recurring goal-compression problem:the model preserves the salient objective but loses peripheral constraints.This is why global checklists may be more valuable than simply longer reasoning.12. Tool knowledge can create negative transfer.
+GPT-OSS repeatedly falls back to tool APIs it appears to know from elsewhere. Prior tool knowledge is therefore not always beneficial. In a new environment, strong learned habits can interfere with local instructions. The report’s repeated container.exec and repo_browser.print_tree failures support this directly. gpt-oss-20b-OfficeBench-Failure…That leads to a striking systems claim:More agentic pretraining can hurt when the deployment tool grammar changes.13. Some of the hardest failures are not reasoning failures at all, but state-transition failures.
+A useful abstraction is:instruction → interpretation → plan → action → tool result → updated state → artifact → evaluatorCorrectness can be lost at every transition. The models often succeed locally but fail to preserve correctness end-to-end.So the deepest overarching finding is:Long-horizon agent reliability is fundamentally about preserving correctness across state transitions, not merely producing correct reasoning at individual steps.14. Benchmark bugs can both depress scores and hide real model weaknesses.
+Some OfficeBench tasks cannot pass because of broken checks, wrong paths, PDF naming, or evaluator issues. But within those same impossible tasks, the models often make independent errors too. GPT-OSS, for example, still shows malformed actions, loops, and missing outputs inside tasks already broken by the benchmark. gpt-oss-20b-OfficeBench-Failure…So simply removing “benchmark-broken” tasks may also hide useful model-failure evidence.15. The best improvement may come from the scaffold, not the model.
+The analyses repeatedly point to relatively simple interventions:map common native tool aliases,enforce valid action grammar,re-prompt after repeated rejection,add bulk spreadsheet actions,require a final verification step,maintain a compact task checklist/state,preserve exact literals and identifiers across languages.These could recover substantial performance without changing the underlying LLM. The GPT-OSS report itself recommends tool-name mapping, re-prompting after repeated rejected actions, and mandatory output existence checks before finishing. gpt-oss-20b-OfficeBench-Failure…The strongest overall thesis I would build from all of this is:OfficeBench performance is shaped less by isolated reasoning ability than by how reliably a model converts intent into valid actions, preserves state across long workflows, adapts after failures, and satisfies exact external constraints. Different models fail at different interfaces, so aggregate accuracy alone hides the real bottlenecks.That is probably the boldest and most defensible story across all of your analyses.
+\section{Bib\TeX{} Files}
+\label{sec:bibtex}
+
+Unicode cannot be used in Bib\TeX{} entries, and some ways of typing special characters can disrupt Bib\TeX's alphabetization. The recommended way of typing special characters is shown in Table~\ref{tab:accents}.
+
+Please ensure that Bib\TeX{} records contain DOIs or URLs when possible, and for all the ACL materials that you reference.
+Use the \verb|doi| field for DOIs and the \verb|url| field for URLs.
+If a Bib\TeX{} entry has a URL or DOI field, the paper title in the references section will appear as a hyperlink to the paper, using the hyperref \LaTeX{} package.
+
+\section*{Limitations}
+
+This document does not cover the content requirements for ACL or any
+other specific venue.  Check the author instructions for
+information on
+maximum page lengths, the required ``Limitations'' section,
+and so on.
+
+\section*{Acknowledgments}
+
+This document has been adapted
+by Steven Bethard, Ryan Cotterell and Rui Yan
+from the instructions for earlier ACL and NAACL proceedings, including those for
+ACL 2019 by Douwe Kiela and Ivan Vuli\'{c},
+NAACL 2019 by Stephanie Lukin and Alla Roskovskaya,
+ACL 2018 by Shay Cohen, Kevin Gimpel, and Wei Lu,
+NAACL 2018 by Margaret Mitchell and Stephanie Lukin,
+Bib\TeX{} suggestions for (NA)ACL 2017/2018 from Jason Eisner,
+ACL 2017 by Dan Gildea and Min-Yen Kan,
+NAACL 2017 by Margaret Mitchell,
+ACL 2012 by Maggie Li and Michael White,
+ACL 2010 by Jing-Shin Chang and Philipp Koehn,
+ACL 2008 by Johanna D. Moore, Simone Teufel, James Allan, and Sadaoki Furui,
+ACL 2005 by Hwee Tou Ng and Kemal Oflazer,
+ACL 2002 by Eugene Charniak and Dekang Lin,
+and earlier ACL and EACL formats written by several people, including
+John Chen, Henry S. Thompson and Donald Walker.
+Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
+
+% Custom bibliography entries only
+\bibliography{custom}
+
+\appendix
+
+\section{Example Appendix}
+\label{sec:appendix}
+
+This is an appendix.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{assets/fig_attribution.pdf}
+  \caption{Causes of EN-pass/BN-fail cases by benchmark and model. The dominant cause changes with the benchmark's evaluation design.}
+  \label{fig:attribution}
+\end{figure}
+
+\end{document}

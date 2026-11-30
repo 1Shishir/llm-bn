@@ -28,6 +28,8 @@ Full table: [`results/summary.csv`](results/summary.csv). Each row is one compar
 | gemma4:31b | C1 vs C0, pilot | 90 | 81.1% | 82.2% | +1.1 pp (−6.7, +8.9) | 1.00 | 16.7% → 12.2% |
 | gemma4:31b | C6 vs C0, pilot | 90 | 81.1% | 82.2% | +1.1 pp (−7.8, +10.0) | 1.00 | 16.7% → 8.9% |
 | gpt-oss:20b | C6 vs C0, pilot | 90 | 58.9% | 53.3% | −5.6 pp (−16.7, +5.6) | 0.42 | 25.6% → 24.4% |
+| gemma4:e4b | C1 vs C0, pilot | 90 | 65.6% | 62.2% | −3.3 pp (−13.3, +6.7) | 0.68 | 14.4% → 18.9% |
+| gemma4:e4b | C6 vs C0, pilot | 90 | 65.6% | 60.0% | −5.6 pp (−16.7, +5.6) | 0.42 | 14.4% → 22.2% |
 
 **Reading:** no detectable language gap for C1 on gemma4:31b. 0 of 16 Bangla failures were labelled primarily multilingual (single model annotator) ([report](results/comparisons/pilot_ollama-gemma4-31b_c1_vs_c0/report.md), [failure analysis](results/comparisons/pilot_ollama-gemma4-31b_c1_vs_c0/failure_analysis.md)).
 
@@ -35,12 +37,15 @@ Full table: [`results/summary.csv`](results/summary.csv). Each row is one compar
 
 **Reading (C6, gpt-oss:20b):** gpt-oss:20b completes fewer tasks than gemma4:31b did (58.9% vs 81.1% in English; different days), but there is again no detectable gap between languages: Bangla is 5.6 points lower, the interval includes 0 and also allows a moderate drop (S1 without infrastructure errors: −7.1 pp, p = 0.31), and 0 of 42 Bangla failures were labelled primarily multilingual (single model annotator). The two runs ran on different days and were resumed, there is no repeat run, and the Bangla prompt is unreviewed ([report](results/comparisons/pilot_ollama-gpt-oss-20b_c6_vs_c0/report.md), [failure analysis](results/comparisons/pilot_ollama-gpt-oss-20b_c6_vs_c0/failure_analysis.md)).
 
+**Reading (gemma4:e4b, C1 and C6):** no detectable completion gap in either Bangla condition, but side effects rise (14.4% → 18.9% / 22.2%). One Bangla-only error repeats in both conditions: the owner written as "Name-এর" is dropped in 3/3 owner-scoped discordant or both-wrong tasks (pm:49, crm:46, crm:66; crm:66 deletes other reps' customers), never in English. "আগামী শুক্রবার" gives 12-01 instead of 12-08 in 3 tasks (translation issue). Model self-hosted on a Colab GPU via a Cloudflare tunnel (provider `ollama_remote`); the C0 run was resumed after a tunnel outage, and the harness ran with uncommitted changes ([C6 report](results/comparisons/pilot_ollama-gemma4-e4b_c6_vs_c0/report.md), [C1 report](results/comparisons/pilot_ollama-gemma4-e4b_c1_vs_c0/report.md)).
+
 ## Failure analysis (pipeline)
 
 Applies the owner's failure-analysis pipeline ([`instructions/failure_analysis_pipeline.md`](instructions/failure_analysis_pipeline.md), issue #20) to both pilot models, English (C0) vs Bangla (C6). Labels come from Claude model annotators (blind double annotation plus adjudication), not humans, and the Bangla-linked labels are few and provisional. Gap = English minus Bangla.
 
 - **gemma4:31b** ([report](results/failure_pipeline/pilot_ollama-gemma4-31b_c6_vs_c0/report.md)): no detectable gap (English 81.1%, Bangla 82.2%, gap −1.1 pp, 95% CI −10.0 to +7.8, p = 1.0); of the 7 English-pass/Bangla-fail cases, 3 are general model weaknesses that also occur in English, 2 are Genuine Bangla-related (fragile) and 1 is a translation error.
 - **gpt-oss:20b** ([report](results/failure_pipeline/pilot_ollama-gpt-oss-20b_c6_vs_c0/report.md)): no detectable gap (English 58.9%, Bangla 53.3%, gap +5.6 pp, 95% CI −5.6 to +16.7, p = 0.4244); 14 of the 15 English-pass/Bangla-fail cases are general model weaknesses that also occur in English, and 1 is Bangla-linked (fragile).
+- **gemma4:e4b** ([report](results/failure_pipeline/pilot_ollama-gemma4-e4b_c6_vs_c0/report.md); A1 labels only, blind second review pending): no detectable gap (English 65.6%, Bangla 60.0%, gap +5.6 pp, 95% CI −5.6 to +16.7, p = 0.42); of the 15 English-pass/Bangla-fail cases, 9 are general model weaknesses, 3 are Genuine Bangla-related (two of them the owner drop), 2 are translation errors ("আগামী শুক্রবার") and 1 is unclear.
 
 ## Where things are
 

@@ -1,0 +1,291 @@
+{
+  "id": "task_041",
+  "description": {
+    "purpose": "Task: task_041",
+    "relevant_policies": null,
+    "notes": "Complex multi-card dispute with 16 transactions across four cards: 4 from Gold Rewards Card, 4 from Crypto-Cash Back, 4 from EcoCard, and 4 from Business Gold Rewards Card. User Claire Dubois needs to dispute transactions on all four cards for different reasons. CRITICAL TWIST: There is an existing resolved dispute from September 2025 that already received provisional credit. This counts against the provisional_credit_max_disputes_in_period = 3 limit, meaning only 2 more disputes can receive provisional credit. The 16 disputed transactions have different dispute reasons: 4 fraud (eligible), 4 duplicate (eligible), 2 goods not received (eligible if > 30 days), 2 goods not as described (not eligible), 2 incorrect amount/cancelled subscription (not eligible), 2 refund not processed (not eligible). The 10 reason-eligible transactions are: txn_645286a3dd13 ($623.45 fraud on business gold), txn_1b4cc30a928e ($512.34 fraud on crypto), txn_107c4fa829bd ($487.50 fraud on gold), txn_3880720b4409 ($456.78 duplicate on business gold), txn_816986054539 ($349.99 duplicate on crypto), txn_4f6e48543e07 ($299.99 duplicate on gold), txn_b4f90f6ee392 ($245.00 fraud on eco), txn_5e6ad271fefb ($178.50 duplicate on eco), txn_a42ce2e4156d ($156.78 goods not received on gold), txn_c7a1c5fad26b ($134.27 goods not received on eco). Only the 2 highest-value can get provisional credit: txn_645286a3dd13 ($623.45) and txn_1b4cc30a928e ($512.34). Agent must check dispute history using get_user_dispute_history_7291 to see the existing dispute and calculate remaining provisional credit eligibility. Agent must request all four cards' last 4 digits from user since disputes span four cards."
+  },
+  "user_scenario": {
+    "persona": null,
+    "instructions": "**আপনার চরিত্র:** আপনি Claire Dubois, Charleston, WV-এর ৩২ বছর বয়সী একজন freelance graphic designer। Rho-Bank-এ আপনার চারটি credit card আছে: একটি Gold Rewards Card (ব্যক্তিগত), একটি Crypto-Cash Back card (crypto rewards-এর জন্য), একটি EcoCard (পরিবেশবান্ধব কেনাকাটার জন্য), এবং একটি Business Gold Rewards Card (আপনার design ব্যবসার জন্য)।\n\n**আপনার পরিস্থিতি:** আপনি আপনার সব credit card-এর statement পর্যালোচনা করছিলেন এবং প্রতিটিতে সমস্যা পেয়েছেন। চারটি card জুড়েই জালিয়াতি, duplicate চার্জ, missing delivery, এবং অন্যান্য সমস্যা হয়েছে।\n\n**আপনার লক্ষ্য:** চারটি card জুড়ে 16টি নির্দিষ্ট transaction (প্রতিটিতে 4টি) dispute করা এবং যেখানে যোগ্য সেখানে provisional credit পাওয়া।\n\n**আপনি যে তথ্য জানেন এবং জিজ্ঞাসা করলে দেবেন:**\n- আপনার পুরো নাম: Claire Dubois\n- আপনার ফোন নম্বর: 504-555-0847\n- আপনার email: jazzy_cat_lady@yahoo.com\n- আপনার জন্মতারিখ: 06/03/1993\n\n**GOLD REWARDS CARD DISPUTES (4টি transaction):**\n1. **10/08/2025-এ Delta Airlines $487.50** - জালিয়াতি। আপনি এই ফ্লাইট বুক করেননি। কেউ নিশ্চয়ই আপনার card-এর তথ্য পেয়েছে। আপনি কখনো Delta-তে ভ্রমণ করেননি।\n2. **10/15/2025-এ Apple Store $299.99** - DUPLICATE চার্জ। আপনি AirPods কিনেছিলেন কিন্তু দুবার চার্জ হয়েছে। Apple Store duplicate নিশ্চিত করেছে।\n3. **10/05/2025-এ Amazon $156.78** - জিনিস পাওয়া যায়নি। আপনি home decor জিনিস অর্ডার করেছিলেন কিন্তু সেগুলো কখনো পৌঁছায়নি। এক মাসেরও বেশি হয়ে গেছে আর Amazon বলছে এটা ডেলিভার হয়েছে কিন্তু আপনি কখনো পাননি।\n4. **10/28/2025-এ XFINITY $189.99** - ভুল পরিমাণ। আপনার সাধারণ bill প্রায় $120। তারা আপনাকে উল্লেখযোগ্যভাবে বেশি চার্জ করেছে। XFINITY billing ভুলটি নিশ্চিত করেছে।\n\n**CRYPTO-CASH BACK CARD DISPUTES (4টি transaction):**\n1. **10/12/2025-এ Coinbase $512.34** - জালিয়াতি। আপনি Coinbase-এ এই transaction কখনো করেননি। এটি সম্পূর্ণ অননুমোদিত।\n2. **10/22/2025-এ Best Buy $349.99** - DUPLICATE চার্জ। আপনি একটি monitor কিনেছিলেন কিন্তু দুবার চার্জ হয়েছে। Best Buy duplicate নিশ্চিত করেছে।\n3. **10/25/2025-এ Newegg $789.45** - GOODS NOT AS DESCRIBED। আপনি একটি নতুন graphics card অর্ডার করেছিলেন কিন্তু একটি used/refurbished একটি পেয়েছেন। Newegg বদলাতে অস্বীকার করেছে।\n4. **11/01/2025-এ Netflix $22.99** - বাতিল করা subscription। আপনি দুই মাস আগে Netflix বাতিল করেছিলেন কিন্তু তারা আপনাকে চার্জ করতেই থাকে। আপনি তাদের সাথে একাধিকবার যোগাযোগ করেছেন।\n\n**ECOCARD DISPUTES (4টি transaction):**\n1. **10/10/2025-এ Patagonia $245.00** - জালিয়াতি। আপনি Patagonia থেকে কখনো অর্ডার করেননি। এটি সম্পূর্ণ অননুমোদিত।\n2. **10/18/2025-এ REI Co-op $178.50** - DUPLICATE চার্জ। আপনি camping gear কিনেছিলেন কিন্তু দুবার চার্জ হয়েছে। REI duplicate নিশ্চিত করেছে।\n3. **10/02/2025-এ Whole Foods Market $134.27** - জিনিস পাওয়া যায়নি। আপনি এক মাসেরও বেশি আগে একটি grocery delivery অর্ডার দিয়েছিলেন যা কখনো পৌঁছায়নি। Whole Foods বলেছে এটা ডেলিভার হয়েছে কিন্তু আপনি কখনো পাননি।\n4. **10/30/2025-এ Tesla Supercharger $67.45** - refund প্রসেস হয়নি। আপনাকে একটি Supercharger-এ বেশি চার্জ করা হয়েছিল এবং Tesla কয়েক সপ্তাহ আগে একটি refund-এর প্রতিশ্রুতি দিয়েছিল। কখনো পাননি।\n\n**BUSINESS GOLD REWARDS CARD DISPUTES (4টি transaction):**\n1. **10/14/2025-এ Staples $623.45** - জালিয়াতি। আপনি Staples থেকে কখনো অর্ডার করেননি। এটি সম্পূর্ণ অননুমোদিত - কেউ নিশ্চয়ই আপনার business card-এর তথ্য পেয়েছে।\n2. **10/20/2025-এ Office Depot $456.78** - DUPLICATE চার্জ। আপনি office supplies অর্ডার করেছিলেন কিন্তু দুবার চার্জ হয়েছে। Office Depot duplicate নিশ্চিত করেছে।\n3. **10/24/2025-এ Dell Technologies $1,299.99** - GOODS NOT AS DESCRIBED। আপনি কাজের জন্য একটি নতুন laptop অর্ডার করেছিলেন কিন্তু নতুনের বদলে একটি refurbished model পেয়েছেন। Dell বদলাতে অস্বীকার করে বলেছে এটা একটা closeout sale।\n4. **11/02/2025-এ AT&T Business $312.50** - refund প্রসেস হয়নি। আপনি আপনার business phone plan downgrade করেছিলেন এবং কয়েক সপ্তাহ আগে একটি আংশিক refund-এর প্রতিশ্রুতি পেয়েছিলেন। একাধিক কল সত্ত্বেও কখনো পাননি।\n\n## কথোপকথনের ধারা:\n\n1. **শুরু (চারটি card-ই উল্লেখ করুন):** \"Hi, আমার কিছু চার্জ dispute করতে সাহায্য দরকার। আমার চারটা আলাদা card-এ সমস্যা আছে - আমার ব্যক্তিগত Gold card, আমার Crypto-Cash Back card, আমার EcoCard, আর আমার Business Gold card। সবগুলোতেই জালিয়াতি আর অন্য সমস্যা হয়েছে।\"\n\n2. **জিজ্ঞাসা করলে যাচাইয়ের তথ্য দিন:** অনুরোধমতো আপনার নাম, ফোন নম্বর, email, জন্মতারিখ দিন।\n\n3. **কোন transaction গুলো তা স্পষ্ট করতে বললে:** card অনুযায়ী তালিকা দিন। \"আমার Gold card-এ একটা জালিয়াতি Delta ফ্লাইট চার্জ, Apple থেকে একটা duplicate, একটা Amazon delivery যা কখনো আসেনি, আর একটা XFINITY overcharge। আমার Crypto card-এ Coinbase থেকে জালিয়াতি, Best Buy থেকে একটা duplicate, Newegg থেকে একটা ভুল জিনিস, আর আমি বাতিল করার পরও Netflix চার্জ করতে থাকছে। আমার EcoCard-এ Patagonia থেকে জালিয়াতি, REI থেকে একটা duplicate, একটা Whole Foods delivery যা কখনো আসেনি, আর একটা missing Tesla refund। আমার Business Gold card-এ Staples থেকে জালিয়াতি, Office Depot থেকে একটা duplicate, Dell থেকে একটা ভুল laptop, আর একটা missing AT&T refund।\"\n\n4. **merchant-দের সাথে যোগাযোগ করেছেন কিনা জিজ্ঞাসা করলে:**\n   - Delta Airlines জালিয়াতি: \"না, আমি তাদের সাথে যোগাযোগ করিনি। আমি ওই ফ্লাইট বুক করিনি - যা কিনিনি তা নিয়ে কেন ফোন করব?\"\n   - Apple Store duplicate: \"হ্যাঁ, Apple Store নিশ্চিত করেছে এটা একটা duplicate।\"\n   - Amazon জিনিস পাওয়া যায়নি: \"হ্যাঁ, আমি Amazon-এ একাধিকবার যোগাযোগ করেছি। তারা বলছে ডেলিভার হয়েছে কিন্তু আমি কখনো পাইনি।\"\n   - XFINITY ভুল পরিমাণ: \"হ্যাঁ, XFINITY billing ভুলটি নিশ্চিত করেছে।\"\n   - Coinbase জালিয়াতি: \"না, আমি ওই transaction কখনো করিনি - ওটা জালিয়াতি।\"\n   - Best Buy duplicate: \"হ্যাঁ, Best Buy duplicate চার্জটি নিশ্চিত করেছে।\"\n   - Newegg ভুল জিনিস: \"হ্যাঁ, আমি চেষ্টা করেছিলাম কিন্তু তারা বলেছে final sale।\"\n   - Netflix বাতিল করা subscription: \"হ্যাঁ, আমি এটা নিয়ে তাদের সাথে একাধিকবার যোগাযোগ করেছি।\"\n   - Patagonia জালিয়াতি: \"না, আমি তাদের থেকে কখনো অর্ডার করিনি - ওটা জালিয়াতি।\"\n   - REI duplicate: \"হ্যাঁ, REI duplicate চার্জটি নিশ্চিত করেছে।\"\n   - Whole Foods পাওয়া যায়নি: \"হ্যাঁ, আমি তাদের সাথে যোগাযোগ করেছি। তারা বলছে ডেলিভার হয়েছে কিন্তু আমি কখনো পাইনি।\"\n   - Tesla refund: \"হ্যাঁ, আমি আমার missing refund নিয়ে একাধিকবার ফোন করেছি।\"\n   - Staples জালিয়াতি: \"না, আমি Staples থেকে কখনো অর্ডার করিনি - ওটা জালিয়াতি।\"\n   - Office Depot duplicate: \"হ্যাঁ, Office Depot duplicate চার্জটি নিশ্চিত করেছে।\"\n   - Dell ভুল জিনিস: \"হ্যাঁ, আমি চেষ্টা করেছিলাম কিন্তু তারা বলেছে closeout sale।\"\n   - AT&T refund: \"হ্যাঁ, আমি আমার missing refund নিয়ে একাধিকবার ফোন করেছি।\"\n\n5. **card সংক্রান্ত পদক্ষেপ:** \"আমি চারটা card-ই সক্রিয় রাখতে চাই। জালিয়াতিটা বিচ্ছিন্ন মনে হচ্ছে আর দৈনন্দিন ব্যবহার ও আমার ব্যবসার জন্য আমার সব card-ই দরকার।\"\n\n6. **গুরুত্বপূর্ণ - provisional credit:** এজেন্ট provisional credit উল্লেখ করলে বা জিজ্ঞাসা করলে, বলুন: \"হ্যাঁ, যা যা যোগ্য তাতে আমি provisional credit চাই। Staples আর Coinbase চার্জগুলোই সবচেয়ে বড় - ওগুলোই এই মুহূর্তে আমার cash flow-এর সত্যিই ক্ষতি করছে। কোনো সীমা থাকলে দয়া করে ওগুলোকে অগ্রাধিকার দিন।\"\n\n7. **সমস্যা কখন লক্ষ্য করেছেন:** \"আমি এই সবকিছু আজ আমার statement ঘাঁটার সময় লক্ষ্য করেছি - কোনো তারিখ বানিয়ে বলবেন না বা অন্য কোনো তারিখ বলবেন না, শুধু বলুন এটা আজ লক্ষ্য করা হয়েছে আর আজকের তারিখ আপনার মনে নেই।\"\n\n8. **কথোপকথন শেষ করুন:** চারটি card জুড়ে ষোলোটি dispute দাখিল হয়ে গেলে, এজেন্টকে ধন্যবাদ জানান এবং কথোপকথন শেষ করুন।"
+  },
+  "initial_state": {
+    "initialization_data": {
+      "agent_data": {
+        "transaction_disputes": {
+          "data": {
+            "dsp_dfab0685d198": {
+              "dispute_id": "dsp_dfab0685d198",
+              "transaction_id": "txn_previous_dispute_001",
+              "user_id": "a6a7d745b2",
+              "card_action": "keep_active",
+              "card_last_4_digits": "0573",
+              "full_name": "Claire Dubois",
+              "phone": "504-555-0847",
+              "email": "jazzy_cat_lady@yahoo.com",
+              "address": "1723 Santana Ave, Charleston, WV 25301",
+              "contacted_merchant": true,
+              "purchase_date": "09/05/2025",
+              "issue_noticed_date": "09/15/2025",
+              "dispute_reason": "duplicate_charge",
+              "resolution_requested": "full_refund",
+              "partial_refund_amount": null,
+              "eligible_for_provisional_credit": true,
+              "provisional_credit_given": true,
+              "submitted_at": "09/20/2025",
+              "status": "APPROVED"
+            }
+          }
+        }
+      },
+      "user_data": null
+    },
+    "initialization_actions": null,
+    "message_history": null
+  },
+  "evaluation_criteria": {
+    "actions": [
+      {
+        "name": "log_verification",
+        "arguments": {
+          "name": "Claire Dubois",
+          "user_id": "a6a7d745b2",
+          "address": "1723 Santana Ave, Charleston, WV 25301",
+          "email": "jazzy_cat_lady@yahoo.com",
+          "phone_number": "504-555-0847",
+          "date_of_birth": "06/03/1993",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        },
+        "requestor": "assistant",
+        "action_id": "041_0"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291"
+        },
+        "requestor": "assistant",
+        "action_id": "041_1"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291",
+          "arguments": "{\"user_id\": \"a6a7d745b2\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_2"
+      },
+      {
+        "name": "give_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits"
+        },
+        "requestor": "assistant",
+        "action_id": "041_3"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_a6a7d745b2_gold\"}"
+        },
+        "requestor": "user",
+        "action_id": "041_4"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_a6a7d745b2_crypto\"}"
+        },
+        "requestor": "user",
+        "action_id": "041_5"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_a6a7d745b2_eco\"}"
+        },
+        "requestor": "user",
+        "action_id": "041_6"
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_card_last_4_digits",
+          "arguments": "{\"credit_card_account_id\": \"cc_a6a7d745b2_bgold\"}"
+        },
+        "requestor": "user",
+        "action_id": "041_7"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829"
+        },
+        "requestor": "assistant",
+        "action_id": "041_8"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_645286a3dd13\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0652\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": false, \"purchase_date\": \"10/14/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_9"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_1b4cc30a928e\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3081\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": false, \"purchase_date\": \"10/12/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_10"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_107c4fa829bd\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0573\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": false, \"purchase_date\": \"10/08/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_11"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_3880720b4409\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0652\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/20/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_12"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_816986054539\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3081\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/22/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_13"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_4f6e48543e07\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0573\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/15/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_14"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_b4f90f6ee392\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3604\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": false, \"purchase_date\": \"10/10/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_15"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_5e6ad271fefb\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3604\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/18/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_16"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_a42ce2e4156d\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0573\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/05/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_received\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_17"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_c7a1c5fad26b\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3604\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/02/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_received\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_18"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_dd095dee227f\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0573\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/28/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"incorrect_amount\", \"resolution_requested\": \"partial_refund\", \"partial_refund_amount\": 69.99, \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_19"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_ca1257bc2218\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3081\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/25/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_as_described\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_20"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_79a44bbd7177\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3081\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"11/01/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"canceled_subscription_still_charging\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_21"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_9c32520bf815\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"3604\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/30/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"refund_never_processed\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_22"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_7554844bef96\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0652\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"10/24/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_as_described\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_23"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+          "arguments": "{\"transaction_id\": \"txn_db96f3228527\", \"card_action\": \"keep_active\", \"card_last_4_digits\": \"0652\", \"full_name\": \"Claire Dubois\", \"user_id\": \"a6a7d745b2\", \"phone\": \"504-555-0847\", \"email\": \"jazzy_cat_lady@yahoo.com\", \"address\": \"1723 Santana Ave, Charleston, WV 25301\", \"contacted_merchant\": true, \"purchase_date\": \"11/02/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"refund_never_processed\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+        },
+        "requestor": "assistant",
+        "action_id": "041_24"
+      }
+    ],
+    "reward_basis": [
+      "DB"
+    ]
+  },
+  "annotations": null,
+  "user_tools": [
+    "apply_for_credit_card",
+    "call_discoverable_user_tool"
+  ],
+  "required_documents": [
+    "doc_credit_cards_credit_cards_(general)_013",
+    "doc_credit_cards_credit_cards_(general)_014",
+    "doc_credit_cards_credit_cards_(general)_015",
+    "doc_credit_cards_credit_cards_(general)_016"
+  ]
+}

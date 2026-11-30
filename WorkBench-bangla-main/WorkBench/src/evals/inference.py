@@ -359,7 +359,7 @@ def generate_results(
         json.dumps({t.name: t.description for t in per_task_tools[0]}, ensure_ascii=False, sort_keys=True).encode()
     ).hexdigest()
 
-    domain = tasks_path.split("/")[-1].split(".")[0].replace("_tasks_and_outcomes", "")
+    domain = tasks_path.replace("\\", "/").split("/")[-1].split(".")[0].replace("_tasks_and_outcomes", "")
     if cond is None:
         save_dir = os.path.join("data", "results", domain)
     else:

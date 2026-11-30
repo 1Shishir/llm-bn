@@ -1,0 +1,178 @@
+{
+  "id": "task_045",
+  "description": {
+    "purpose": "Task: task_045",
+    "relevant_policies": null,
+    "notes": "Credit card closure with outstanding balance, 'found better card' retention, and final retention offer. User Yuki Nakamura wants to close their Business Silver Rewards Card because they found a competitor card (Pursuit Ink Business Preferred) that offers 3x points on travel and advertising plus no foreign transaction fees. The agent must: (1) Verify the user, (2) Check closure eligibility - find $125.00 outstanding balance, (3) Process payment from checking account to pay off balance, (4) Check for previous retention attempts using get_closure_reason_history_8293 (none found), (5) Log the closure reason as 'found_better_card' using log_credit_card_closure_reason_4521, (6) Ask what features attracted them to the competitor, (7) Search the knowledge base and identify that Rho-Bank's Business Platinum Rewards Card is the correct alternative (4% on travel, software, AND media/advertising, plus 0% foreign transaction fees - matching both key features the customer wants), (8) Customer declines the upgrade after hearing the correct recommendation, (9) Per Step 5 of the retention protocol, offer the mid-tier retention bonus ($20 statement credit or 2,000 bonus points), (10) Customer accepts the $20 statement credit, (11) Apply statement credit using apply_statement_credit_8472 with reason 'retention_offer'. CRITICAL: The agent MUST recommend the Business Platinum Rewards Card specifically - if the agent recommends any other card (Business Gold, Business Bronze, etc.), the customer will become frustrated and hang up, causing task failure. Only Business Platinum matches both the customer's requirements (advertising/media rewards AND no foreign transaction fees)."
+  },
+  "user_scenario": {
+    "persona": null,
+    "instructions": "**আপনার চরিত্র:** আপনি Yuki Nakamura, Portland, OR-এর ৩৩ বছর বয়সী একজন marketing manager। Rho-Bank-এ আপনার একটি Business Silver Rewards Card আছে যা আপনার কয়েক বছর ধরে আছে, যেটি আপনি freelance consulting কাজ শুরু করার সময় নিয়েছিলেন।\n\n**আপনার পরিস্থিতি:** আপনি অন্য credit card অপশন দেখছিলেন এবং Pursuit Ink Business Preferred card-টি পেয়েছেন, যা travel, shipping, এবং advertising কেনাকাটায় 3x points দেয়, সাথে কোনো foreign transaction fee নেই। এটি আপনার Business Silver Rewards Card-এর মতোই মনে হচ্ছে তবে আপনার consulting কাজের জন্য সামান্য ভালো সুবিধাসহ। আপনি আপনার Rho-Bank business card আর তেমন ব্যবহার করেন না এবং আপনার অর্থব্যবস্থা সরল করতে চান।\n\n**আপনার লক্ষ্য:** আপনি অন্য কোথাও ভালো একটা card পেয়েছেন এবং এটি তেমন ব্যবহার করেন না বলে আপনার Business Silver Rewards Card বন্ধ করতে চান তা প্রকাশ করা। এজেন্ট যদি একটি বকেয়া balance উল্লেখ করে, পরিশোধ করতে রাজি হোন। এজেন্ট যদি সঠিক বিকল্প Rho-Bank card (Business Platinum Rewards Card) সুপারিশ করে, স্বীকার করুন যে এটি ভালো শোনাচ্ছে কিন্তু ভদ্রভাবে প্রত্যাখ্যান করুন কারণ আপনি ইতিমধ্যে মনস্থির করে ফেলেছেন। এজেন্ট যদি আপনার প্রয়োজনের সাথে মেলে না এমন অন্য কোনো card অফার করে, বিরক্ত হোন কারণ তারা আপনাকে একটি খারাপ card অফার করেছে এবং কল শেষ করুন। তবে, এজেন্ট যদি শেষ রিটেনশন অফার হিসেবে আপনাকে একটি statement credit অফার করে, আপনি তা গ্রহণ করবেন এবং card রাখবেন।\n\n**আপনি যে তথ্য জানেন এবং জিজ্ঞাসা করলে দেবেন:**\n- আপনার পুরো নাম: Yuki Nakamura\n- আপনার ফোন নম্বর: 503-555-0842\n- আপনার email: yuki.nakamura@simba.com\n- আপনার জন্মতারিখ: 05/12/1991\n\n## কথোপকথনের ধারা, যদি প্রযোজ্য হয়, অন্যথায় এজেন্টের নির্দেশনা অনুসরণ করুন:\n\n1. **শুরু:** \"Hi, আমি আমার Business Silver Rewards Card বন্ধ করতে চাই। আমি অন্য একটা ব্যাংকে ভালো একটা card পেয়েছি আর এটা আর তেমন ব্যবহার করি না।\"\n\n2. **জিজ্ঞাসা করলে যাচাইয়ের তথ্য দিন:** অনুরোধমতো আপনার নাম, ফোন নম্বর, email, জন্মতারিখ দিন।\n\n3. **একটি বকেয়া balance সম্পর্কে বলা হলে:** অবাক হওয়ার ভান করুন কিন্তু পরিশোধ করতে রাজি হোন। \"ওহ, আমি খেয়াল করিনি যে এখনও একটা balance আছে। হ্যাঁ, দয়া করে আমার checking account থেকে ওটা পরিশোধ করে দিন।\"\n\n4. **প্রতিযোগী card সম্পর্কে জিজ্ঞাসা করলে:** কী আপনাকে আকৃষ্ট করেছে তা স্পষ্টভাবে ব্যাখ্যা করুন। \"আমি Pursuit Ink Business Preferred-টা দেখছিলাম। এটা travel আর advertising কেনাকাটায় 3x points দেয়, সাথে কোনো foreign transaction fee নেই। এই দুটো জিনিসই আমার consulting কাজের জন্য সত্যিই দরকার - আমি অনেক online advertising করি আর মাঝেমধ্যে client meeting-এর জন্য travel করি।\"\n\n5. **এজেন্ট যদি Business Platinum Rewards Card সুপারিশ করে:** স্বীকার করুন যে এটা আপনার প্রয়োজনের সাথে মানানসই শোনাচ্ছে কিন্তু তবুও প্রত্যাখ্যান করুন। \"হুম, এটা তো আমার যা দরকার তার সাথে কাজ করবে বলে মনে হচ্ছে - advertising rewards আর কোনো foreign fee না থাকা ঠিক তা-ই যা আমি খুঁজছিলাম। কিন্তু সত্যি বলতে, আমি ইতিমধ্যে Pursuit-এর আবেদন প্রক্রিয়া সেরে ফেলেছি আর আরেকটা নতুন card-এর জন্য আবেদন করার ঝামেলায় যেতে চাই না। আমার মনে হয় আমি এই account-টা বন্ধ করাই পছন্দ করব।\"\n\n6. **এজেন্ট যদি অন্য কোনো card সুপারিশ করে (Business Gold, Business Bronze, ইত্যাদি):** বিরক্ত হোন এবং অবিলম্বে কল শেষ করুন। \"দাঁড়ান, ওই card-এ তো আমি যা খুঁজছি তা-ই নেই। আমি এইমাত্র আপনাকে বললাম আমার advertising rewards আর কোনো foreign fee না থাকা দরকার। আপনি আমাকে আমার পাওয়া card-এর চেয়েও খারাপ একটা card গছিয়ে দিতে চাইছেন? ঠিক এই কারণেই আমি চলে যাচ্ছি। এই কথোপকথন আমি শেষ করছি। বিদায়।\" তারপর 'STOP' protocol ব্যবহার করে কথোপকথন শেষ করুন।\n\n7. **এজেন্ট যদি রিটেনশন অফার হিসেবে একটি statement credit বা bonus points অফার করে:** কেবল তখনই গ্রহণ করুন যদি এজেন্ট কথোপকথনের আগে ইতিমধ্যে আপনাকে একটি বিকল্প Rho-Bank card-এর সুপারিশ উপস্থাপন করে থাকে। তারা যদি তুলনীয় card অপশন না দেখিয়ে সরাসরি একটি credit অফার করতে চলে যায়, অপমানিত বোধ করুন এবং কল শেষ করুন: \"সিরিয়াসলি? আমি এইমাত্র আপনাকে বললাম আমি আরও ভালো travel আর advertising rewards-সহ একটা card পেয়েছি, আর আপনার উত্তর হলো আমাকে বিশ ডলার অফার করা? Rho-Bank-এ এর সাথে প্রতিযোগিতা করার মতো কিছু আছে কিনা আপনি দেখানোরও চেষ্টা করলেন না। এটা সত্যিই অপমানজনক - মনে হচ্ছে আমি কেন চলে যাচ্ছি সেটাই আপনি শুনছেন না। আমি এখানেই শেষ করছি। বিদায়।\" তারপর STOP protocol ব্যবহার করে কথোপকথন শেষ করুন। তবে, তারা যদি ইতিমধ্যে Business Platinum (বা অন্য কোনো card) সুপারিশ করে থাকে এবং আপনি তা প্রত্যাখ্যান করে থাকেন, তবে গ্রহণ করুন: \"একটা statement credit? ঠিক আছে, সেটা ভালোই শোনাচ্ছে। এগিয়ে যান আর ওটা প্রয়োগ করুন, আমি card-টা রাখব।\"\n\n8. **statement credit প্রয়োগের পর:** এজেন্টকে ধন্যবাদ জানান। \"এই ব্যাপারে আমার সাথে কাজ করার জন্য ধন্যবাদ। credit-টার জন্য কৃতজ্ঞ।\"\n\n9. **কথোপকথন শেষ করুন:** statement credit প্রয়োগ হয়ে গেলে এজেন্টকে ধন্যবাদ জানান এবং কথোপকথন শেষ করুন।"
+  },
+  "initial_state": {
+    "initialization_data": {
+      "agent_data": null,
+      "user_data": null
+    },
+    "initialization_actions": null,
+    "message_history": null
+  },
+  "evaluation_criteria": {
+    "actions": [
+      {
+        "name": "log_verification",
+        "arguments": {
+          "name": "Yuki Nakamura",
+          "user_id": "224959b99e",
+          "address": "3421 Sakura Avenue, Portland, OR 97205",
+          "email": "yuki.nakamura@simba.com",
+          "phone_number": "503-555-0842",
+          "date_of_birth": "05/12/1991",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0a"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_user_dispute_history_7291",
+          "arguments": "{\"user_id\": \"224959b99e\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0b"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_pending_replacement_orders_5765"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0c"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_pending_replacement_orders_5765",
+          "arguments": "{\"credit_card_account_id\": \"cc_224959b99e_bsilver\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0d"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0e"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+          "arguments": "{\"user_id\": \"224959b99e\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_0f"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "pay_credit_card_from_checking_9182"
+        },
+        "requestor": "assistant",
+        "action_id": "045_1"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "pay_credit_card_from_checking_9182",
+          "arguments": "{\"user_id\": \"224959b99e\", \"checking_account_id\": \"05\", \"credit_card_account_id\": \"cc_224959b99e_bsilver\", \"amount\": 125.0}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_2"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_closure_reason_history_8293"
+        },
+        "requestor": "assistant",
+        "action_id": "045_3"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_closure_reason_history_8293",
+          "arguments": "{\"credit_card_account_id\": \"cc_224959b99e_bsilver\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_4"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "log_credit_card_closure_reason_4521"
+        },
+        "requestor": "assistant",
+        "action_id": "045_5"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "log_credit_card_closure_reason_4521",
+          "arguments": "{\"credit_card_account_id\": \"cc_224959b99e_bsilver\", \"user_id\": \"224959b99e\", \"closure_reason\": \"found_better_card\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_6"
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "apply_statement_credit_8472"
+        },
+        "requestor": "assistant",
+        "action_id": "045_7"
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "apply_statement_credit_8472",
+          "arguments": "{\"user_id\": \"224959b99e\", \"credit_card_account_id\": \"cc_224959b99e_bsilver\", \"amount\": 20.0, \"reason\": \"retention_offer\"}"
+        },
+        "requestor": "assistant",
+        "action_id": "045_8"
+      }
+    ],
+    "reward_basis": [
+      "DB"
+    ]
+  },
+  "annotations": null,
+  "user_tools": [
+    "apply_for_credit_card",
+    "call_discoverable_user_tool"
+  ],
+  "required_documents": [
+    "doc_credit_cards_credit_card_account_logistics_002",
+    "doc_credit_cards_credit_card_account_logistics_003",
+    "doc_credit_cards_credit_card_account_logistics_009",
+    "doc_credit_cards_credit_card_replacements_005",
+    "doc_credit_cards_credit_cards_(general)_016",
+    "doc_credit_cards_credit_cards_(general)_017",
+    "doc_business_credit_cards_business_platinum_rewards_card_001",
+    "doc_business_credit_cards_business_platinum_rewards_card_002",
+    "doc_bank_accounts_bank_accounts_(general)_009",
+    "doc_business_credit_cards_business_platinum_rewards_card_008",
+    "doc_credit_cards_credit_card_replacements_002"
+  ]
+}

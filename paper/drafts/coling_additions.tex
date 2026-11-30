@@ -1,0 +1,291 @@
+% =====================================================================
+%  COLING 2027 -- additions for: (A) simulated-user benchmark design,
+%  (B) domain-level differences, (C) evaluation-setup failures (simulator
+%  fidelity), (D) task-type taxonomy, missing Table 6 and Sections 5.2--5.4.
+%
+%  Every number is taken from:
+%    docs/cross_benchmark/CROSS_BENCHMARK_FAILURE_ANALYSIS.pdf (Tables 1.3--1.5, 2.5)
+%    docs/officebench/OFFICEBENCH_FAILURE_ANALYSIS.pdf (app-count tables)
+%    docs/tau2/TAU2_FAILURE_ANALYSIS.pdf, docs/tac/TAC_FAILURE_ANALYSIS.pdf
+%    analysis/cross_benchmark/work_type/failure_rates_by_work_type.csv
+%
+%  Preamble needs:  \usepackage{booktabs}  \usepackage{multirow}  \usepackage{graphicx}
+%  Bib: add seshadri2026lostsim (in paper/refs.bib) to custom.bib if missing.
+%  Lines marked  % VERIFY  state a fact you should confirm before submission.
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+% (A)  Section 3.1 Benchmarks -- insert after the paragraph ending
+%      "...covering all three applications."  (before Table 1)
+% ---------------------------------------------------------------------
+
+\paragraph{Simulated users and coworkers.}
+Two of the four benchmarks route the outcome through an LLM that plays a
+human counterpart, so in these benchmarks the Bangla condition changes the
+language of this counterpart as well as the language of the instruction. In
+$\tau^2$-bench, a user simulator receives the task's user scenario (persona,
+known facts and goal) and plays the customer. It decides what to reveal and
+when, and ends the dialogue by emitting \texttt{\#\#\#STOP\#\#\#} (request
+resolved) or \texttt{\#\#\#TRANSFER\#\#\#} (handed to a human agent). In the
+telecom domain, control is shared: the simulated user also holds device tools
+(e.g., toggling airplane mode) and must call them so that the graded device
+state is reached. In our runs the simulator is the same model as the agent, served
+from the same endpoint. In the Bangla
+condition the user scenario is translated, the simulator is instructed to
+write in Bangla, and the opening greeting is in Bangla. Identifiers, product
+names, enumerated values and the two control tokens stay in English.
+In TheAgentCompany, coworkers are non-player characters (NPCs) in RocketChat,
+each driven by a Sotopia agent with a fixed persona and private knowledge,
+served by the same model endpoint as the agent.  % VERIFY: NPC model = agent model (LITELLM_MODEL in tac-docker)
+In the Bangla condition the NPC personas are instructed to reply in Bangla,
+while app content, file names and URLs remain in English. OfficeBench and
+WorkBench have no simulated party, so in these two benchmarks only the agent
+reads Bangla text. This design separates the benchmarks into those in which a
+Bangla effect can arise only in the agent (OfficeBench, WorkBench) and those
+in which it can also arise in the simulated counterpart ($\tau^2$-bench, TAC).
+Because LLM-simulated users are known to be imperfect proxies for humans
+\citep{seshadri2026lostsim}, we treat the simulator as a component to be
+audited rather than as part of the task, and we report its failures separately
+(confound C2; Sections~\ref{sec:causes} and~\ref{sec:setup}).
+
+% Optional extra row for Table 1 (after "Simulated users"):
+%   Simulator model & -- & -- & same as agent & same as agent \\
+%   BN counterpart  & -- & -- & Bangla customer & Bangla NPCs \\
+
+
+% ---------------------------------------------------------------------
+% (B)  Section 4.1 -- insert after the paragraph on OfficeBench app count
+%      ("...they provide little language signal."), plus Table (domain)
+% ---------------------------------------------------------------------
+
+\paragraph{Domain-level differences.}
+The gap is not uniform within a benchmark (Table~\ref{tab:domain}). On
+OfficeBench, gemma4-31b's loss is confined to short tasks ($+16.1$ points on
+single-app tasks, Holm-adjusted $p=.004$; $+9.5$ on two-app tasks, $p=.186$;
+$0.0$ on three-app tasks), whereas gpt-oss-20b is higher in Bangla at every
+task length. On $\tau^2$-bench, gemma4-31b loses most in retail ($+22.0$) and
+airline ($+20.0$) and least in telecom ($+5.7$). Banking is near floor in
+both languages (10.0\% in English) and carries no language signal.
+gpt-oss-20b loses only in retail ($+17.1$) and is numerically better in
+Bangla on airline and telecom. No $\tau^2$-bench domain gap survives Holm
+correction. On WorkBench, Bangla and English differ by at most two of the 15
+tasks per domain, except analytics, where gemma4-31b loses three tasks and
+gpt-oss-20b four. Multi-domain requests are the hardest WorkBench domain in
+both languages. On TAC, the ownCloud tasks are the hardest in both languages
+(3/12 in English, 1/12 in Bangla). The domains with the largest losses are
+those in which Bangla text reaches a component other than the agent: almost
+all Bangla-only failures in $\tau^2$-bench retail start with the simulated
+customer, and all 15 of gemma4-31b's OfficeBench checker cases (C5) are
+single- or two-app question-answering tasks (Section~\ref{sec:causes}). WorkBench, where no
+simulated party or string checker reads Bangla, shows no consistent domain
+effect.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & & \multicolumn{3}{c}{gemma4-31b} & \multicolumn{3}{c}{gpt-oss-20b} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Bench. & Domain & $n$ & EN & BN & $\Delta$ & EN & BN & $\Delta$ \\
+\midrule
+\multirow{3}{*}{OB}
+ & 1 app    &  93 & 67.7 & 51.6 & $+16.1$ & 44.1 & 53.8 & $-9.7$ \\
+ & 2 apps   &  95 & 63.2 & 53.7 &  $+9.5$ & 38.9 & 43.2 & $-4.2$ \\
+ & 3 apps   & 112 & 25.0 & 25.0 &   $0.0$ &  7.1 & 13.4 & $-6.2$ \\
+\midrule
+\multirow{4}{*}{$\tau^2$}
+ & Airline  & 50/48 & 66.0 & 46.0 & $+20.0$ & 39.6 & 45.8 &  $-6.2$ \\
+ & Retail   & 41/41 & 73.2 & 51.2 & $+22.0$ & 43.9 & 26.8 & $+17.1$ \\
+ & Telecom  & 87/46 & 47.1 & 41.4 &  $+5.7$ & 39.1 & 50.0 & $-10.9$ \\
+ & Banking  & 40/14 & 10.0 &  7.5 &  $+2.5$ & 21.4 & 21.4 &   $0.0$ \\
+\midrule
+\multirow{6}{*}{WB}
+ & Email      & 15 & 100.0 & 93.3 &  $+6.7$ & 73.3 & 66.7 &  $+6.7$ \\
+ & Calendar   & 15 &  86.7 & 93.3 &  $-6.7$ & 66.7 & 73.3 &  $-6.7$ \\
+ & Analytics  & 15 &  86.7 & 66.7 & $+20.0$ & 73.3 & 46.7 & $+26.7$ \\
+ & Project    & 15 &  86.7 & 93.3 &  $-6.7$ & 53.3 & 60.0 &  $-6.7$ \\
+ & CRM        & 15 &  73.3 & 86.7 & $-13.3$ & 60.0 & 46.7 & $+13.3$ \\
+ & Multi      & 15 &  53.3 & 60.0 &  $-6.7$ & 26.7 & 26.7 &   $0.0$ \\
+\midrule
+\multirow{2}{*}{TAC}
+ & RC, GitLab & 11 & 54.5 & 45.5 &  $+9.1$ & -- & -- & -- \\
+ & ownCloud   & 12 & 25.0 &  8.3 & $+16.7$ & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Success rate (\%) by domain. OB domains are the number of
+applications a task uses. $\Delta=$ EN $-$ BN in points; positive means Bangla
+is worse. $\tau^2$ $n$ is given as gemma/gpt-oss, because pairs with
+infrastructure errors are dropped. No domain-level $\tau^2$ gap survives Holm
+correction. WB and TAC domains are descriptive (15 and 11--12 tasks).}
+\label{tab:domain}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+% (C)  Section 4.6 Evaluation Setup Failures -- currently empty.
+%      Replace the empty section with the following.
+% ---------------------------------------------------------------------
+
+\subsection{Evaluation Setup Failures}
+\label{sec:setup}
+The simulated counterpart is the largest evaluation-side source of Bangla-only
+failures (35 of 163 cases; Table~3), so we audit its behaviour on every run
+rather than only on the analysed cases (Table~\ref{tab:simfid}). Three
+fidelity problems appear in the Bangla condition. First, \emph{premature
+termination}: the simulated customer confirms the agent's proposed action and
+emits \texttt{\#\#\#STOP\#\#\#} in the same turn, so the confirmed write is
+never executed. For gemma4-31b, the simulator ends the dialogue before the
+agent acts in 46 Bangla runs, against 26 English runs, and 10 of gemma4-31b's
+11 premature-termination failures are caused by the simulator rather than by
+the agent. Second, \emph{language drift}: in 33 of 218 (gemma4-31b) and 54 of
+149 (gpt-oss-20b) Bangla dialogues, the simulated customer writes mostly in
+Latin script, so these dialogues are not fully Bangla. Third, \emph{role and
+action errors}: the simulator gives an internal identifier as a name, or, in
+telecom, describes a device action (``I reseated the SIM'') instead of calling
+the device tool, so the graded device state is never reached. Apart from these
+problems, the dialogues are similar across languages. The number of messages
+per run (34.7 vs.\ 33.5 for gemma4-31b) and the number of transfers to a human
+(108 vs.\ 112) barely change, so the gap does not come from longer or more
+evasive Bangla conversations.
+On TAC, the Bangla NPCs behave correctly but answer in Bangla, and the agent
+records their replies verbatim. The only stable Bangla-only failure therefore
+comes from a checkpoint that searches for the English word \textit{helpful}.
+In this case the simulated party worked as intended, and the failure lies in
+the interaction between the simulated party and an English-only checker.
+These results show that a translated benchmark with a simulated party must
+validate the simulator in the target language before attributing any gap to
+the agent. In particular, it must check end-token timing, whether the
+simulator stays in the target language, and whether it performs the
+user-side actions it is required to perform.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{gemma4-31b} & \multicolumn{2}{c}{gpt-oss-20b} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Signal & EN & BN & EN & BN \\
+\midrule
+Runs                                   & 218   & 218   & 149   & 149   \\
+Simulator stops before agent acts$^\dagger$ & 26 & 46 & 3 & 3 \\
+User writes mostly Latin script        & --    & 33    & --    & 54    \\
+Transfer to human                      & 108   & 112   & 52    & 55    \\
+Messages per run (mean)                & 34.7  & 33.5  & 40.1  & 38.8  \\
+Agent tool calls per run (mean)        & 7.69  & 6.64  & 7.26  & 6.44  \\
+\bottomrule
+\end{tabular}}
+\caption{User-simulator fidelity on $\tau^2$-bench (all runs).
+$^\dagger$Automatic detector; about half of a random sample of its flags were
+confirmed as premature stops on manual inspection.}
+\label{tab:simfid}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+% (D)  Section 5 Task Taxonomy -- replaces 5.1--5.4.
+%      Keep Table 5 (definitions) as is; add Table 6 below.
+%      Also fix Section 4.1: "(Table 6)" for the invalid-action counts must
+%      point to a different table (or to the text), since Table 6 is now
+%      the task-type table.
+% ---------------------------------------------------------------------
+
+\section{Task Taxonomy and Per-Category Results}
+\label{sec:tasktype}
+
+\subsection{Task Taxonomy}
+To find which kinds of work Bangla makes harder and which it leaves
+unaffected, we assign every task of WorkBench, $\tau^2$-bench and
+TheAgentCompany to one of nine task types (Table~5). Types are assigned from
+the task specification alone (the WorkBench query template, the $\tau^2$-bench
+user scenario and expected actions, and the TAC task description), not from
+the outcome. Table~\ref{tab:tasktype} gives the number of tasks of each type
+and the failure rate in each cell. OfficeBench is not included, because its
+tasks are already organised by the number of applications they use
+(Table~\ref{tab:domain}). Two properties of the assignment limit how the
+types can be compared. First, types and benchmarks overlap: all telecom tasks
+of $\tau^2$-bench are \emph{system setup and troubleshooting}, and
+interpersonal coordination occurs only in TAC. Second, several cells are
+small (fewer than ten tasks). We therefore compare languages \emph{within} a
+type and benchmark, and we treat cells with fewer than ten tasks as
+descriptive.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{l rrrrr rrrrrr rrr}
+\toprule
+ & \multicolumn{5}{c}{WorkBench} & \multicolumn{6}{c}{$\tau^2$-bench} & \multicolumn{3}{c}{TAC} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-12}\cmidrule(lr){13-15}
+ & & \multicolumn{2}{c}{gemma} & \multicolumn{2}{c}{gpt-oss}
+ & \multicolumn{3}{c}{gemma} & \multicolumn{3}{c}{gpt-oss}
+ & \multicolumn{3}{c}{gemma} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+Task type & $n$ & EN & BN & EN & BN & $n$ & EN & BN & $n$ & EN & BN & $n$ & EN & BN \\
+\midrule
+Entity creation               &  8 &  0 &  0 & 38 & 25 & 15 & 67 & 73 & 11 & 55 & \textbf{82} & 4 &  50 &  75 \\
+Single-target retr.\ \& action & 23 &  0 &  0 & 13 & \textbf{26} & 34 & 35 & \textbf{62} & 34 & 71 & 74 & 3 & 100 & 100 \\
+Multi-target \& batch         & 25 & 24 & 16 & 56 & 48 & 44 & 73 & 80 & 27 & 81 & 93 & -- & -- & -- \\
+Temporal reasoning            &  5 & 40 & 40 & 60 & 80 & -- & -- & -- & -- & -- & -- & 1 & 100 & 100 \\
+Data analysis \& QA           &  7 &  0 & 14 & 14 & \textbf{57} &  1 &  0 & 100 &  1 &  0 &  0 & 4 & 100 & 100 \\
+Conditional decision-making   & 19 & 42 & 42 & 63 & 68 & 37 & 27 & \textbf{43} & 30 & 37 & 27 & 2 & 100 & 100 \\
+Cross-tool composition        &  3 & 33 & 33 & 33 & 33 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Interpersonal coordination    & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 5 &  40 &  60 \\
+System setup \& troubleshoot. & -- & -- & -- & -- & -- & 87 & 53 & 59 & 46 & 61 & 50 & 4 &   0 &  25 \\
+\midrule
+All                           & 90 & 19 & 18 & 41 & 47 & 218 & 50 & 62 & 149 & 61 & 60 & 23 & 61 & 74 \\
+\bottomrule
+\end{tabular}
+\caption{Failure rate (\%) by task type, model, benchmark and language.
+Higher is worse. Bold marks the largest within-cell increases (EN$\rightarrow$BN
+$\geq$ 13 points with at least 7 tasks). -- means that no task of this type
+occurs in the benchmark. Cells with fewer than ten tasks are descriptive.}
+\label{tab:tasktype}
+\end{table*}
+
+\subsection{Task Difficulty Outweighs Language Effects}
+Task types that are hard in English remain hard in Bangla. In every model and
+benchmark pair, failure rates differ far more between task types than between
+languages. On WorkBench, gemma4-31b never fails entity-creation or
+single-target tasks in either language, but fails 42\% of conditional
+decisions in both. On $\tau^2$-bench, multi-target and batch operations fail
+in 73--93\% of runs in every cell, so they leave little room for a language
+effect. Among types with at least ten tasks, the spread across types within
+one language (0--42\% for gemma4-31b on WorkBench, 27--73\% on
+$\tau^2$-bench) exceeds every within-type language difference in the same
+benchmark.
+
+\subsection{Bangla-Induced Failures Concentrate Where a Simulated Party Is Involved}
+The largest within-type increases occur on $\tau^2$-bench, where the
+simulated customer also speaks Bangla. For gemma4-31b, the failure rate on
+single-target tasks rises from 35\% to 62\% and on conditional decisions from
+27\% to 43\%. For gpt-oss-20b, the failure rate on entity creation rises from
+55\% to 82\%. In all three types the agent must obtain the customer's
+explicit confirmation before a write, and this is the turn that the Bangla
+simulator often ends early (Section~\ref{sec:setup}): 35 of the 66
+$\tau^2$-bench Bangla-only failures begin with the simulated customer rather
+than with the agent. On WorkBench, which has no simulated user, switching to
+Bangla changes the failure rate of most types by at most one or two tasks. On
+TAC, the one interpersonal task that passes only in English is the checker
+effect described in Section~\ref{sec:setup}: the coworkers answer in Bangla
+and the checkpoint looks for the English word \textit{helpful}.
+
+\subsection{Task-Type Effects Remain Model-Specific}
+The direction of the language effect within a type depends on the model.
+On $\tau^2$-bench, conditional decisions fail more often in Bangla for
+gemma4-31b ($+16$ points) but less often for gpt-oss-20b ($-10$), and the same
+holds for system setup and troubleshooting ($+6$ vs.\ $-11$). The opposite
+movement of the two models reported in Section~4.1 therefore also appears
+within task types and is not an artifact of the task mix. On WorkBench, the two
+increases for gpt-oss-20b (single-target $+13$ and data analysis $+43$
+points, the latter on only seven tasks) come from a model for which about half
+of all failures in both languages are wrong tool arguments (40 of 79).
+These increases are therefore more likely to reflect general argument errors
+than a Bangla-specific difficulty.

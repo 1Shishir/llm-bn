@@ -84,6 +84,8 @@ _PROVIDERS: dict[str, ProviderConfig] = {
     "openrouter": ProviderConfig(_OPENROUTER_BASE_URL, "OPENROUTER_API_KEY"),
     "ollama_cloud": ProviderConfig("https://ollama.com/v1", "OLLAMA_API_KEY", "OLLAMA_CLOUD_BASE_URL", False, False),
     "ollama_local": ProviderConfig("http://localhost:11434/v1", None, "OLLAMA_LOCAL_BASE_URL", False, False),
+    # Any remote OpenAI-compatible Ollama server (e.g. a GPU box behind a tunnel); URL and key from env.
+    "ollama_remote": ProviderConfig("http://localhost:11434/v1", "OLLAMA_REMOTE_API_KEY", "OLLAMA_REMOTE_BASE_URL", False, False),
     "groq": ProviderConfig("https://api.groq.com/openai/v1", "GROQ_API_KEY", "GROQ_BASE_URL", False, False),
 }
 
@@ -367,6 +369,9 @@ MODEL_REGISTRY: dict[str, ModelConfig] = {
     "ollama-gemma4-31b": ModelConfig("gemma4:31b", True, "ollama_cloud"),
     # Local Ollama server (no key)
     "ollama-local-qwen3-8b": ModelConfig("qwen3:8b", True, "ollama_local"),
+    # Remote Ollama server (OLLAMA_REMOTE_BASE_URL + OLLAMA_REMOTE_API_KEY)
+    "ollama-gemma4-e4b": ModelConfig("gemma4-e4b", True, "ollama_remote"),
+    "ollama-gemma4-e2b": ModelConfig("gemma4-e2b", True, "ollama_remote"),
 }
 
 

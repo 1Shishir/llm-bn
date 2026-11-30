@@ -16,7 +16,7 @@ from src.evals.evaluation import (
     meeting_start_time_error,
 )
 
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 GROUND_TRUTH_DIR = os.path.join("data", "processed", "tasks_and_outcomes")
 CURRENT_GROUND_TRUTH_VERSION = "v2"
